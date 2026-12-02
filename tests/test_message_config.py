@@ -12,6 +12,22 @@ def _config(key, first=10001, second=10001, ident=100301, thread=1003, **extra):
             "NMIFFJEFBJI": first, "HPKJODNLJOA": second, "HBPLELJNAEA": 1, **extra}
 
 
+def test_3_4_message_config_keeps_original_source_fields():
+    message = {"HIEFBLJIGBM": 100301, "FFDFJCPOLOL": 1003, "DLOPJODIDOI": 1,
+               "AMABJFBAEAO": 1, "DHFCBFCOHNI": "Message_1", "KLFNJGCEAAJ": "Option_1"}
+    group = {"FFDFJCPOLOL": 1003, "EGOLJPLOGCB": 1}
+    npc = {"HIEFBLJIGBM": 1, "NGPODGLHJCJ": "Npc"}
+    item = {"ONMFNOKEPCO": 1, "GIGMBJEGDHD": "ItemBody"}
+    tm = TextMap({"Message_1": "台词", "Option_1": "稍等", "Npc": "安比", "ItemBody": "附件正文"}, "CHS")
+    metadata = message_metadata(*({"LKBLDNAAJBB": [row]} for row in (message, group, npc, item)), tm)
+    assert source_identity(metadata, "Message_1")["sender"] == "安比"
+    assert metadata["contacts"]["1003"]["contact"] == "安比"
+    event = metadata["events"][0]
+    assert event["config_row"] == message
+    assert [ref["source_field"] for ref in event["references"]] == ["DHFCBFCOHNI", "KLFNJGCEAAJ"]
+    assert metadata["items"][0]["references"][0]["source_field"] == "GIGMBJEGDHD"
+
+
 def test_exact_source_sender_and_contact_do_not_depend_on_text_or_id_prefix():
     tm = TextMap({"Message_Unexpected_01": "{M#哥哥}{F#妹妹}，下午好", "Npc": "安比", "Group": "团购群"}, "CHS")
     metadata = message_metadata([_config("Message_Unexpected_01")],

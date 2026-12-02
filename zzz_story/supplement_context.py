@@ -16,6 +16,7 @@ from pathlib import Path
 from .catalog import find_catalog_block, find_resource_block, map_story_assets
 from .clean import clean_text
 from .fetch import read_game_version
+from .filecfg import field_value, table_rows
 from .mhy1 import extract_mhy_named_files
 from .perform_graph import asset_hash
 from .timeline import _unity_string
@@ -310,9 +311,10 @@ def scan_comic_context(game_dir: Path | None, perform: object, cache_path: Path 
     from .catalog import Catalog
     from .writers import _atomic_write_text
 
-    paths = {row[field] for row in perform.get("IAEFFFFLKNB", []) if isinstance(row, dict)
+    paths = {path for row in table_rows(perform)
              for field in ("BCKKFAEFDPP", "LGJCAHIEBBK")
-             if isinstance(row.get(field), str) and row[field].startswith("Data/ScriptConfig/Comic/") and row[field].endswith(".asset")}
+             if isinstance(path := field_value(row, field), str)
+             and path.startswith("Data/ScriptConfig/Comic/") and path.endswith(".asset")}
     catalog_path = find_catalog_block(game_dir)
     catalog = Catalog.from_path(catalog_path)
     by_block, matched = map_story_assets(catalog, paths)
@@ -323,7 +325,7 @@ def scan_comic_context(game_dir: Path | None, perform: object, cache_path: Path 
     fingerprint = hashlib.sha256(json.dumps({
         "version": _CACHE_VERSION,
         "code": {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                 for name in ("supplement_context.py", "timeline.py", "mhy1.py", "catalog.py", "clean.py")},
+                 for name in ("supplement_context.py", "timeline.py", "mhy1.py", "catalog.py", "filecfg.py", "clean.py")},
         "game": str(game_dir.resolve()), "game_version": read_game_version(game_dir),
         "perform": perform, "resources": resources,
         "catalog": (str(catalog_path), catalog_stat.st_size, catalog_stat.st_mtime_ns),

@@ -21,6 +21,7 @@ from .catalog import (
 from .clean import clean_text
 from .content import EXTRA_DOMAINS, classify_key
 from .fetch import read_game_version, read_json, sha256_file
+from .filecfg import field_value, table_rows
 from .partner_dialogue import PARTNER_DIALOGUE_PREFIXES
 from .perform import scan_perform_blocks
 from .perform_graph import configured_routes, graph_links, link_unused_copies
@@ -107,34 +108,30 @@ def normalize_name(value: str) -> str:
 
 def load_alias_map(text_map, en_map: dict[str, str], avatar_payload) -> dict[str, str]:
     aliases: dict[str, str] = {}
-    rows = avatar_payload.get("IAEFFFFLKNB", []) if isinstance(avatar_payload, dict) else []
-    if isinstance(rows, list):
-        for row in rows:
-            if not isinstance(row, dict):
-                continue
-            display = (
-                text_map.get(str(row.get("HAKHHHCAENA", "")))
-                or text_map.get(str(row.get("JGHFBBCBBBA", "")))
-                or row.get("ABBKMFEEJNJ")
-                or ""
-            )
-            if not display or not _CJK.search(display):
-                continue
-            banks = row.get("NBEKFBKGEPP", "")
-            if isinstance(banks, str):
-                for match in _ALIAS_IN_BANKS.finditer(banks):
-                    alias = match.group(1)
-                    if alias.lower() == "chr":
-                        continue
-                    key = normalize_name(alias)
-                    if key not in aliases or not _CJK.search(aliases[key]):
-                        aliases[key] = display
-            for key in ("FEKFJBFGANO", "ABBKMFEEJNJ"):
-                value = row.get(key)
-                if isinstance(value, str) and value:
-                    normalized = normalize_name(value)
-                    if normalized not in aliases or not _CJK.search(aliases[normalized]):
-                        aliases.setdefault(normalized, display)
+    for row in table_rows(avatar_payload):
+        display = (
+            text_map.get(str(field_value(row, "HAKHHHCAENA", "")))
+            or text_map.get(str(field_value(row, "JGHFBBCBBBA", "")))
+            or field_value(row, "ABBKMFEEJNJ")
+            or ""
+        )
+        if not display or not _CJK.search(display):
+            continue
+        banks = field_value(row, "NBEKFBKGEPP", "")
+        if isinstance(banks, str):
+            for match in _ALIAS_IN_BANKS.finditer(banks):
+                alias = match.group(1)
+                if alias.lower() == "chr":
+                    continue
+                key = normalize_name(alias)
+                if key not in aliases or not _CJK.search(aliases[key]):
+                    aliases[key] = display
+        for key in ("FEKFJBFGANO", "ABBKMFEEJNJ"):
+            value = field_value(row, key)
+            if isinstance(value, str) and value:
+                normalized = normalize_name(value)
+                if normalized not in aliases or not _CJK.search(aliases[normalized]):
+                    aliases.setdefault(normalized, display)
 
     # English TextMap values -> Chinese TextMap values for name-like keys.
     # This resolves cast names such as Nekomata -> 猫又 without hand tables.
@@ -335,22 +332,19 @@ def ongoing_tips_speakers(
     if not path or not path.exists():
         return {}
     payload = (json_loader or read_json)(path)
-    rows = payload.get("IAEFFFFLKNB", []) if isinstance(payload, dict) else []
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        text_key = row.get("FGAHJLHNEDB")
+    for row in table_rows(payload):
+        text_key = field_value(row, "FGAHJLHNEDB")
         if not isinstance(text_key, str):
             continue
         # TextMap membership avoids assigning a missing source. Support the
         # old test map protocol as well as the normal TextMap dictionary.
         if hasattr(text_map, "__contains__") and text_key not in text_map:
             continue
-        name = text_map.get(str(row.get("BLOGJEGIBOH") or ""))
+        name = text_map.get(str(field_value(row, "BLOGJEGIBOH") or ""))
         if name and name not in _GENERIC_NAMES and name not in _TIPS_NAME_IGNORE:
             candidates.setdefault(text_key, set()).add((name, None))
             continue
-        voices = [row.get(field) for field in ("CIBKAFBOGCI", "PFOBGIIIICG")]
+        voices = [field_value(row, field) for field in ("CIBKAFBOGCI", "PFOBGIIIICG")]
         resolved = []
         for voice in (voices[0] or voices[1], voices[1] or voices[0]):
             match = _TIPS_VOICE_RE.match(voice) if isinstance(voice, str) else None
@@ -385,12 +379,10 @@ def ongoing_voice_names(data_paths: dict[str, Path], text_map, protagonist: str 
     if not path or not path.exists():
         return {}
     payload = (json_loader or read_json)(path)
-    rows = payload.get("IAEFFFFLKNB", []) if isinstance(payload, dict) else []
     candidates = {}
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        text_key, name_key = row.get("FGAHJLHNEDB"), row.get("BLOGJEGIBOH")
+    for row in table_rows(payload):
+        text_key = field_value(row, "FGAHJLHNEDB")
+        name_key = field_value(row, "BLOGJEGIBOH")
         if not isinstance(text_key, str) or not isinstance(name_key, str):
             continue
         if hasattr(text_map, "__contains__") and text_key not in text_map:
@@ -399,7 +391,7 @@ def ongoing_voice_names(data_paths: dict[str, Path], text_map, protagonist: str 
         if not name or name in _GENERIC_NAMES or name in _TIPS_NAME_IGNORE:
             continue
         # Preserve the displayed identity for the selected protagonist route.
-        male, female = row.get("CIBKAFBOGCI"), row.get("PFOBGIIIICG")
+        male, female = field_value(row, "CIBKAFBOGCI"), field_value(row, "PFOBGIIIICG")
         for voice, side in dict.fromkeys(((male or female, "M"), (female or male, "F"))):
             if protagonist and side != protagonist:
                 continue
@@ -408,7 +400,7 @@ def ongoing_voice_names(data_paths: dict[str, Path], text_map, protagonist: str 
             display = name if not protagonist and (not male or not female or male == female) else clean_text(name, side).text
             evidence = {"source": "FileCfg/OngoingTipsConfigTemplateTb.json",
                         "source_key": text_key, "name_key": name_key, "name": display,
-                        "row_id": row.get("IDGNMKGGEGK")}
+                        "row_id": field_value(row, "IDGNMKGGEGK")}
             entries = candidates.setdefault(voice, [])
             if not entries or entries[-1] != evidence:
                 entries.append(evidence)
@@ -541,7 +533,7 @@ def _speaker_fingerprint(text_map, alias_map: dict[str, str], perform_path: Path
         "textmap": sorted(text_map.items()),
         "aliases": sorted(alias_map.items()),
         "resolver": {name: sha256_file(Path(__file__).with_name(name))
-                     for name in ("speakers.py", "perform.py", "catalog.py", "mhy1.py", "timeline.py", "odin.py",
+                     for name in ("speakers.py", "perform.py", "catalog.py", "filecfg.py", "mhy1.py", "timeline.py", "odin.py",
                                   "perform_graph.py", "partner_dialogue.py", "street_dialogue.py", "clean.py", "content.py")},
         "game": str(game_dir.resolve()),
         "game_version": read_game_version(game_dir),

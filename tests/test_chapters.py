@@ -32,11 +32,13 @@ def test_known_chapters_keep_their_season_labels():
     assert chapter_info("Chapter110").known
     assert label_for("Chapter240") == "第三季 第四章 重返天空的旅程"
     assert chapter_info("Chapter240").known
-    assert not chapter_info("Chapter250").known
+    assert label_for("Chapter250") == "第三季 第五章 长日终尽"
+    assert chapter_info("Chapter250").known
+    assert not chapter_info("Chapter260").known
 
 
 def test_order_increases_across_seasons():
-    assert sort_key("Chapter110") < sort_key("Chapter210") < sort_key("Chapter240")
+    assert sort_key("Chapter110") < sort_key("Chapter210") < sort_key("Chapter240") < sort_key("Chapter250")
 
 
 def test_cs_prefixes_resolve_to_their_own_season():
@@ -46,6 +48,7 @@ def test_cs_prefixes_resolve_to_their_own_season():
     assert cs_chapter("25")[0] == "Chapter150"
     assert cs_chapter("31")[0] == "Chapter210"
     assert cs_chapter("34")[0] == "Chapter240"
+    assert cs_chapter("35") == ("Chapter250", label_for("Chapter250"), chapter_info("Chapter250").order)
 
 
 def test_cs_labels_come_from_the_chapter_table():

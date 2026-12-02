@@ -13,7 +13,7 @@ import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CACHE_ROOT = PROJECT_ROOT / "data" / "cache"
-DEFAULT_VERSION = "3.3.0"
+DEFAULT_VERSION = "3.4.0"
 
 GITEA_RAW = "https://git.mero.moe/dimbreath/ZenlessData/raw/branch/master"
 GITHUB_RAW = "https://raw.githubusercontent.com/malu-no996/ZenlessData/master"

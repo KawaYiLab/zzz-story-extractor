@@ -30,6 +30,7 @@ from .fetch import (
     read_json,
     sha256_file,
 )
+from .filecfg import field_value, table_rows
 from .keys import (
     LEGACY_GALGAME_RE,
     ParsedKey,
@@ -176,11 +177,8 @@ def _load_scene_titles(data_paths: dict[str, Path], text_map: TextMap, *,
     if perform_path and perform_path.exists():
         try:
             perf = (json_loader or read_json)(perform_path)
-            rows = perf.get("IAEFFFFLKNB", []) if isinstance(perf, dict) else []
-            for row in rows:
-                if not isinstance(row, dict):
-                    continue
-                title_key = row.get("PMINKNAOFOO")
+            for row in table_rows(perf):
+                title_key = field_value(row, "PMINKNAOFOO")
                 if not title_key:
                     continue
                 title = text_map.get(title_key)
@@ -189,11 +187,11 @@ def _load_scene_titles(data_paths: dict[str, Path], text_map: TextMap, *,
                 title = catalog_text(title).strip("「」")
                 if not title:
                     continue
-                asset = row.get("BCKKFAEFDPP", "")
+                asset = field_value(row, "BCKKFAEFDPP", "")
                 m = re.search(r"Chapter\w+/[A-Za-z]+_Chapter\w+_(\w+)\.asset", asset, re.IGNORECASE)
                 if m:
                     titles[m.group(1)] = title
-                pid = str(row.get("PFOAJKNPCHL") or "")
+                pid = str(field_value(row, "PFOAJKNPCHL") or "")
                 if pid:
                     titles[pid] = title
         except Exception:
@@ -243,15 +241,12 @@ def _load_scene_intros(data_paths: dict[str, Path], text_map: TextMap, *,
         perf = (json_loader or read_json)(perform_path)
     except Exception:
         return intros
-    rows = perf.get("IAEFFFFLKNB", []) if isinstance(perf, dict) else []
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        raw = text_map.get(row.get("BCGIEODKGDG") or "")
+    for row in table_rows(perf):
+        raw = text_map.get(field_value(row, "BCGIEODKGDG") or "")
         intro = catalog_text(raw).strip() if isinstance(raw, str) else ""
         if len(_CJK_RE.findall(intro)) < 4 or _INTRO_PLACEHOLDER_RE.search(intro):
             continue
-        name = (row.get("BCKKFAEFDPP") or "").rsplit("/", 1)[-1]
+        name = (field_value(row, "BCKKFAEFDPP") or "").rsplit("/", 1)[-1]
         match = _PERFORM_SCENE_RE.fullmatch(name)
         if match:
             intros[(match.group(1), match.group(2))] = intro
@@ -268,25 +263,18 @@ def _load_archive_order(data_paths: dict[str, Path], text_map: TextMap) -> tuple
     quest_names: dict[int, str] = {}
     quest_path = data_paths.get("FileCfg/QuestConfigTemplateTb.json")
     if quest_path and quest_path.exists():
-        rows = read_json(quest_path)
-        rows = rows.get("IAEFFFFLKNB", []) if isinstance(rows, dict) else []
-        for row in rows:
-            if not isinstance(row, dict):
-                continue
-            name = catalog_text(text_map.get(str(row.get("ANCOBODLNIK", ""))))
-            if row.get("ODCODEPMLGG") and name:
-                quest_names[row["ODCODEPMLGG"]] = name
+        for row in table_rows(read_json(quest_path)):
+            name = catalog_text(text_map.get(str(field_value(row, "ANCOBODLNIK", ""))))
+            quest_id = field_value(row, "ODCODEPMLGG")
+            if quest_id and name:
+                quest_names[quest_id] = name
 
     scene_order: dict[str, tuple[int, int]] = {}
     archive_path = data_paths.get("FileCfg/ArchivePerformTemplateTb.json")
     if archive_path and archive_path.exists():
-        rows = read_json(archive_path)
-        rows = rows.get("IAEFFFFLKNB", []) if isinstance(rows, dict) else []
-        for index, row in enumerate(rows):
-            if not isinstance(row, dict):
-                continue
-            scene = row.get("JFHCIJHJLOH")
-            archive_id = row.get("PFOAJKNPCHL")
+        for index, row in enumerate(table_rows(read_json(archive_path))):
+            scene = field_value(row, "JFHCIJHJLOH")
+            archive_id = field_value(row, "PFOAJKNPCHL")
             if scene and archive_id:
                 quest_id = archive_id // 100
                 scene_order[str(scene)] = (index, quest_id if quest_id in quest_names else 0)
@@ -394,8 +382,7 @@ def _cache_root(data_dir: Path | None, lang: str) -> Path:
 
     The default CHS dataset keeps the historical path for compatibility.  An
     explicitly supplied data directory (or a non-CHS language) gets a stable
-    digest namespace so its speaker map cannot accidentally reuse the default
-    3.2.0 cache.
+    digest namespace so its speaker map is separate from the default dataset.
     """
     root = PROJECT_ROOT / "data" / "cache" / DEFAULT_VERSION
     if data_dir is None and lang.upper() == "CHS":

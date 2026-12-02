@@ -7,6 +7,8 @@ from typing import TextIO
 
 MAX_UPLOAD_BYTES = 64 * 1024 * 1024
 MAX_BUNDLE_BYTES = 512 * 1024 * 1024
+_AGENT_AUDIT = "agents/dialogue-audit.jsonl"
+_LEGACY_AGENT_SUBSET = "agents/unassigned-dialogue.jsonl"
 
 
 def _write_member(output: TextIO, path: Path) -> None:
@@ -32,11 +34,16 @@ def write_bundle(corpus: Path, destination: Path) -> None:
                 _write_member(out, path)
         out.write(',"lore":{')
         lore = corpus / "lore"
-        members = sorted(p for p in lore.rglob("*") if p.is_file() and p.suffix in {".md", ".jsonl"})
-        for index, path in enumerate(members):
+        members = {p.relative_to(lore).as_posix(): p for p in lore.rglob("*")
+                   if p.is_file() and p.suffix in {".md", ".jsonl"}}
+        # The server reads the unassigned subset only for older exports that
+        # lack the full audit. Both files contain the same unassigned rows.
+        if _AGENT_AUDIT in members:
+            members.pop(_LEGACY_AGENT_SUBSET, None)
+        for index, (name, path) in enumerate(sorted(members.items())):
             if index:
                 out.write(",")
-            out.write(json.dumps(path.relative_to(lore).as_posix(), ensure_ascii=False))
+            out.write(json.dumps(name, ensure_ascii=False))
             out.write(":")
             _write_member(out, path)
         out.write("}}")

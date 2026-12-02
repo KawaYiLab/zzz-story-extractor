@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 import xxhash
 
+from .filecfg import field_value, table_rows
 from .odin import Node, OdinError, perform_entries, walk_nodes
 
 
@@ -216,12 +217,11 @@ def graphs_from_cab(cab: bytes, wanted: dict[str, str], *, errors: dict[str, str
 
 def configured_routes(perform: object) -> dict[str, set[str]]:
     from .catalog import STORY_FAMILIES
+
     routes = {}
-    for row in perform.get("IAEFFFFLKNB", []) if isinstance(perform, dict) else []:
-        if not isinstance(row, dict):
-            continue
+    for row in table_rows(perform):
         for field_name, side in (("BCKKFAEFDPP", "M"), ("LGJCAHIEBBK", "F")):
-            path = row.get(field_name)
+            path = field_value(row, field_name)
             parts = path.split("/") if isinstance(path, str) else []
             if len(parts) > 5 and path.startswith("Data/ScriptConfig/Perform/Data/") and parts[4] in STORY_FAMILIES and path.endswith(".asset"):
                 routes.setdefault(path, set()).add(side)

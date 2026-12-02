@@ -1,3 +1,29 @@
+# 3.4.0 extraction compatibility
+
+Verified on 2026-12-02 against local `CNPRODWin3.4.0` and the
+[ZenlessData snapshot](https://git.mero.moe/dimbreath/ZenlessData/commit/c767f21763d0359890c0a7b9f24a6ec35347a48b).
+The verified snapshot contains 17 inputs and 474,589 merged CHS keys.
+`MainStoryChapterName_1022` names `Chapter250` as 第三季 第五章 长日终尽.
+
+- The FileCfg reader supports the 3.4 row wrapper and the renamed columns for
+  Perform, ArchivePerform, quests, ongoing tips, avatars and messages.
+  SMS audits and agent profile facts record the original column names.
+- The Unity index supports the 36-byte 3.4 bundle entries and the 44-byte
+  entries from 3.3. The updated install's base resource manifest was newer
+  than the retained patch manifest. In that case extraction uses the base
+  resource directory for catalog, Perform, timeline and comic lookups.
+- The base catalog resolved 31,793 Perform paths across 21 blocks, including
+  190 paths under Chapter250. The archive lists 55 scenes for that chapter.
+- Bundling skips the duplicate unassigned-dialogue file when the full agent
+  audit is present. The full audit contains the same rows, and legacy
+  exports that contain only the subset still include it.
+- The one-click run produced `out/story-corpus.json.gz` at 26.94 MiB
+  compressed and 489.93 MiB expanded. It contains 63,100 main-story records,
+  121,102 extra records and 4,883 supplements. Chapter250 accounts for
+  3,189 records covering 3,114 nonempty source keys and 53 scene synopses.
+- 246 Python tests, Ruff, corpus validation and the MCP lore source audit
+  pass. Comic configuration `C01_99` still lacks a resolvable timeline.
+
 # 3.3.0 extraction compatibility
 
 Verified on 2026-10-21 with local `CNPRODWin3.3.0` resources. This session

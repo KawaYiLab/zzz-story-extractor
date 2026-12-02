@@ -13,9 +13,16 @@ import xxhash
 from .mhy1 import extract_mhy_files
 
 
-def resource_block_dirs(game_dir: Path) -> tuple[Path, Path]:
+def resource_block_dirs(game_dir: Path) -> tuple[Path, ...]:
     root = game_dir / "ZenlessZoneZero_Data"
-    return root / "Persistent" / "Blocks", root / "StreamingAssets" / "Blocks"
+    patch, base = root / "Persistent", root / "StreamingAssets"
+    patch_manifest, base_manifest = patch / "res_version_persist", base / "res_version"
+    # The launcher can leave the previous release's patch files in Persistent.
+    # A newer base manifest supersedes that overlay until the game patches it.
+    if (patch_manifest.is_file() and base_manifest.is_file()
+            and patch_manifest.stat().st_mtime_ns < base_manifest.stat().st_mtime_ns):
+        return (base / "Blocks",)
+    return patch / "Blocks", base / "Blocks"
 
 
 def find_resource_block(game_dir: Path, block_id: int) -> Path | None:
@@ -24,6 +31,11 @@ def find_resource_block(game_dir: Path, block_id: int) -> Path | None:
         if path.is_file():
             return path
     return None
+
+
+def resource_manifest(blocks: Path) -> Path:
+    root = blocks.parent
+    return root / ("res_version_persist" if root.name == "Persistent" else "res_version")
 
 
 STORY_FAMILIES = {
@@ -61,23 +73,23 @@ def story_asset_paths(perform_payload: object) -> set[str]:
 
 def find_catalog_block(game_dir: Path) -> Path:
     root = game_dir / "ZenlessZoneZero_Data"
+    block_dirs = resource_block_dirs(game_dir)
     # The index is the untagged Blocks entry in the game's resource manifest.
-    # Prefer the patched index to the base install, including legacy gzip.
-    for rel in ("Persistent/res_version_persist", "StreamingAssets/res_version"):
-        manifest = root / rel
+    for blocks in block_dirs:
+        manifest = resource_manifest(blocks)
         if not manifest.is_file():
             continue
         with manifest.open("r", encoding="utf-8") as handle:
             payload = json.load(handle)
         for entry in reversed(payload.get("files", [])):
-            match = re.fullmatch(r"Blocks/(\d+)\.blk", entry.get("remoteName", ""))
+            match = re.fullmatch(r"Blocks/(\d+\.blk)", entry.get("remoteName", ""))
             if match and not entry.get("tags"):
-                path = find_resource_block(game_dir, int(match.group(1)))
-                if path:
+                path = blocks / match.group(1)
+                if path.is_file():
                     return path
 
     candidates: list[Path] = []
-    for blocks in resource_block_dirs(game_dir):
+    for blocks in block_dirs:
         for path in blocks.glob("*.blk"):
             try:
                 with path.open("rb") as handle:
@@ -132,7 +144,7 @@ class Catalog:
         for cab in extract_mhy_files(data):
             env = UnityPy.load(cab)
             for obj in env.objects:
-                # 3.3 serializes the index as a custom Unity object, without
+                # The index is serialized as a custom Unity object, without
                 # a type tree. UnityPy locates its bytes using the object table.
                 if obj.class_id == 6776977:
                     return cls.from_unity_index(obj.get_raw_data())
@@ -151,16 +163,31 @@ class Catalog:
             raise ValueError("Unity catalog asset table exceeds file size")
         catalog.bundle_count = struct.unpack_from("<I", raw, bundle_count_offset)[0]
         catalog.bundles_start = bundle_count_offset + 4
-        catalog.bundle_stride = 44
-        catalog.bundles_end = catalog.bundles_start + catalog.bundle_count * catalog.bundle_stride
-        if catalog.bundles_end + 4 > len(raw):
-            raise ValueError("Unity catalog bundle table exceeds file size")
-        catalog.block_count = struct.unpack_from("<I", raw, catalog.bundles_end)[0]
-        catalog.blocks_start = catalog.bundles_end + 4
         catalog.block_id_offset = 0
-        if catalog.blocks_start + catalog.block_count * 9 > len(raw):
-            raise ValueError("Unity catalog block table exceeds file size")
-        return catalog
+        # 3.4 removed two u32 metadata fields from each 3.3 bundle entry.
+        # Both layouts have the same header and may have trailing dependency data.
+        for stride in (44, 36):
+            bundles_end = catalog.bundles_start + catalog.bundle_count * stride
+            blocks_start = bundles_end + 4
+            if blocks_start > len(raw):
+                continue
+            block_count = struct.unpack_from("<I", raw, bundles_end)[0]
+            blocks_end = blocks_start + block_count * 9
+            if blocks_end > len(raw):
+                continue
+            # The block kind at the end of each record distinguishes the
+            # block table from metadata reached with an incorrect stride.
+            if any(kind not in (3, 4, 5) for kind in raw[blocks_start + 8:blocks_end:9]):
+                continue
+            if any(struct.unpack_from("<I", raw, offset)[0] >= block_count
+                   for offset in range(catalog.bundles_start, bundles_end, stride)):
+                continue
+            catalog.bundle_stride = stride
+            catalog.bundles_end = bundles_end
+            catalog.block_count = block_count
+            catalog.blocks_start = blocks_start
+            return catalog
+        raise ValueError("invalid Unity catalog bundle or block table")
 
     def block_for_asset_hash(self, hashes: set[int]) -> tuple[set[int], int]:
         matched_bundles: set[int] = set()

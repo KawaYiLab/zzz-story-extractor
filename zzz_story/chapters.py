@@ -1,7 +1,7 @@
 """Chapter labels and ordering.
 
 The token map is deliberately data-driven: unknown tokens are kept and get a
-derived label instead of being dropped.  The labels below are the 3.3.0 main
+derived label instead of being dropped.  The labels below are the 3.4.0 main
 story order and can be edited when a new version adds chapters.
 """
 
@@ -24,7 +24,7 @@ ORDERED_TOKENS: list[str] = [
     "07", "070",
     "08", "09", "090",
     "110", "120", "130", "140", "150", "160", "170", "180", "190",
-    "210", "220", "230", "240",
+    "210", "220", "230", "240", "250",
 ]
 
 LABELS: dict[str, str] = {
@@ -58,6 +58,7 @@ LABELS: dict[str, str] = {
     "220": "第三季 第二章 漫长的告别",
     "230": "第三季 第三章 她与她的隐秘往事",
     "240": "第三季 第四章 重返天空的旅程",
+    "250": "第三季 第五章 长日终尽",
 }
 
 # Leave integer slots between chapters for supplement-only interludes.  The
@@ -95,7 +96,7 @@ def chapter_info(token: str) -> ChapterInfo:
     if short in _INDEX:
         return ChapterInfo(token, short, _INDEX[short], LABELS[short], True)
 
-    # Best-effort derivation for future chapters. Examples: 250 -> S3 ch5
+    # Best-effort derivation for future chapters. Examples: 260 -> S3 ch6
     # (3-digit tokens: first digit is the zero-based season), 300 -> S4 ch0.
     derived = _derive(short)
     return ChapterInfo(token, short, (10_000 + derived[0]) * CHAPTER_ORDER_SCALE, derived[1], False)

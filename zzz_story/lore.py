@@ -10,6 +10,7 @@ from typing import Any
 from . import lore_machine as machine_output
 from .clean import clean_text
 from .dedupe import display_side
+from .filecfg import field_value, table_rows
 from .message_config import load_message_metadata, source_identity
 from .narrative import annotate_attribution
 from .partner_dialogue import parse_partner_dialogue, sequence_order
@@ -376,28 +377,16 @@ def _extract_agents(
     agents_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Parse playable avatars from AvatarBaseTemplateTb
-    raw_entries: list[dict[str, Any]] = []
-    if isinstance(avatar_base_data, dict):
-        if "IAEFFFFLKNB" in avatar_base_data:
-            raw_entries = avatar_base_data["IAEFFFFLKNB"]
-        else:
-            for v in avatar_base_data.values():
-                if isinstance(v, list):
-                    raw_entries = v
-                    break
-    elif isinstance(avatar_base_data, list):
-        raw_entries = avatar_base_data
-
     playable: list[dict[str, Any]] = []
     name_to_aid: dict[str, str] = {}
     tag_candidates = defaultdict(set)
     for tag, aid in DIALOGUE_TAG_ALIASES.items():
         tag_candidates[tag].add(aid)
 
-    for entry in raw_entries:
-        name = tm.get(entry.get("HAKHHHCAENA") or "")
-        aid = str(entry.get("PFOAJKNPCHL", 0))
-        code = str(entry.get("FEKFJBFGANO") or "").lower()
+    for entry in table_rows(avatar_base_data, allow_other_wrapper=True):
+        name = tm.get(field_value(entry, "HAKHHHCAENA") or "")
+        aid = str(field_value(entry, "PFOAJKNPCHL", 0))
+        code = str(field_value(entry, "FEKFJBFGANO") or "").lower()
         if name:
             canonical = name_to_aid.setdefault(name, aid)
             if canonical == aid:
@@ -408,7 +397,7 @@ def _extract_agents(
                 tag_candidates[code].add(canonical)
                 tag_candidates[f"partner{code}"].add(canonical)
             tag_candidates[f"partner{aid}"].add(canonical)
-    playable_ids = {str(entry.get("PFOAJKNPCHL", 0)) for entry in playable}
+    playable_ids = {str(field_value(entry, "PFOAJKNPCHL", 0)) for entry in playable}
     tag_to_aid = {tag: next(iter(ids)) for tag, ids in tag_candidates.items() if len(ids) == 1}
 
     streams = defaultdict(list)
@@ -492,19 +481,19 @@ def _extract_agents(
     avatar_info_list: list[dict[str, Any]] = []
 
     for a in playable:
-        aid = str(a.get("PFOAJKNPCHL", 0))
+        aid = str(field_value(a, "PFOAJKNPCHL", 0))
         machine_output.begin(tm, "agents", aid, aid, "agents/12_漫游者与特别存在.md", doc_type="agent")
-        name = _clean(tm.get(a.get("HAKHHHCAENA", ""), ""), protagonist=protagonist)
-        full_name = _clean(tm.get(a.get("JGHFBBCBBBA", ""), name), protagonist=protagonist)
-        camp_id = a.get("OOOHMBMDLBI", 0)
-        cjel = a.get("CJELJCPENOL", 0)
+        name = _clean(tm.get(field_value(a, "HAKHHHCAENA", ""), ""), protagonist=protagonist)
+        full_name = _clean(tm.get(field_value(a, "JGHFBBCBBBA", ""), name), protagonist=protagonist)
+        camp_id = field_value(a, "OOOHMBMDLBI", 0)
+        cjel = field_value(a, "CJELJCPENOL", 0)
         c_idx = (cjel // 100) - 100 if cjel >= 10000 else camp_id
         camp_name = CAMP_ID_MAP.get(c_idx, CAMP_ID_MAP.get(camp_id))
         if not camp_name:
             camp_name = _clean(
                 tm.get(f"PartnerCamp_Name_{camp_id:02d}", tm.get(f"PartnerCamp_Name_{camp_id}", "漫游者"))
             , protagonist=protagonist)
-        code = str(a.get("FEKFJBFGANO") or "")
+        code = str(field_value(a, "FEKFJBFGANO") or "")
 
         # Birthday & Stature with early and variant fallback
         birthday = _clean(tm.get(f"Partner_Birthday_{aid}", ""), protagonist=protagonist)
@@ -988,23 +977,11 @@ def _extract_equipment(
 
     # 2. W-Engines (Item_Weapon_*)
     aid_to_agent: dict[str, tuple[str, str]] = {}
-    raw_entries: list[dict[str, Any]] = []
-    if isinstance(avatar_base_data, dict):
-        if "IAEFFFFLKNB" in avatar_base_data:
-            raw_entries = avatar_base_data["IAEFFFFLKNB"]
-        else:
-            for v_entry in avatar_base_data.values():
-                if isinstance(v_entry, list):
-                    raw_entries = v_entry
-                    break
-    elif isinstance(avatar_base_data, list):
-        raw_entries = avatar_base_data
-
-    for e in raw_entries:
-        aid = str(e.get("PFOAJKNPCHL", 0))
-        name_k = e.get("HAKHHHCAENA")
+    for e in table_rows(avatar_base_data, allow_other_wrapper=True):
+        aid = str(field_value(e, "PFOAJKNPCHL", 0))
+        name_k = field_value(e, "HAKHHHCAENA")
         ag_name = _clean(tm.get(name_k, ""), protagonist=protagonist) if name_k else ""
-        camp_id = e.get("OOOHMBMDLBI") or 0
+        camp_id = field_value(e, "OOOHMBMDLBI") or 0
         camp_name = CAMP_ID_MAP.get(camp_id, "特别存在")
         if ag_name:
             aid_to_agent[aid] = (ag_name, camp_name)

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from .clean import CleanedText, clean_text
+from .filecfg import field_name
 from .textmap import TextMap
 from .writers import write_jsonl
 
@@ -117,14 +118,17 @@ class Documents:
 
     def profile(self, doc: dict[str, Any], *, faction: str, agent_id: str,
                 config: dict[str, Any]) -> None:
+        id_field = field_name(config, "PFOAJKNPCHL")
+        camp_field = field_name(config, "OOOHMBMDLBI")
+        camp_mapping_field = field_name(config, "CJELJCPENOL")
         facts = [{"field": "agentId", "value": agent_id, "item_index": None,
-                  "source_ref": {"file": "FileCfg/AvatarBaseTemplateTb.json", "field": "PFOAJKNPCHL", "id": agent_id}}]
+                  "source_ref": {"file": "FileCfg/AvatarBaseTemplateTb.json", "field": id_field, "id": agent_id}}]
         facts.append({"field": "faction", "value": faction, "item_index": None,
-                      "source_ref": {"file": "FileCfg/AvatarBaseTemplateTb.json", "field": "OOOHMBMDLBI",
-                                     "id": agent_id, "value": config.get("OOOHMBMDLBI"),
-                                     "inputs": {"OOOHMBMDLBI": config.get("OOOHMBMDLBI"),
-                                                "CJELJCPENOL": config.get("CJELJCPENOL")},
-                                     "derivation": "CAMP_ID_MAP / CJELJCPENOL camp mapping"}})
+                      "source_ref": {"file": "FileCfg/AvatarBaseTemplateTb.json", "field": camp_field,
+                                     "id": agent_id, "value": config.get(camp_field),
+                                     "inputs": {camp_field: config.get(camp_field),
+                                                camp_mapping_field: config.get(camp_mapping_field)},
+                                     "derivation": f"CAMP_ID_MAP / {camp_mapping_field} camp mapping"}})
         for label, token in [("birthday", "Partner_Birthday_"), ("height", "Partner_Stature_"), ("wEngine", "Item_Weapon_")]:
             for index, item in enumerate(doc["items"]):
                 key = item.get("source_key", "")

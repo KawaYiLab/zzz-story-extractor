@@ -1,4 +1,5 @@
 import json
+import os
 import struct
 from types import SimpleNamespace
 
@@ -95,8 +96,8 @@ def test_catalog_mapping():
     assert path in by_block[12345]
 
 
-def _unity_index_fixture():
-    path = "Data/ScriptConfig/Perform/Data/GalGame/Chapter240/test.asset"
+def _unity_index_fixture(stride=44):
+    path = "Data/ScriptConfig/Perform/Data/GalGame/Chapter250/test.asset"
     asset_hash = xxhash.xxh64(("assets/napresources/" + path).lower().encode()).intdigest()
     raw = bytearray(b"\x03\x00\x00\x00Res\x00")
     raw.extend(struct.pack("<I", 1))
@@ -104,20 +105,28 @@ def _unity_index_fixture():
     raw.extend(struct.pack("<I", 2))
     # The selected bundle is second, and points to the second block. Nonzero
     # metadata catches reuse of the old stride and block-id offset.
-    raw.extend(struct.pack("<IQQ6I", 0, 11, 22, 33, 3, 3, 2, 2, 44))
-    raw.extend(struct.pack("<IQQ6I", 1, 55, 66, 77, 3, 3, 2, 2, 88))
+    if stride == 44:
+        raw.extend(struct.pack("<IQQ6I", 0, 11, 22, 33, 3, 3, 2, 2, 44))
+        raw.extend(struct.pack("<IQQ6I", 1, 55, 66, 77, 3, 3, 2, 2, 88))
+    else:
+        raw.extend(struct.pack("<IQQ4I", 0, 11, 22, 33, 0, 2, 44))
+        raw.extend(struct.pack("<IQQ4I", 1, 55, 66, 77, 2, 2, 88))
     raw.extend(struct.pack("<I", 2))
     raw.extend(struct.pack("<IIB", 12345, 0, 3))
     raw.extend(struct.pack("<IIB", 67890, 0, 3))
     return bytes(raw), path, asset_hash
 
 
-def test_unity_index_maps_assets_and_blocks():
-    raw, path, asset_hash = _unity_index_fixture()
-    catalog = Catalog.from_unity_index(raw)
+@pytest.mark.parametrize("stride", [44, 36])
+def test_unity_index_maps_assets_and_blocks(stride):
+    raw, path, asset_hash = _unity_index_fixture(stride)
+    catalog = Catalog.from_unity_index(raw + bytes(24))  # trailing dependency data
+    assert catalog.bundle_stride == stride
     assert (catalog.asset_count, catalog.bundle_count, catalog.block_count) == (1, 2, 2)
     assert map_story_assets(catalog, {path}) == ({67890: {path}}, 1)
     assert catalog.block_for_asset_hash({asset_hash}) == ({67890}, 1)
+    with pytest.raises(ValueError):
+        Catalog.from_unity_index(raw[:-1])
 
 
 @pytest.mark.parametrize("length", [0, 11, 20, 28, 90, 120, 137])
@@ -151,9 +160,18 @@ def test_catalog_and_resources_prefer_persistent_updates(tmp_path):
             {"remoteName": "Blocks/2.blk", "tags": [1]},
             {"remoteName": "Blocks/1.blk"},
         ]}), encoding="utf-8")
+    os.utime(root / "StreamingAssets/res_version", (100, 100))
+    os.utime(root / "Persistent/res_version_persist", (200, 200))
     assert find_catalog_block(tmp_path) == patch / "1.blk"
     assert find_resource_block(tmp_path, 2) == patch / "2.blk"
     assert find_resource_block(tmp_path, 3) == base / "3.blk"
+    assert find_resource_block(tmp_path, 4) is None
+    (patch / "4.blk").write_bytes(b"old patch only")
+
+    # A base update can leave both the old index and old blocks on disk.
+    os.utime(root / "StreamingAssets/res_version", (300, 300))
+    assert find_catalog_block(tmp_path) == base / "1.blk"
+    assert find_resource_block(tmp_path, 2) == base / "2.blk"
     assert find_resource_block(tmp_path, 4) is None
 
 

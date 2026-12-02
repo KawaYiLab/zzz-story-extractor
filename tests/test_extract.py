@@ -24,6 +24,50 @@ def _write(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
+def test_extract_3_4_chapter_with_filecfg_metadata(tmp_path):
+    data_dir = tmp_path / "data"
+    line = "Main_GalGame_Chapter250_125000001_001"
+    avatar = {"HIEFBLJIGBM": 1011, "NGPODGLHJCJ": "Avatar_Anby", "LEMLMEPLAON": "Anbi",
+              "MDDPFFLJMNM": 1, "MCHCKCEPEHJ": 0}
+    payloads = {
+        "TextMap/TextMapTemplateTb.json": {
+            line: "这边走。",
+            "Title_1": "初次会面",
+            "Intro_1": "一行人来到会合地点。",
+            "QuestName_1": "出发",
+            "Avatar_Anby": "安比",
+        },
+        "FileCfg/PerformTemplateTb.json": {"LKBLDNAAJBB": [
+            {"HIEFBLJIGBM": 125000001, "IINGKMLPOON": "Title_1", "MJOBJMPPGAP": "Intro_1",
+             "BEHBHMLCLPC": "Data/ScriptConfig/Perform/Data/GalGame/Chapter250/Main_GalGame_Chapter250_125000001.asset"},
+        ]},
+        "FileCfg/ArchivePerformTemplateTb.json": {"LKBLDNAAJBB": [
+            {"HIEFBLJIGBM": 990101, "CHBNHJFKHCG": 125000001},
+        ]},
+        "FileCfg/QuestConfigTemplateTb.json": {"LKBLDNAAJBB": [
+            {"IPJDCPIGMJG": 9901, "GDBJBIOGFDH": "QuestName_1"},
+        ]},
+        "FileCfg/OngoingTipsConfigTemplateTb.json": {"LKBLDNAAJBB": [
+            {"DPMEODLNDGM": line, "JEHIODCMAED": "Avatar_Anby"},
+        ]},
+        "FileCfg/AvatarBaseTemplateTb.json": {"LKBLDNAAJBB": [avatar]},
+    }
+    for rel in REQUIRED_FILES:
+        _write(data_dir / rel, payloads.get(rel, {}))
+
+    out_dir = tmp_path / "out"
+    extract(out_dir=out_dir, data_dir=data_dir, game_dir=tmp_path / "no-game")
+    row = json.loads((out_dir / "story.jsonl").read_text(encoding="utf-8"))
+    assert row["chapter_label"] == "第三季 第五章 长日终尽"
+    assert row["scene_title"] == "初次会面"
+    assert row["scene_intro"] == "一行人来到会合地点。"
+    assert row["quest_name"] == "出发"
+    assert row["speaker"] == "安比"
+    manifest = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["counts"]["lore"]["lore_agents"] == 1
+    assert not manifest["validation"]["issues"]
+
+
 def test_extract_fixture(tmp_path, monkeypatch):
     data = tmp_path / "data"
     text_map = {

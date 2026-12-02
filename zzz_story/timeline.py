@@ -8,8 +8,14 @@ import struct
 from dataclasses import dataclass
 from pathlib import Path
 
-from .catalog import find_resource_block, map_story_assets
+from .catalog import (
+    find_resource_block,
+    map_story_assets,
+    resource_block_dirs,
+    resource_manifest,
+)
 from .clean import clean_text
+from .filecfg import field_value, table_rows
 from .mhy1 import extract_mhy_files
 from .perform import utf16_ascii_strings
 
@@ -86,9 +92,9 @@ def clips_from_cab(cab: bytes) -> list[TimelineClip]:
 
 def timeline_asset_paths(perform: object, files) -> set[str]:
     names: set[str] = set()
-    for row in perform.get("IAEFFFFLKNB", []) if isinstance(perform, dict) else []:
+    for row in table_rows(perform):
         for field in ("BCKKFAEFDPP", "LGJCAHIEBBK"):
-            value = row.get(field)
+            value = field_value(row, field)
             if isinstance(value, str) and value.startswith("TL_") and "ChatPlus" in value:
                 names.add(value)
     paths: set[str] = set()
@@ -109,10 +115,9 @@ def scan_timeline_clips(game_dir: Path, catalog, perform: object) -> list[Timeli
     Tag 2 contains serialized configuration. No filename or version-specific
     block ID is pinned; patched paths take priority over the base install.
     """
-    root = game_dir / "ZenlessZoneZero_Data"
     config_paths: dict[str, Path] = {}
-    for rel in ("StreamingAssets/res_version", "Persistent/res_version_persist"):
-        manifest = root / rel
+    for blocks in reversed(resource_block_dirs(game_dir)):
+        manifest = resource_manifest(blocks)
         if not manifest.is_file():
             continue
         payload = json.loads(manifest.read_text(encoding="utf-8"))
@@ -123,11 +128,13 @@ def scan_timeline_clips(game_dir: Path, catalog, perform: object) -> list[Timeli
             path = manifest.parent / remote
             if path.is_file():
                 config_paths[remote] = path
-    paths: set[str] = set()
-    for number, path in enumerate(config_paths.values(), 1):
-        if number % 100 == 0:
-            print(f"  timeline config block {number}/{len(config_paths)}")
-        paths.update(timeline_asset_paths(perform, extract_mhy_files(path.read_bytes())))
+    def config_cabs():
+        for number, path in enumerate(config_paths.values(), 1):
+            if number % 100 == 0:
+                print(f"  timeline config block {number}/{len(config_paths)}")
+            yield from extract_mhy_files(path.read_bytes())
+
+    paths = timeline_asset_paths(perform, config_cabs())
     by_block, matched = map_story_assets(catalog, paths)
     print(f"  timeline prefabs: {len(paths)} paths, {matched} matched, {len(by_block)} blocks")
     result: set[TimelineClip] = set()
@@ -153,11 +160,11 @@ def link_main_copies(clips: list[TimelineClip], text_map, perform: object) -> di
         return clean_text(text_map.get(main_key), "M") == clean_text(text_map.get(clip_key), "M")
 
     routes: dict[tuple[str, str], set[str]] = {}
-    for row in perform.get("IAEFFFFLKNB", []) if isinstance(perform, dict) else []:
+    for row in table_rows(perform):
         for field, side in (("BCKKFAEFDPP", "M"), ("LGJCAHIEBBK", "F")):
-            name = row.get(field)
+            name = field_value(row, field)
             if isinstance(name, str):
-                routes.setdefault((str(row.get("PFOAJKNPCHL")), name), set()).add(side)
+                routes.setdefault((str(field_value(row, "PFOAJKNPCHL")), name), set()).add(side)
     groups: dict[tuple[str, str, str], list[TimelineClip]] = {}
     for clip in clips:
         voice = VOICE_RE.fullmatch(clip.voice_key)

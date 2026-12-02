@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .clean import clean_text
+from .filecfg import field_name, field_value, table_rows
 from .lore_machine import selected_variant
 
 MESSAGE_TABLES = (
@@ -23,15 +24,6 @@ _TEXT_FIELDS = {
 }
 
 
-def _rows(payload):
-    if isinstance(payload, list):
-        return [row for row in payload if isinstance(row, dict)]
-    if isinstance(payload, dict):
-        values = payload.get("IAEFFFFLKNB", [])
-        return [row for row in values if isinstance(row, dict)] if isinstance(values, list) else []
-    return []
-
-
 def message_metadata(config_payload, group_payload, npc_payload, item_payload, tm, *, protagonist: str = "M") -> dict:
     """Keep alternative identity fields and events instead of selecting a guess.
 
@@ -40,24 +32,24 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
     Source references are exact keys, never digit-prefix inference.
     """
     names = defaultdict(list)
-    for row in _rows(npc_payload):
-        names[row.get("PFOAJKNPCHL")].append(row)
+    for row in table_rows(npc_payload):
+        names[field_value(row, "PFOAJKNPCHL")].append(row)
 
     def identities(ids):
         result = []
         for ident in sorted(set(ids)):
             for row in names.get(ident, []):
-                name_key = row.get("HAKHHHCAENA")
+                name_key = field_value(row, "HAKHHHCAENA")
                 result.append({"id": ident, "name_key": name_key,
                                "name": clean_text(tm.get(name_key or ""), protagonist=protagonist).text or None})
         return result
 
     group_rows = defaultdict(list)
-    for row in _rows(group_payload):
-        group_rows[str(row.get("EGBBBFIINLO"))].append(row)
+    for row in table_rows(group_payload):
+        group_rows[str(field_value(row, "EGBBBFIINLO"))].append(row)
     contacts = {}
     for thread, values in group_rows.items():
-        ids = [row.get("GJMPCHPFOMM", 0) for row in values]
+        ids = [field_value(row, "GJMPCHPFOMM", 0) for row in values]
         candidates = identities(ids)
         displays = {item["name"] for item in candidates}
         contacts[thread] = {"contact": next(iter(displays)) if len(set(ids)) == 1 and len(displays) == 1 and None not in displays else None,
@@ -65,21 +57,22 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
 
     events = []
     by_source = defaultdict(list)
-    for row in _rows(config_payload):
-        sender_ids = [row.get(field, 0) for field in ("NMIFFJEFBJI", "HPKJODNLJOA")]
+    for row in table_rows(config_payload):
+        sender_ids = [field_value(row, field, 0) for field in ("NMIFFJEFBJI", "HPKJODNLJOA")]
         candidates = identities(sender_ids)
         displays = {item["name"] for item in candidates}
         agreed = len(set(sender_ids)) == 1 and bool(sender_ids[0]) and len(displays) == 1 and None not in displays
         sender = next(iter(displays)) if agreed else None
         event = {
-            "config_id": row.get("PFOAJKNPCHL"), "thread_id": str(row.get("EGBBBFIINLO")),
-            "section": row.get("HBPLELJNAEA"), "sender": sender,
+            "config_id": field_value(row, "PFOAJKNPCHL"), "thread_id": str(field_value(row, "EGBBBFIINLO")),
+            "section": field_value(row, "HBPLELJNAEA"), "sender": sender,
             "sender_status": "resolved" if sender else "unresolved",
             "sender_source": "message_config_identity" if sender else "none",
             "sender_candidates": candidates, "sender_ids": sender_ids,
             "config_row": row, "references": [], "chronology_status": "unknown",
         }
-        for field, role in _TEXT_FIELDS.items():
+        for legacy_field, role in _TEXT_FIELDS.items():
+            field = field_name(row, legacy_field)
             key = row.get(field)
             if not isinstance(key, str) or not key:
                 continue
@@ -103,9 +96,10 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
                                        "sender_candidates": candidates if role == "message" else []})
         events.append(event)
     items = []
-    for row in _rows(item_payload):
+    for row in table_rows(item_payload):
         refs = []
-        for field in ("AJEGPOBMPCG", "DOPCCNPLNAF", "GOHLPPCCDPJ"):
+        for legacy_field in ("AJEGPOBMPCG", "DOPCCNPLNAF", "GOHLPPCCDPJ"):
+            field = field_name(row, legacy_field)
             key = row.get(field)
             if isinstance(key, str) and key:
                 raw = tm.get(key)
@@ -113,7 +107,7 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
                 refs.append({"source_field": field, "source_key": key, "raw_text": raw,
                              "text": ct.text, "text_variants": ct.variants,
                              "selected_variant": selected_variant(ct, protagonist)})
-        items.append({"item_id": row.get("HJOEBMMFOMB"), "config_row": row, "references": refs})
+        items.append({"item_id": field_value(row, "HJOEBMMFOMB"), "config_row": row, "references": refs})
     return {"by_source": dict(by_source), "contacts": contacts, "events": events, "items": items}
 
 
