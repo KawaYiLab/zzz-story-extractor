@@ -20,6 +20,8 @@
 
 原有的 `IK_ACCOUNT`、`IK_PASSWORD` 和 `IK_TOKEN` 环境变量仍可用。设置了管理员令牌 `IK_TOKEN` 就会直接上传。自建后端可用 `IK_SERVER` 指定地址。
 
+游戏更新后的提取、后端映射和上线验收请按 [剧情语料版本发布检查清单](docs/release-checklist.md) 执行。
+
 ## 许可与来源
 
 代码采用 [MIT 许可](LICENSE)。游戏文本版权归米哈游所有，请勿公开分发提取的语料。
