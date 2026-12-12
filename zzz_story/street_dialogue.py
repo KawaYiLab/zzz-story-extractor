@@ -21,6 +21,7 @@ STREET_DIALOGUE_PREFIXES = (
     # separate even when scene numbers or dialogue text coincide.
     "Bubble_PasserBy_", "Activity_Bubble_PasserBy21Spring_",
     "Enclave_Bubble_PasserByWhitFiled_",
+    "Chat_PasserBy00_", "Chat_StoreNPC_",
 )
 _NAME = re.compile(r"^(.*)_(?:Name|name)_?\d*[MF]?$")
 _METADATA = re.compile(r"(?:^|_)(?:[A-Za-z]*Name|Nametag)(?:_?\d*[MF]?)?$", re.IGNORECASE)

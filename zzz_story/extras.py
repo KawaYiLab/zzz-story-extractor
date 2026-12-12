@@ -22,7 +22,7 @@ from .chapters import chapter_info
 from .clean import clean_text, dialogue_readings
 from .content import DOMAIN_LABELS, EXTRA_DOMAINS, ContentKey, classify_key
 from .dedupe import display_side
-from .event_names import EventName, infer_event_names
+from .event_names import EventName, infer_companion_names, infer_event_names
 from .keys import natural_scene_key, source_gender_pairs
 from .narrative import annotate_attribution
 
@@ -32,9 +32,10 @@ _FAMILY_ORDER = {
     "Chat": 1,
     "ChatAudio": 2,
     "ChatPlus": 3,
-    "BubbleStory": 4,
-    "Bubble": 5,
-    "AutoEvent": 6,
+    "Timeline": 4,
+    "BubbleStory": 5,
+    "Bubble": 6,
+    "AutoEvent": 7,
 }
 # Domains whose source tags name an event; others keep their tag or chapter.
 NAMED_DOMAINS = ("activity", "side")
@@ -88,6 +89,7 @@ def extract_extras(
     quest_names: dict[int, str] | None = None,
     domains: Iterable[str] = EXTRA_DOMAINS,
     candidates: list[ContentKey] | None = None,
+    avatar_base_data=None,
 ) -> tuple[list[dict], ExtraStats]:
     """Return ``(records, stats)`` for the selected extra domains.
 
@@ -125,17 +127,22 @@ def extract_extras(
 
     # Infer per domain so tags are matched bare (``ZenkovS1``, not ``side.ZenkovS1``).
     sources: dict[str, dict[str, dict]] = {}
+    companion_tags: set[str] = set()
     for parsed, text, *_ in pending:
         if parsed.domain in NAMED_DOMAINS:
             tag = parsed.group.split(".", 1)[1]
             group = sources.setdefault(parsed.domain, {}).setdefault(tag, {"scenes": set(), "text": []})
             group["scenes"].add(parsed.scene)
             group["text"].append(text)
+        elif parsed.domain == "companion":
+            companion_tags.add(parsed.group.split(".", 1)[1])
     event_names: dict[str, EventName] = {}
     for domain, groups in sources.items():
         joined = {tag: {"scenes": row["scenes"], "text": "\n".join(row["text"])} for tag, row in groups.items()}
         for tag, name in infer_event_names(text_map, joined, quest_names).items():
             event_names[f"{domain}.{tag}"] = name
+    for tag, name in infer_companion_names(text_map, companion_tags, avatar_base_data).items():
+        event_names[f"companion.{tag}"] = name
     stats.named_groups = len(event_names)
     stats.group_names = {
         group: {"name": name.name, "source": name.source, "evidence": name.evidence}

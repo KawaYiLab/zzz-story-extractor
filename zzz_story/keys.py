@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .chapters import tl_chapter_token
 from .clean import clean_text
 from .dedupe import paired_route_order, referenced_sides
 
@@ -35,6 +36,52 @@ _LEGACY_OPTION_RE = re.compile(r"^(\d+)_Option(\d+)(?:_(\d+))?([MF])?(?:_Main)?$
 # Only numeric chapter tokens are mainline; ``GalGame_ChapterMana`` is an
 # agent story and is handled by ``extras.py``.
 LEGACY_GALGAME_RE = re.compile(r"^GalGame_(Chapter\d+)_([^_]+)_(.+)$")
+_TL_C_CHATPLUS_RE = re.compile(r"^TL_(C\d+)_ChatPlus_(.+)$")
+_TL_C_SCENE_RE = re.compile(r"^TL_(C\d+)_(.+)$")
+_TL_CSR_C_RE = re.compile(r"^TL_(Csr|QTE|Cs|TL)_(C\d+)_(.+)$")
+_TL_CSR_MAINSTORY_RE = re.compile(r"^TL_Csr_Main(?:Story|Stroy)_(.+)_(\d+[MF]?)$")
+_TL_TAIL_PATTERNS = (
+    re.compile(r"^(?P<scene>.+)_(?P<suffix>Option\d+(?:_\d+)?[MF]?)$", re.IGNORECASE),
+    re.compile(r"^(?P<scene>.+)_(?P<suffix>(?:Name|name)(?:_?\d+)?[MF]?)$"),
+    re.compile(r"^(?P<scene>.+)_(?P<suffix>\d+[MF]?)$"),
+)
+
+
+def _split_tl_scene_suffix(rest: str) -> tuple[str, str] | None:
+    for pattern in _TL_TAIL_PATTERNS:
+        if match := pattern.match(rest):
+            return match.group("scene"), match.group("suffix")
+    return None
+
+
+def parse_tl_main_key(key: str) -> ParsedKey | None:
+    """Parse mainline ``TL_*`` keys into chapter/scene/line, or ``None`` for non-mainline."""
+    if not key.startswith("TL_"):
+        return None
+    match = _TL_C_CHATPLUS_RE.match(key)
+    if match:
+        ch = tl_chapter_token(match.group(1))
+        tail = _split_tl_scene_suffix(match.group(2))
+        if ch and tail:
+            return _scene_key(key, "ChatPlus", ch, *tail)
+    match = _TL_C_SCENE_RE.match(key)
+    if match:
+        ch = tl_chapter_token(match.group(1))
+        tail = _split_tl_scene_suffix(match.group(2))
+        if ch and tail:
+            return _scene_key(key, "Timeline", ch, *tail)
+    match = _TL_CSR_C_RE.match(key)
+    if match:
+        ch = tl_chapter_token(match.group(2))
+        tail = _split_tl_scene_suffix(match.group(3))
+        if ch and tail:
+            return _scene_key(key, "Timeline", ch, f"{match.group(1)}_{tail[0]}", tail[1])
+    match = _TL_CSR_MAINSTORY_RE.match(key)
+    if match:
+        ch = tl_chapter_token(match.group(1))
+        if ch:
+            return _scene_key(key, "Timeline", ch, match.group(1), match.group(2))
+    return None
 
 
 def split_scene_variant(scene: str) -> tuple[str, str | None]:
@@ -181,6 +228,9 @@ def parse_key(key: str) -> ParsedKey | None:
             ch_raw, sc, ln_raw = "Other", key, "0"
         line_no = int(re.sub(r"\D", "", ln_raw) or "0")
         return ParsedKey(key, "CS", ch_raw, sc, "line", line_no, None, None)
+
+    if key.startswith("TL_"):
+        return parse_tl_main_key(key)
 
     return None
 

@@ -26,7 +26,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-from .keys import split_scene_variant
+from .keys import parse_tl_main_key, split_scene_variant
 from .partner_dialogue import PARTNER_DIALOGUE_PREFIXES
 from .street_dialogue import STREET_DIALOGUE_PREFIXES
 
@@ -96,9 +96,25 @@ _PREFIX_CHAT_DOMAINS = {
     "PartnerTalk": "lore",
     "PasserBy": "lore",
 }
-# Timeline subtitles: ``TL_C30_ChatPlus`` belongs to the mainline timeline
-# reader (timeline.py); ``TL_Activity*`` and ``TL_PartnerDate`` do not.
-_TIMELINE_RE = re.compile(r"^TL_(?P<tag>[^_]+)_(?P<kind>[A-Za-z]+)_(?P<scene>\d+)_(?P<suffix>.+)$")
+# Timeline subtitles: mainline ``TL_*`` keys are handled by ``parse_tl_main_key``;
+# non-mainline ``TL_*`` keys (``TL_Activity*``, ``TL_PartnerDate*``, etc.) are classified here.
+_AVATAR_DIALOGUE_RE = re.compile(r"^(?P<family>Chat|Bubble)_Avatar_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_BUBBLE_ASTRA_RE = re.compile(r"^BubbleAstra_(?P<scene>\d+)_(?P<suffix>.+)$")
+_ONGOING_CINEMA_RE = re.compile(r"^Activity_OngoingCinema_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_BATTLE_TOWER_INTRO_RE = re.compile(r"^BattleTownerIntro_(?P<scene>\d+)_(?P<suffix>.+)$")
+_BATTLE_TOWER_CHAT_RE = re.compile(r"^BattleTowner(?P<season>S\d+)_Chat_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_SIDE_NUM_RE = re.compile(r"^Side_\d+_(?P<tag>[^_]+)_(?P<scene>\d+)_(?P<suffix>.+)$")
+_LOWER_SIDE_RE = re.compile(r"^(?P<kind>sidechat|sidebubble)_(?P<tag>[^_]+)_(?P<rest>.+)$")
+_SIDE_BUBBLE_CHAT_RE = re.compile(r"^SideBubbleChat_(?P<tag>[^_]+)_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_CONCEAL_CHAT_RE = re.compile(r"^ConcealChat_(?P<tag>[^_]+)_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_CLUE_LIMBO_RE = re.compile(r"^Clue_(?P<tag>Limbo\d+)_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_INLEVEL_PREFIX_RE = re.compile(r"^InLevel(?P<family>Chat|Bubble)_(?P<tag>[^_]+)_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_INLEVEL_ONGOING_RE = re.compile(r"^Inlevel_Ongoing_(?P<tag>[^_]+)_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_MAIN_BUBBLE_RE = re.compile(r"^MainBubble_(?P<tag>Chapter[^_]+)_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_BUBBLE_CHAT_RE = re.compile(r"^BubbleChat_(?P<tag>[^_]+)_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_GALGAME_CH0_NEW_RE = re.compile(r"^Galgame_Chapter0_New_(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_BUBBLE_CHAPTER_RE = re.compile(r"^Bubble_(?P<tag>Chapter[^_]+)_(?:Inlevel_)?(?P<scene>[^_]+)_(?P<suffix>.+)$")
+_BUBBLE_CHAPTER_SINGLE_RE = re.compile(r"^Bubble_(?P<tag>Chapter[^_]+)_Inlevel_(?P<suffix>\d+[MF]?)$")
 # Families lore.py extracts (partner talks and dates, street and store NPCs).
 # Checked before every other rule so no key is written to two outputs.
 LORE_PREFIXES = PARTNER_DIALOGUE_PREFIXES + STREET_DIALOGUE_PREFIXES
@@ -169,6 +185,86 @@ def _kind(raw: str) -> str | None:
     return None
 
 
+def _split_scene_suffix(tokens: list[str]) -> tuple[str, str]:
+    """Split trailing line/name/option suffix tokens from scene tokens."""
+    if len(tokens) >= 2 and tokens[-2].lower() == "name":
+        return "_".join(tokens[:-2]) or "0", "_".join(tokens[-2:])
+    if tokens[-1].lower().startswith("name"):
+        return "_".join(tokens[:-1]) or "0", tokens[-1]
+    if len(tokens) >= 2 and re.fullmatch(r"Option\d+[MF]?", tokens[-2], re.IGNORECASE):
+        return "_".join(tokens[:-2]) or "0", "_".join(tokens[-2:])
+    return "_".join(tokens[:-1]) or "0", tokens[-1]
+
+
+def _classify_tl_extra(key: str) -> ContentKey | None:
+    rest = key[3:]
+    parts = rest.split("_")
+    if len(parts) < 2 or _TEST_TAG_RE.search(rest):
+        return None
+    if parts[0].startswith("PartnerDate"):
+        domain = "companion"
+        tag = parts[0]
+        body = parts[1:]
+        if body and (detected := _kind(body[0])):
+            family = detected
+            body = body[1:]
+        else:
+            family = "Timeline"
+    elif len(parts) >= 3 and parts[0] == "Csr" and parts[1] == "Character":
+        domain = "companion"
+        tag = parts[2]
+        family = "Timeline"
+        body = parts[3:]
+    elif len(parts) >= 3 and parts[0] == "Csr" and parts[1] in {"MainStory", "MainStroy"}:
+        domain = "other"
+        tag = "CsrMainStory"
+        family = "Timeline"
+        body = parts[2:]
+    elif parts[0].startswith("Side"):
+        domain = "side"
+        tag = parts[0]
+        body = parts[1:]
+        if body and (detected := _kind(body[0])):
+            family = detected
+            body = body[1:]
+        else:
+            family = "Timeline"
+    elif len(parts) >= 3 and parts[0] in {"Cs", "Csr", "QTE", "TL"}:
+        domain = "activity"
+        tag = parts[1]
+        family = "Timeline"
+        body = parts[2:]
+    else:
+        domain = "activity"
+        tag = parts[0]
+        body = parts[1:]
+        if body and (detected := _kind(body[0])):
+            family = detected
+            body = body[1:]
+        elif body and body[0].lower() == "chatplus":
+            family = "ChatPlus"
+            body = body[1:]
+        else:
+            family = "Timeline"
+    if not body:
+        return None
+    scene, suffix = _split_scene_suffix(body) if len(body) >= 2 else ("0", body[0])
+    kind, line_no, sub, variant, option = parse_suffix(suffix)
+    if kind == "other":
+        return None
+    return ContentKey(key, domain, family, tag, scene, kind, line_no, sub, variant, option)
+
+
+def _extra_match(key: str, domain: str, family: str, tag: str, scene: str, suffix: str) -> ContentKey | None:
+    if _TEST_TAG_RE.search(tag):
+        return None
+    scene_clean, scene_variant = split_scene_variant(scene)
+    kind, line_no, sub, variant, option = parse_suffix(suffix)
+    if kind == "other":
+        return None
+    return ContentKey(key, domain, family, tag, scene_clean, kind, line_no, sub, variant or scene_variant, option)
+
+
 def classify_key(key: str) -> ContentKey | None:
     """Classify one TextMap key, or ``None`` when it is not narrative text."""
     if key.startswith(LORE_PREFIXES):
@@ -207,14 +303,38 @@ def classify_key(key: str) -> ContentKey | None:
         if key.startswith(prefix):
             return ContentKey(key, domain, prefix.rstrip("_"), "", "", "other")
 
-    match = _TIMELINE_RE.match(key)
-    if match:
-        tag = match["tag"]
-        if re.fullmatch(r"C\d+", tag) or tag.startswith(("Csr", "Cs", "QTE", "TL")):
-            return ContentKey(key, "main", "ChatPlus", tag, "", "other")
-        domain = "companion" if tag.startswith("PartnerDate") else "activity"
-        kind, line_no, sub, variant, option = parse_suffix(match["suffix"])
-        return ContentKey(key, domain, _kind(match["kind"]) or "ChatPlus", tag, match["scene"], kind, line_no, sub, variant, option)
+    if key.startswith("TL_"):
+        tl_main = parse_tl_main_key(key)
+        if tl_main is not None and tl_main.kind != "other":
+            return ContentKey(key, "main", tl_main.family, tl_main.chapter_token, tl_main.scene, "other")
+        return _classify_tl_extra(key)
+
+    for regex, builder in (
+        (_AVATAR_DIALOGUE_RE, lambda m: ("companion", m["family"], "Avatar", m["scene"], m["suffix"])),
+        (_BUBBLE_ASTRA_RE, lambda m: ("companion", "Bubble", "Astra", m["scene"], m["suffix"])),
+        (_ONGOING_CINEMA_RE, lambda m: ("activity", "OngoingCinema", "Cinema", m["scene"], m["suffix"])),
+        (_BATTLE_TOWER_INTRO_RE, lambda m: ("activity", "Chat", "BattleTowerIntro", m["scene"], m["suffix"])),
+        (_BATTLE_TOWER_CHAT_RE, lambda m: ("activity", "Chat", f"BattleTower{m['season']}", m["scene"], m["suffix"])),
+        (_SIDE_NUM_RE, lambda m: ("side", "Chat", m["tag"], m["scene"], m["suffix"])),
+        (_SIDE_BUBBLE_CHAT_RE, lambda m: ("side", "Bubble", m["tag"], m["scene"], m["suffix"])),
+        (_CONCEAL_CHAT_RE, lambda m: ("side", "Chat", f"Conceal{m['tag']}", m["scene"], m["suffix"])),
+        (_CLUE_LIMBO_RE, lambda m: ("hollow", "Chat", m["tag"], m["scene"], m["suffix"])),
+        (_INLEVEL_PREFIX_RE, lambda m: ("hollow", m["family"], m["tag"], m["scene"], m["suffix"])),
+        (_INLEVEL_ONGOING_RE, lambda m: ("hollow", "Ongoing", m["tag"], m["scene"], m["suffix"])),
+        (_MAIN_BUBBLE_RE, lambda m: ("legacy", "Bubble", f"MainBubble{m['tag']}", m["scene"], m["suffix"])),
+        (_BUBBLE_CHAT_RE, lambda m: ("legacy", "Bubble", f"BubbleChat{m['tag']}", m["scene"], m["suffix"])),
+        (_GALGAME_CH0_NEW_RE, lambda m: ("legacy", "GalGame", "GalgameChapter0New", m["scene"], m["suffix"])),
+        (_BUBBLE_CHAPTER_SINGLE_RE, lambda m: ("legacy", "Bubble", f"Bubble{m['tag']}", "0", m["suffix"])),
+        (_BUBBLE_CHAPTER_RE, lambda m: ("legacy", "Bubble", f"Bubble{m['tag']}", m["scene"], m["suffix"])),
+    ):
+        if m := regex.match(key):
+            return _extra_match(key, *builder(m))
+
+    if m := _LOWER_SIDE_RE.match(key):
+        family = "Bubble" if m["kind"] == "sidebubble" else "Chat"
+        tokens = m["rest"].split("_")
+        scene, suffix = _split_scene_suffix(tokens) if len(tokens) >= 2 else ("0", tokens[0])
+        return _extra_match(key, "side", family, m["tag"], scene, suffix)
 
     match = _PREFIX_CHAT_RE.match(key)
     if match:

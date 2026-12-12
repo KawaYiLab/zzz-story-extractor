@@ -189,3 +189,88 @@ def _mentions(groups: dict[str, dict], titles) -> dict[str, str]:
         if tag not in best or score > best[tag][0]:
             best[tag] = (score, title)
     return {tag: title for tag, (_, title) in best.items()}
+
+
+_COMPANION_AGENT_ALIASES: dict[str, str] = {
+    "mana": "猫又",
+    "nekomiya": "猫又",
+    "anbysp": "零号·安比",
+    "activityspanbi": "零号·安比",
+    "no11": "「11号」",
+    "type11": "「11号」",
+    "qingyi": "青衣",
+    "harumasa": "浅羽悠真",
+    "harumasalevel": "浅羽悠真",
+    "lycaon": "莱卡恩",
+    "grace": "格莉丝",
+    "koleda": "珂蕾妲",
+    "rina": "丽娜",
+    "ellen": "艾莲",
+    "lighter": "莱特",
+    "astra": "耀嘉音",
+    "lucia": "卢西娅",
+    "burnice": "柏妮思",
+    "seed": "「席德」",
+    "trigger": "「扳机」",
+    "jufufu": "橘福福",
+}
+
+_COMPANION_SPECIAL_NAMES: dict[str, tuple[str, str]] = {
+    "avatar": ("街区角色气泡", "companion_activity"),
+    "special1undercoverrb": ("独家视界：卧底蓝调（简·杜）", "companion_special"),
+    "special2virtualrevenge": ("独家视界：虚拟杀机（月城柳）", "companion_special"),
+    "special3astranomicalmoment": ("独家视界：闪耀的此刻（耀嘉音）", "companion_special"),
+    "partnerdate": ("密友同行", "companion_mode"),
+    "activityrandomplay": ("Random Play 录像店日常", "companion_activity"),
+    "exploration": ("漫游探索", "companion_activity"),
+    "foodtruckremake": ("美味食光", "companion_activity"),
+}
+
+
+def infer_companion_names(
+    text_map,
+    tags: set[str] | list[str],
+    avatar_base_data=None,
+) -> dict[str, EventName]:
+    """Resolve Chinese display names for companion story tags."""
+    from .filecfg import field_value, table_rows
+
+    titles = _titles(text_map)
+    code_to_agent: dict[str, str] = dict(_COMPANION_AGENT_ALIASES)
+    for entry in table_rows(avatar_base_data or [], allow_other_wrapper=True):
+        code = str(field_value(entry, "FEKFJBFGANO") or "")
+        name = _clean_title(text_map.get(str(field_value(entry, "HAKHHHCAENA") or ""), ""))
+        if code and name:
+            code_to_agent.setdefault(re.sub(r"[^a-z0-9]", "", code.lower()), name)
+
+    names: dict[str, EventName] = {}
+    for tag in sorted(tags):
+        norm_full = re.sub(r"[^a-z0-9]", "", tag.lower())
+        if norm_full in _COMPANION_SPECIAL_NAMES:
+            label, src = _COMPANION_SPECIAL_NAMES[norm_full]
+            names[tag] = EventName(label, src, tag)
+            continue
+
+        stripped = re.sub(r"^Chapter", "", tag, flags=re.IGNORECASE)
+        is_level = stripped.lower().endswith("_level")
+        base_slug = stripped[:-6] if is_level else stripped
+        norm_base = re.sub(r"[^a-z0-9]", "", base_slug.lower())
+        agent_name = code_to_agent.get(norm_base) or code_to_agent.get(norm_full)
+
+        matched_title = None
+        for candidate in (f"{norm_base}tv", f"{norm_base}story", norm_base):
+            vals = {title for title, _ in titles.get(candidate, [])}
+            if len(vals) == 1:
+                matched_title = titles[candidate][0]
+                break
+
+        if matched_title:
+            title, key = matched_title
+            full_label = f"{agent_name}：{title}" if agent_name and agent_name not in title else title
+            names[tag] = EventName(full_label, "companion_title", key)
+        elif agent_name:
+            suffix = "秘闻（关卡）" if is_level else "秘闻"
+            names[tag] = EventName(f"{agent_name}{suffix}", "companion_agent", tag)
+
+    return _disambiguate(names)
+

@@ -63,6 +63,21 @@ REQUIRED_FILES = [
     "Data/_unsorted/VoiceData.json",
 ]
 
+# Season/codex tables added in 3.4.0+. Kept optional so older --data-dir
+# snapshots or future versions that drop/rename a seasonal table warn instead
+# of failing the entire extraction.
+OPTIONAL_FILES = [
+    "FileCfg/MonsterCardConfigTemplateTb.json",
+    "FileCfg/BMWCharacterCollectionConfigTemplateTb.json",
+    "FileCfg/BMWEventCollectionConfigTemplateTb.json",
+    "FileCfg/BMWEventNetChatTemplateTb.json",
+    "FileCfg/BMWTreasureCollectionConfigTemplateTb.json",
+    "FileCfg/AntiqueTextCollectionTemplateTb.json",
+    "FileCfg/NewsstandConfigTemplateTb.json",
+    "FileCfg/NewsADConfigTemplateTb.json",
+    "FileCfg/EmailConfigTemplateTb.json",
+]
+
 GAME_CANDIDATES = [
     Path(r"D:\米哈游\miHoYo Launcher\games\ZenlessZoneZero Game"),
     Path(r"C:\Program Files\HoYoPlay\games\ZenlessZoneZero Game"),
@@ -80,6 +95,14 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+class UpstreamFileMissing(FileNotFoundError):
+    """Every mirror answered 404: the file does not exist in that snapshot."""
+
+
+class _NotFound(RuntimeError):
+    pass
+
+
 def _http_get(url: str) -> requests.Response:
     response = requests.get(
         url,
@@ -89,6 +112,8 @@ def _http_get(url: str) -> requests.Response:
     )
     if response.status_code != 200:
         response.close()
+        if response.status_code == 404:
+            raise _NotFound(f"HTTP 404 for {url}")
         raise RuntimeError(f"HTTP {response.status_code} for {url}")
     return response
 
@@ -100,7 +125,9 @@ def download_file(rel_path: str, destination: Path, refresh: bool = False, *, ba
 
     tmp = destination.with_suffix(destination.suffix + ".part")
     errors: list[str] = []
-    for base in bases or (GITEA_RAW, GITHUB_RAW):
+    not_found = 0
+    mirrors = bases or (GITEA_RAW, GITHUB_RAW)
+    for base in mirrors:
         url = f"{base}/{rel_path}"
         try:
             response = _http_get(url)
@@ -123,13 +150,19 @@ def download_file(rel_path: str, destination: Path, refresh: bool = False, *, ba
             print(f"  saved {rel_path} ({written / 1e6:.1f} MB)")
             return destination
         except Exception as exc:  # noqa: BLE001 - try the mirror
+            not_found += isinstance(exc, _NotFound)
             errors.append(f"{url}: {exc}")
             try:
                 tmp.unlink(missing_ok=True)
             except OSError:
                 pass
             time.sleep(0.5)
-    raise RuntimeError("could not download " + rel_path + "\n" + "\n".join(errors))
+    message = "could not download " + rel_path + "\n" + "\n".join(errors)
+    # Only a 404 from every mirror means "absent upstream"; a timeout or 5xx on
+    # any mirror leaves the question open and must fail like any other error.
+    if not_found == len(mirrors):
+        raise UpstreamFileMissing(message)
+    raise RuntimeError(message)
 
 
 SOURCE_VERSION_CACHE = "source_version.txt"
@@ -198,6 +231,70 @@ def _language_files(lang: str) -> list[str]:
     ]
 
 
+def _collect_paths(root: Path, required: list[str], *, warn_missing: bool = False) -> dict[str, Path]:
+    paths = {rel: root / rel for rel in required}
+    for rel in OPTIONAL_FILES:
+        candidate = root / rel
+        if candidate.is_file():
+            paths[rel] = candidate
+        elif warn_missing:
+            print(f"warning: optional table missing under {root}: {rel}")
+    return paths
+
+
+def _snapshot_bases(commit: str) -> tuple[str, str]:
+    return (f"https://git.mero.moe/dimbreath/ZenlessData/raw/commit/{commit}",
+            f"https://raw.githubusercontent.com/malu-no996/ZenlessData/{commit}")
+
+
+def _known_absent(provenance: dict) -> set[str]:
+    absent = provenance.get("absent_optional")
+    return {rel for rel in absent if isinstance(rel, str)} if isinstance(absent, list) else set()
+
+
+def _fill_optional(target: Path, provenance: dict) -> None:
+    """Add optional tables a verified cache lacks, from the cache's own commit.
+
+    Caches written before a table became optional (or by an older extractor)
+    would otherwise silently never get it. Fetching from the recorded commit
+    keeps every file in one upstream snapshot. A table confirmed absent there
+    is recorded so later runs skip it; any other failure leaves the cache as
+    it was and is retried next run.
+    """
+    import tempfile
+
+    from .writers import write_json
+    files = provenance["files"]
+    absent = _known_absent(provenance)
+    missing = [rel for rel in OPTIONAL_FILES if rel not in files and rel not in absent]
+    if not missing:
+        return
+    print(f"缓存缺少 {len(missing)} 张可选表，正在从缓存记录的版本 {provenance['commit'][:12]} 补齐……")
+    bases = _snapshot_bases(provenance["commit"])
+    changed = False
+    with tempfile.TemporaryDirectory(prefix="optional-", dir=target.parent) as staging:
+        stage = Path(staging)
+        for rel in missing:
+            try:
+                download_file(rel, stage / rel, refresh=True, bases=bases)
+            except UpstreamFileMissing:
+                print(f"warning: optional table not in snapshot {provenance['commit'][:12]}: {rel}")
+                absent.add(rel)
+                changed = True
+                continue
+            except Exception as exc:  # noqa: BLE001 - cache stays usable; retried next run
+                print(f"WARNING: 可选表补齐失败，本次提取缺少对应内容，下次运行会重试（{rel}）: {exc}")
+                continue
+            files[rel] = {"sha256": sha256_file(stage / rel), "bytes": (stage / rel).stat().st_size}
+            destination = target / rel
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(stage / rel, destination)
+            changed = True
+    if changed:
+        provenance["absent_optional"] = sorted(absent)
+        write_json(target / SOURCE_PROVENANCE, provenance)
+
+
 def ensure_data(
     lang: str = "CHS",
     refresh: bool = False,
@@ -213,19 +310,27 @@ def ensure_data(
         missing = [rel for rel in required if not (data_dir / rel).exists()]
         if missing:
             raise FileNotFoundError("missing files under data-dir:\n" + "\n".join(missing))
-        return {rel: data_dir / rel for rel in required}
+        return _collect_paths(data_dir, required, warn_missing=True)
 
     target = CACHE_ROOT / DEFAULT_VERSION
     print(f"Preparing ZenlessData cache at {target}")
     provenance = None
     if not refresh and all((target / rel).is_file() for rel in required):
         if not (target / SOURCE_PROVENANCE).exists():
-            return {rel: target / rel for rel in required}
+            paths = _collect_paths(target, required)
+            lacking = [rel for rel in OPTIONAL_FILES if rel not in paths]
+            if lacking:
+                print(f"WARNING: 缓存 {target} 没有来源记录，无法按原版本补齐 {len(lacking)} 张可选表，"
+                      "对应内容（怪物图鉴、邮件、报刊等）不会提取；删除该目录后重新运行可下载完整快照：")
+                for rel in lacking:
+                    print(f"  - {rel}")
+            return paths
         provenance = _verified_provenance(target, required)
         local = re.search(r"\d+\.\d+\.\d+", game_version)
         if provenance:
             if not local or local.group() == provenance.get("version"):
-                return {rel: target / rel for rel in required}
+                _fill_optional(target, provenance)
+                return _collect_paths(target, required)
             print("本机游戏与缓存版本不同，正在检查数据源……")
         else:
             print("数据缓存不完整，正在重新下载……")
@@ -239,23 +344,41 @@ def ensure_data(
     target.parent.mkdir(parents=True, exist_ok=True)
     commit, version = _upstream_snapshot()
     if provenance and commit == provenance["commit"]:
-        return {rel: target / rel for rel in required}
-    bases = (f"https://git.mero.moe/dimbreath/ZenlessData/raw/commit/{commit}",
-             f"https://raw.githubusercontent.com/malu-no996/ZenlessData/{commit}")
+        _fill_optional(target, provenance)
+        return _collect_paths(target, required)
+    bases = _snapshot_bases(commit)
     with tempfile.TemporaryDirectory(prefix="snapshot-", dir=target.parent) as staging:
         stage = Path(staging)
         for rel in required:
             download_file(rel, stage / rel, refresh=True, bases=bases)
-        provenance = {"commit": commit, "version": version, "files": {
+        downloaded = list(required)
+        absent = []
+        for rel in OPTIONAL_FILES:
+            # Only "not in this snapshot" degrades; a network error aborts the
+            # refresh like a required table, keeping the old cache intact and
+            # never recording a partial snapshot as complete.
+            try:
+                download_file(rel, stage / rel, refresh=True, bases=bases)
+                downloaded.append(rel)
+            except UpstreamFileMissing:
+                print(f"warning: optional table not in snapshot {commit[:12]}: {rel}")
+                absent.append(rel)
+        provenance = {"commit": commit, "version": version, "absent_optional": absent, "files": {
             rel: {"sha256": sha256_file(stage / rel), "bytes": (stage / rel).stat().st_size}
-            for rel in required
+            for rel in downloaded
+            if (stage / rel).is_file()
         }}
-        for rel in required:
+        for rel in downloaded:
+            if not (stage / rel).is_file():
+                continue
             destination = target / rel
             destination.parent.mkdir(parents=True, exist_ok=True)
             os.replace(stage / rel, destination)
+        for rel in absent:
+            # A table the new snapshot lacks must not linger from an older one.
+            (target / rel).unlink(missing_ok=True)
         write_json(target / SOURCE_PROVENANCE, provenance)
-    return {rel: target / rel for rel in required}
+    return _collect_paths(target, required)
 
 
 def detect_game_dir(explicit: Path | None = None) -> Path | None:

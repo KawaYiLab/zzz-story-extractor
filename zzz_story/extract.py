@@ -6,6 +6,7 @@ import bisect
 import hashlib
 import re
 import time
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -68,6 +69,7 @@ MAIN_FAMILIES = {
     "Bubble",
     "ChatAudio",
     "ChatPlus",
+    "Timeline",
 }
 # Deterministic per-chapter block order.  GalGame (S2+) and MainChat (S1)
 # carry the main story; the rest is supplementary dialogue.  Cross-family
@@ -79,12 +81,13 @@ FAMILY_ORDER = {
     "Chat": 2,
     "ChatAudio": 3,
     "ChatPlus": 4,
-    "BubbleStory": 5,
-    "Bubble": 6,
-    "OngoingLevel": 7,
-    "OngoingMainCity": 8,
-    "Ongoing": 9,
-    "OngoingAntique": 10,
+    "Timeline": 5,
+    "BubbleStory": 6,
+    "Bubble": 7,
+    "OngoingLevel": 8,
+    "OngoingMainCity": 9,
+    "Ongoing": 10,
+    "OngoingAntique": 11,
 }
 
 NAME_IGNORE = {"选项", "玩家选项", "旁白"}
@@ -225,7 +228,7 @@ _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 
 def _load_scene_intros(data_paths: dict[str, Path], text_map: TextMap, *,
-                       json_loader: Callable[[Path], object] | None = None) -> dict[tuple[str, str], str]:
+                       json_loader: Callable[[Path], object] | None = None) -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], str]]:
     """Scene synopses: the one-sentence outline the game shows for each scene (``Intro_*``).
 
     Keyed by ``(family, scene)`` from the Perform row's asset file name, and only matched to a
@@ -234,23 +237,28 @@ def _load_scene_intros(data_paths: dict[str, Path], text_map: TextMap, *,
     Gendered synopses retain both readings.
     """
     intros: dict[tuple[str, str], str] = {}
+    intro_keys: dict[tuple[str, str], str] = {}
     perform_path = data_paths.get("FileCfg/PerformTemplateTb.json")
     if not (perform_path and perform_path.exists()):
-        return intros
+        return intros, intro_keys
     try:
         perf = (json_loader or read_json)(perform_path)
     except Exception:
-        return intros
+        return intros, intro_keys
     for row in table_rows(perf):
-        raw = text_map.get(field_value(row, "BCGIEODKGDG") or "")
+        key = field_value(row, "BCGIEODKGDG") or ""
+        raw = text_map.get(key)
         intro = catalog_text(raw).strip() if isinstance(raw, str) else ""
         if len(_CJK_RE.findall(intro)) < 4 or _INTRO_PLACEHOLDER_RE.search(intro):
             continue
         name = (field_value(row, "BCKKFAEFDPP") or "").rsplit("/", 1)[-1]
         match = _PERFORM_SCENE_RE.fullmatch(name)
         if match:
-            intros[(match.group(1), match.group(2))] = intro
-    return intros
+            pair = (match.group(1), match.group(2))
+            intros[pair] = intro
+            if key:
+                intro_keys[pair] = key
+    return intros, intro_keys
 
 
 def _load_archive_order(data_paths: dict[str, Path], text_map: TextMap) -> tuple[dict[str, tuple[int, int]], dict[int, str]]:
@@ -419,7 +427,7 @@ def extract(
     costumes = costume_prefixes(text_map)
     print(f"  protagonist forms: {len(costumes)} ({', '.join(sorted(costumes))})")
     scene_titles = _load_scene_titles(data_paths, text_map, json_loader=load_input_json)
-    scene_intros = _load_scene_intros(data_paths, text_map, json_loader=load_input_json)
+    scene_intros, scene_intro_keys = _load_scene_intros(data_paths, text_map, json_loader=load_input_json)
     scene_order, quest_names = _load_archive_order(data_paths, text_map)
     if scene_order:
         print(f"  story archive: {len(scene_order)} ordered scenes, {len(quest_names)} quest names")
@@ -453,7 +461,7 @@ def extract(
     candidates = []
     for key in text_map.keys():
         if not (
-            key.startswith(("Main_", "MainChat_", "Comic_", "CS_"))
+            key.startswith(("Main_", "MainChat_", "Comic_", "CS_", "TL_"))
             or LEGACY_GALGAME_RE.match(key)
         ):
             continue
@@ -487,9 +495,78 @@ def extract(
         en_map=en_map, json_loader=load_input_json,
     )
     del en_map
+    linked_tl_keys: set[str] = set()
+    linked_scene_texts: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+    for k in main_keys:
+        if k.startswith("TL_"):
+            continue
+        info = speaker_index.lookup(k)
+        if info and info.timeline and (tl_key := info.timeline.get("text_key")):
+            linked_tl_keys.add(tl_key)
+            if tl_parsed := parse_key(tl_key):
+                sc_key = (tl_parsed.chapter_token, tl_parsed.family, tl_parsed.scene)
+                for raw_k in (k, tl_key):
+                    raw_val = text_map.get(raw_k)
+                    if isinstance(raw_val, str) and raw_val:
+                        for gender in ("M", "F"):
+                            cleaned_txt = clean_cached(raw_val, gender).text.strip()
+                            if cleaned_txt:
+                                linked_scene_texts[sc_key].add(cleaned_txt)
+    chapter_main_texts: dict[str, set[str]] = defaultdict(set)
+    supplement_texts: set[str] = set()
+    tl_scene_stats: dict[tuple[str, str, str], list[int]] = defaultdict(lambda: [0, 0])
+    for parsed in candidates:
+        k = parsed.key
+        if k.startswith("TL_") or parsed.kind != "line":
+            continue
+        raw_val = text_map.get(k)
+        if not (isinstance(raw_val, str) and raw_val):
+            continue
+        if parsed.family == "CS":
+            for gender in ("M", "F"):
+                cleaned_txt = clean_cached(raw_val, gender).text.strip()
+                if len(cleaned_txt) >= 8:
+                    supplement_texts.add(cleaned_txt)
+        elif parsed.family in MAIN_FAMILIES or parsed.family == "MainChat":
+            for gender in ("M", "F"):
+                cleaned_txt = clean_cached(raw_val, gender).text.strip()
+                if cleaned_txt:
+                    chapter_main_texts[parsed.chapter_token].add(cleaned_txt)
+    for parsed in candidates:
+        k = parsed.key
+        if not k.startswith("TL_") or k in linked_tl_keys or parsed.kind != "line":
+            continue
+        raw_val = text_map.get(k)
+        if not (isinstance(raw_val, str) and raw_val):
+            continue
+        cleaned_forms = [c for g in ("M", "F") if (c := clean_cached(raw_val, g).text.strip())]
+        if any(len(c) >= 6 for c in cleaned_forms):
+            sc_stats = tl_scene_stats[(parsed.chapter_token, parsed.family, parsed.scene)]
+            sc_stats[0] += 1
+            ch_texts = chapter_main_texts.get(parsed.chapter_token, ())
+            if any(c in ch_texts for c in cleaned_forms):
+                sc_stats[1] += 1
+    mirrored_tl_scenes = {
+        sc_key for sc_key, (total_long, matched_long) in tl_scene_stats.items()
+        if matched_long >= 2 and matched_long * 2 >= total_long
+    }
     pairs = source_gender_pairs(main_keys, text_map, speaker_index)
     for parsed in candidates:
         key = parsed.key
+        if key.startswith("TL_"):
+            if key in linked_tl_keys:
+                continue
+            sc_key = (parsed.chapter_token, parsed.family, parsed.scene)
+            raw_val = text_map.get(key)
+            tl_cleaned = [c for g in ("M", "F") if isinstance(raw_val, str) and raw_val and (c := clean_cached(raw_val, g).text.strip())]
+            sc_texts = linked_scene_texts.get(sc_key)
+            if sc_texts and any(c in sc_texts for c in tl_cleaned):
+                continue
+            if any(len(c) >= 8 and c in supplement_texts for c in tl_cleaned):
+                continue
+            ch_texts = chapter_main_texts.get(parsed.chapter_token)
+            if ch_texts and any(c in ch_texts and (len(c) >= 6 or sc_key in mirrored_tl_scenes) for c in tl_cleaned):
+                continue
         if parsed.family in MAIN_FAMILIES or parsed.family == "MainChat":
             info = speaker_index.lookup(key)
             route = pairs[key][1] if key in pairs else display_side(info, main_keys[key])
@@ -681,6 +758,7 @@ def extract(
     records.sort(key=lambda record: _line_sort_key(record, scene_positions))
     for record in records:
         record.pop("_local_order", None)
+    used_intro_keys: set[str] = set()
     scene_acts_by_chapter: dict[str, dict[tuple[str, str], int]] = {}
     for record in records:
         chapter = record["chapter"]
@@ -697,6 +775,8 @@ def extract(
         )
         record["scene_title"] = title
         record["scene_intro"] = scene_intros.get((record["family"], scene))
+        if record["scene_intro"] and (ikey := scene_intro_keys.get((record["family"], scene))):
+            used_intro_keys.add(ikey)
 
     _assign_line_ids(records)
     stats.total_lines = len(records)
@@ -734,14 +814,18 @@ def extract(
     stats.supplement_lines = len(supplement)
     quality = _quality_metrics(records, supplement)
 
+    avatar_path = data_paths.get("FileCfg/AvatarBaseTemplateTb.json")
+    avatar_base = load_input_json(avatar_path) if avatar_path and avatar_path.exists() else None
     print("正在提取活动、支线和代理人剧情……")
     extra_records, extra_stats = extract_extras(
         text_map, speaker_index=speaker_index, scene_order=scene_order,
-        quest_names=quest_names, candidates=extra_candidates,
+        quest_names=quest_names, candidates=extra_candidates, avatar_base_data=avatar_base,
     )
     for record in extra_records:
         if intro := scene_intros.get((record["family"], record["scene"])):
             record["scene_intro"] = intro
+            if ikey := scene_intro_keys.get((record["family"], record["scene"])):
+                used_intro_keys.add(ikey)
     issues = validate_records(records, supplement, extra_records)
     errors = [issue for issue in issues if issue.level == "error"]
     if errors:
@@ -753,9 +837,10 @@ def extract(
     write_jsonl(extra_records, out_dir / "extra.jsonl")
 
     print("正在提取设定、互动和短信……")
-    avatar_path = data_paths.get("FileCfg/AvatarBaseTemplateTb.json")
-    avatar_base = load_input_json(avatar_path) if avatar_path and avatar_path.exists() else None
-    lore_stats = extract_lore(text_map, avatar_base, out_dir, speaker_index=speaker_index, data_paths=data_paths)
+    lore_stats = extract_lore(
+        text_map, avatar_base, out_dir, speaker_index=speaker_index,
+        data_paths=data_paths, used_intro_keys=used_intro_keys,
+    )
     input_tables.clear()
 
     source_root = data_dir if data_dir is not None else PROJECT_ROOT / "data" / "cache" / DEFAULT_VERSION
@@ -893,7 +978,7 @@ def _mark_unattributed_scenes(records: list[dict]) -> None:
     non_narration = {
         "BubbleStory", "Bubble",
         "OngoingLevel", "OngoingMainCity", "Ongoing", "OngoingAntique",
-        "ChatPlus",
+        "ChatPlus", "Timeline",
     }
     for record in records:
         if record["line_type"] != "narration":

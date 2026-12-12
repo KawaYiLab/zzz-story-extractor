@@ -17,10 +17,10 @@ def test_gzip_members_preserve_text_across_chunks_and_check_backend_limits(tmp_p
     assert json.loads(raw)["story"] == story
     with monkeypatch.context() as patch:
         patch.setattr(bundle, "MAX_BUNDLE_BYTES", len(raw) - 1)
-        with pytest.raises(ValueError, match="512 MiB"):
+        with pytest.raises(ValueError, match="2 GiB"):
             bundle.write_bundle(tmp_path, output)
     monkeypatch.setattr(bundle, "MAX_UPLOAD_BYTES", output.stat().st_size - 1)
-    with pytest.raises(ValueError, match="64 MiB"):
+    with pytest.raises(ValueError, match="256 MiB"):
         bundle.write_bundle(tmp_path, output)
 
 
