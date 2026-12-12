@@ -60,6 +60,13 @@ REQUIRED_FILES = [
     "FileCfg/MessageGroupConfigTemplateTb.json",
     "FileCfg/MessageNPCTemplateTb.json",
     "FileCfg/MessageItemConfigTemplateTb.json",
+    "Data/_unsorted/VoiceData.json",
+]
+
+# Season/codex tables added in 3.4.0+. Kept optional so older --data-dir
+# snapshots or future versions that drop/rename a seasonal table warn instead
+# of failing the entire extraction.
+OPTIONAL_FILES = [
     "FileCfg/MonsterCardConfigTemplateTb.json",
     "FileCfg/BMWCharacterCollectionConfigTemplateTb.json",
     "FileCfg/BMWEventCollectionConfigTemplateTb.json",
@@ -69,7 +76,6 @@ REQUIRED_FILES = [
     "FileCfg/NewsstandConfigTemplateTb.json",
     "FileCfg/NewsADConfigTemplateTb.json",
     "FileCfg/EmailConfigTemplateTb.json",
-    "Data/_unsorted/VoiceData.json",
 ]
 
 GAME_CANDIDATES = [
@@ -207,6 +213,17 @@ def _language_files(lang: str) -> list[str]:
     ]
 
 
+def _collect_paths(root: Path, required: list[str], *, warn_missing: bool = False) -> dict[str, Path]:
+    paths = {rel: root / rel for rel in required}
+    for rel in OPTIONAL_FILES:
+        candidate = root / rel
+        if candidate.is_file():
+            paths[rel] = candidate
+        elif warn_missing:
+            print(f"warning: optional table missing under {root}: {rel}")
+    return paths
+
+
 def ensure_data(
     lang: str = "CHS",
     refresh: bool = False,
@@ -222,19 +239,19 @@ def ensure_data(
         missing = [rel for rel in required if not (data_dir / rel).exists()]
         if missing:
             raise FileNotFoundError("missing files under data-dir:\n" + "\n".join(missing))
-        return {rel: data_dir / rel for rel in required}
+        return _collect_paths(data_dir, required, warn_missing=True)
 
     target = CACHE_ROOT / DEFAULT_VERSION
     print(f"Preparing ZenlessData cache at {target}")
     provenance = None
     if not refresh and all((target / rel).is_file() for rel in required):
         if not (target / SOURCE_PROVENANCE).exists():
-            return {rel: target / rel for rel in required}
+            return _collect_paths(target, required)
         provenance = _verified_provenance(target, required)
         local = re.search(r"\d+\.\d+\.\d+", game_version)
         if provenance:
             if not local or local.group() == provenance.get("version"):
-                return {rel: target / rel for rel in required}
+                return _collect_paths(target, required)
             print("本机游戏与缓存版本不同，正在检查数据源……")
         else:
             print("数据缓存不完整，正在重新下载……")
@@ -248,23 +265,33 @@ def ensure_data(
     target.parent.mkdir(parents=True, exist_ok=True)
     commit, version = _upstream_snapshot()
     if provenance and commit == provenance["commit"]:
-        return {rel: target / rel for rel in required}
+        return _collect_paths(target, required)
     bases = (f"https://git.mero.moe/dimbreath/ZenlessData/raw/commit/{commit}",
              f"https://raw.githubusercontent.com/malu-no996/ZenlessData/{commit}")
     with tempfile.TemporaryDirectory(prefix="snapshot-", dir=target.parent) as staging:
         stage = Path(staging)
         for rel in required:
             download_file(rel, stage / rel, refresh=True, bases=bases)
+        downloaded = list(required)
+        for rel in OPTIONAL_FILES:
+            try:
+                download_file(rel, stage / rel, refresh=True, bases=bases)
+                downloaded.append(rel)
+            except Exception as exc:  # noqa: BLE001 - optional tables may be absent in older/newer snapshots
+                print(f"warning: optional table unavailable ({rel}): {exc}")
         provenance = {"commit": commit, "version": version, "files": {
             rel: {"sha256": sha256_file(stage / rel), "bytes": (stage / rel).stat().st_size}
-            for rel in required
+            for rel in downloaded
+            if (stage / rel).is_file()
         }}
-        for rel in required:
+        for rel in downloaded:
+            if not (stage / rel).is_file():
+                continue
             destination = target / rel
             destination.parent.mkdir(parents=True, exist_ok=True)
             os.replace(stage / rel, destination)
         write_json(target / SOURCE_PROVENANCE, provenance)
-    return {rel: target / rel for rel in required}
+    return _collect_paths(target, required)
 
 
 def detect_game_dir(explicit: Path | None = None) -> Path | None:

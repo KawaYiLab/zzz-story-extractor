@@ -513,13 +513,21 @@ def extract(
                             if cleaned_txt:
                                 linked_scene_texts[sc_key].add(cleaned_txt)
     chapter_main_texts: dict[str, set[str]] = defaultdict(set)
+    supplement_texts: set[str] = set()
     tl_scene_stats: dict[tuple[str, str, str], list[int]] = defaultdict(lambda: [0, 0])
     for parsed in candidates:
         k = parsed.key
-        if k.startswith("TL_") or parsed.kind != "line" or not (parsed.family in MAIN_FAMILIES or parsed.family == "MainChat"):
+        if k.startswith("TL_") or parsed.kind != "line":
             continue
         raw_val = text_map.get(k)
-        if isinstance(raw_val, str) and raw_val:
+        if not (isinstance(raw_val, str) and raw_val):
+            continue
+        if parsed.family == "CS":
+            for gender in ("M", "F"):
+                cleaned_txt = clean_cached(raw_val, gender).text.strip()
+                if len(cleaned_txt) >= 8:
+                    supplement_texts.add(cleaned_txt)
+        elif parsed.family in MAIN_FAMILIES or parsed.family == "MainChat":
             for gender in ("M", "F"):
                 cleaned_txt = clean_cached(raw_val, gender).text.strip()
                 if cleaned_txt:
@@ -553,6 +561,8 @@ def extract(
             tl_cleaned = [c for g in ("M", "F") if isinstance(raw_val, str) and raw_val and (c := clean_cached(raw_val, g).text.strip())]
             sc_texts = linked_scene_texts.get(sc_key)
             if sc_texts and any(c in sc_texts for c in tl_cleaned):
+                continue
+            if any(len(c) >= 8 and c in supplement_texts for c in tl_cleaned):
                 continue
             ch_texts = chapter_main_texts.get(parsed.chapter_token)
             if ch_texts and any(c in ch_texts and (len(c) >= 6 or sc_key in mirrored_tl_scenes) for c in tl_cleaned):

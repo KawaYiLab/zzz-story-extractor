@@ -201,9 +201,9 @@ def _classify_tl_extra(key: str) -> ContentKey | None:
     parts = rest.split("_")
     if len(parts) < 2 or _TEST_TAG_RE.search(rest):
         return None
-    if parts[0] == "PartnerDate":
+    if parts[0].startswith("PartnerDate"):
         domain = "companion"
-        tag = "PartnerDate"
+        tag = parts[0]
         body = parts[1:]
         if body and (detected := _kind(body[0])):
             family = detected

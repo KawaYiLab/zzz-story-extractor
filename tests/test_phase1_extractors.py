@@ -54,8 +54,12 @@ def _avatar(aid: int, code: str = "anbi", name_key: str = "AvatarAnbi", full_key
     "key,chapter,family,scene",
     [
         ("TL_C30_ChatPlus_1721000010_01", "Chapter210", "ChatPlus", "1721000010"),
+        ("TL_C30_ChatPlus_Eavesdrop_01_01", "Chapter210", "ChatPlus", "Eavesdrop_01"),
         ("TL_C31_1722000010_01", "Chapter220", "Timeline", "1722000010"),
+        ("TL_C31_Explosion_02_010", "Chapter220", "Timeline", "Explosion_02"),
+        ("TL_C32_MR1_1_StealthAreaYoukai_010", "Chapter230", "Timeline", "MR1_1_StealthAreaYoukai"),
         ("TL_Csr_C23_1613000010_01", "Chapter130", "Timeline", "Csr_1613000010"),
+        ("TL_TL_C29_002_010", "Chapter190", "Timeline", "TL_002"),
         ("TL_Csr_MainStroy_Chap025_50001_01", "Chapter025", "Timeline", "Chap025_50001"),
     ],
 )
@@ -76,6 +80,7 @@ def test_tl_main_key_parsing(key, chapter, family, scene):
         ("TL_Activity_1001_Option1_01", "activity", "Timeline"),
         ("TL_Hollow_2001_Name02", "activity", "Timeline"),
         ("TL_PartnerDate_Anbi_01_01", "companion", "Timeline"),
+        ("TL_PartnerDate2_Anbi_01_01", "companion", "Timeline"),
         ("TL_Csr_Character_Anbi_01_01", "companion", "Timeline"),
         ("TL_Csr_MainStory_Intro_01", "other", "Timeline"),
         ("Chat_Avatar_10_01", "companion", "Chat"),
@@ -130,11 +135,13 @@ def test_street_dialogue_passerby_and_store_npc():
 def test_extract_deduplicates_linked_tl_scene(tmp_path, monkeypatch):
     tm_data = {
         "Main_GalGame_Chapter210_1721000030_01": "已关联的主线句。",
+        "CS_Chapter210_Cutscene_01": "过场动画的独白台词超过八个字。",
         "TL_C30_ChatPlus_1721000030_01": "已关联的重复 TL 原句。",
         "TL_C30_ChatPlus_1721000030_98": "<color=#FFAF2C>已关联的主线句。</color>",
         "TL_C30_ChatPlus_1721000030_99": "同场景独有的未关联 TL 台词。",
         "TL_C30_ChatPlus_1721000040_01": "未在 Perform 中引用的遗漏 TL 对白。",
         "TL_C30_ChatPlus_1721000050_01": "已关联的主线句。",
+        "TL_C30_ChatPlus_1721000060_01": "过场动画的独白台词超过八个字。",
     }
     data_paths = {
         "TextMap/TextMapTemplateTb.json": _write_json(tmp_path / "data/TextMap/TextMapTemplateTb.json", tm_data),
@@ -176,6 +183,7 @@ def test_extract_deduplicates_linked_tl_scene(tmp_path, monkeypatch):
     assert "TL_C30_ChatPlus_1721000030_99" in exported_keys
     assert "TL_C30_ChatPlus_1721000040_01" in exported_keys
     assert "TL_C30_ChatPlus_1721000050_01" not in exported_keys
+    assert "TL_C30_ChatPlus_1721000060_01" not in exported_keys
     assert stats.selected_keys == 3
 
 
@@ -515,3 +523,24 @@ def test_extract_npc_profiles_skips_duplicate_cids_and_empty_merged_keys(tmp_pat
     tm = TextMap({"NPC_Name": "卡利内斯", "NPC_Grp": "卡吕冬之子", "NPC_Desc": "卡利内斯的介绍。"}, "CHS")
     stats = extract_npc_profiles(tm, tmp_path / "agents", data_paths, {})
     assert stats["lore_npcs"] == 1
+
+
+def test_optional_files_and_schema_drift_warnings(tmp_path):
+    from zzz_story import fetch
+
+    data_dir = tmp_path / "legacy_data"
+    for rel in fetch.REQUIRED_FILES:
+        _write_json(data_dir / rel, {})
+    paths = fetch.ensure_data(data_dir=data_dir)
+    assert set(fetch.REQUIRED_FILES).issubset(paths)
+    assert "FileCfg/BMWCharacterCollectionConfigTemplateTb.json" not in paths
+
+    broken_bmw = tmp_path / "broken_bmw/FileCfg/BMWCharacterCollectionConfigTemplateTb.json"
+    _write_json(broken_bmw, [{"WRONG_ID": 3340, "WRONG_NAME": "NPC_Name"}])
+    with pytest.warns(UserWarning, match="obfuscated column names"):
+        extract_npc_profiles(
+            TextMap({"NPC_Name": "艾尔妲·挽昼"}, "CHS"),
+            tmp_path / "npc_out",
+            {"FileCfg/BMWCharacterCollectionConfigTemplateTb.json": broken_bmw},
+            {},
+        )

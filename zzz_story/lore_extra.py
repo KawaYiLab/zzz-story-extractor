@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import sys
+import warnings
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -61,6 +63,13 @@ def _load_table(data_paths: dict[str, Path] | None, rel: str) -> list[dict[str, 
         return table_rows(read_json(path), allow_other_wrapper=True)
     except Exception:
         return []
+
+
+def _warn_if_empty(table_rel: str, row_count: int, extracted_count: int) -> None:
+    if row_count > 0 and extracted_count == 0:
+        msg = f"warning: {table_rel} has {row_count} rows but 0 records extracted; obfuscated column names may need updating"
+        print(msg, file=sys.stderr)
+        warnings.warn(msg, stacklevel=2)
 
 
 def _emit_doc(
@@ -222,6 +231,8 @@ def extract_glossary_codex(
         )
         if doc:
             enemy_docs.append(doc)
+    if monster_rows:
+        _warn_if_empty("FileCfg/MonsterCardConfigTemplateTb.json", len(monster_rows), len(enemy_docs))
 
     enemy_md = [
         "# 法厄同敌方与以骸图鉴\n",
@@ -321,6 +332,7 @@ def extract_glossary_codex(
     ant_rows = _load_table(data_paths, "FileCfg/AntiqueTextCollectionTemplateTb.json")
     ant_items = []
     seen_ant: set[str] = set()
+    ant_table_docs = 0
     for row in ant_rows:
         aid = str(field_value(row, ant_schema["id"], ""))
         ck = str(field_value(row, ant_schema["content_key"], "") or "")
@@ -333,6 +345,8 @@ def extract_glossary_codex(
                                  [("name", nk, "introduction"), ("time", tk, "introduction"), ("desc", ck, "biography")],
                                  protagonist=protagonist):
                 ant_items.append(doc)
+                ant_table_docs += 1
+    _warn_if_empty("FileCfg/AntiqueTextCollectionTemplateTb.json", len(ant_rows), ant_table_docs)
     for k in sorted(raw_tm.keys()):
         if k.startswith("AntiqueTextCollection_") and k.endswith("_Content") and k not in seen_ant:
             aid = k[len("AntiqueTextCollection_"):-len("_Content")]
@@ -373,6 +387,7 @@ def extract_glossary_codex(
     tr_schema = PHASE1_TABLE_FIELDS["BMWTreasure"]
     tr_rows = _load_table(data_paths, "FileCfg/BMWTreasureCollectionConfigTemplateTb.json")
     seen_tr_keys: set[str] = set()
+    tr_table_docs = 0
     for row in tr_rows:
         tid = str(field_value(row, tr_schema["id"], ""))
         dk = str(field_value(row, tr_schema["desc_key"], "") or "")
@@ -385,6 +400,8 @@ def extract_glossary_codex(
                                  [("name", nk, "introduction"), ("simple", sk, "introduction"), ("desc", dk, "biography")],
                                  protagonist=protagonist):
                 misc_items.append(doc)
+                tr_table_docs += 1
+    _warn_if_empty("FileCfg/BMWTreasureCollectionConfigTemplateTb.json", len(tr_rows), tr_table_docs)
     for k in sorted(raw_tm.keys()):
         if k.startswith("BMW_TreasureDesc_") and k not in seen_tr_keys:
             tid = k[len("BMW_TreasureDesc_"):]
@@ -798,7 +815,9 @@ def extract_interknot_extra(
     news_schema = PHASE1_TABLE_FIELDS["Newsstand"]
     news_docs: list[dict[str, Any]] = []
     seen_news_titles: set[str] = set()
-    for row in _load_table(data_paths, "FileCfg/NewsstandConfigTemplateTb.json"):
+    news_rows = _load_table(data_paths, "FileCfg/NewsstandConfigTemplateTb.json")
+    news_table_docs = 0
+    for row in news_rows:
         nid = str(field_value(row, news_schema["id"], ""))
         tk = str(field_value(row, news_schema["title_key"], "") or "")
         dk = str(field_value(row, news_schema["desc_key"], "") or "")
@@ -810,6 +829,8 @@ def extract_interknot_extra(
                                  [("title", tk, "introduction"), ("desc", dk, "biography")],
                                  protagonist=protagonist):
                 news_docs.append(doc)
+                news_table_docs += 1
+    _warn_if_empty("FileCfg/NewsstandConfigTemplateTb.json", len(news_rows), news_table_docs)
     for k in sorted((k for k in raw_tm.keys() if k.startswith("NewsTitle_") and k not in seen_news_titles), key=_num_sort_key):
         nid = k[len("NewsTitle_"):]
         if doc := _emit_doc(tm, "interknot", "news", nid, f"报刊新闻 {nid}",
@@ -821,7 +842,9 @@ def extract_interknot_extra(
     ad_schema = PHASE1_TABLE_FIELDS["NewsAD"]
     ad_docs: list[dict[str, Any]] = []
     seen_ads: set[str] = set()
-    for row in _load_table(data_paths, "FileCfg/NewsADConfigTemplateTb.json"):
+    ad_rows = _load_table(data_paths, "FileCfg/NewsADConfigTemplateTb.json")
+    ad_table_docs = 0
+    for row in ad_rows:
         aid = str(field_value(row, ad_schema["id"], ""))
         dk = str(field_value(row, ad_schema["desc_key"], "") or "")
         if aid and dk:
@@ -831,6 +854,8 @@ def extract_interknot_extra(
                                  [("desc", dk, "other")],
                                  protagonist=protagonist):
                 ad_docs.append(doc)
+                ad_table_docs += 1
+    _warn_if_empty("FileCfg/NewsADConfigTemplateTb.json", len(ad_rows), ad_table_docs)
     for k in sorted((k for k in raw_tm.keys() if k.startswith("NewsADDesc_") and k not in seen_ads), key=_num_sort_key):
         aid = k[len("NewsADDesc_"):]
         if doc := _emit_doc(tm, "interknot", "news_ad", aid, f"报刊广告 {aid}",
@@ -850,8 +875,9 @@ def extract_interknot_extra(
         if cid is not None:
             chat_by_id[str(cid)] = (uk, ak)
 
+    ev_rows = _load_table(data_paths, "FileCfg/BMWEventCollectionConfigTemplateTb.json")
     bmw_posts: list[dict[str, Any]] = []
-    for row in _load_table(data_paths, "FileCfg/BMWEventCollectionConfigTemplateTb.json"):
+    for row in ev_rows:
         eid = str(field_value(row, ev_schema["id"], ""))
         nk = str(field_value(row, ev_schema["name_key"], "") or "")
         ck = str(field_value(row, ev_schema["content_key"], "") or "")
@@ -872,6 +898,7 @@ def extract_interknot_extra(
                              "interknot/03_报刊亭新闻与社区热议.md",
                              specs, protagonist=protagonist):
             bmw_posts.append(doc)
+    _warn_if_empty("FileCfg/BMWEventCollectionConfigTemplateTb.json", len(ev_rows), len(bmw_posts))
 
     news_md = [
         "# 六分街「嗷呜」报刊亭新闻与布亚斯特社区热议\n",
@@ -919,7 +946,9 @@ def extract_interknot_extra(
 
     mail_schema = PHASE1_TABLE_FIELDS["Email"]
     seen_mail_descs: set[str] = set()
-    for row in _load_table(data_paths, "FileCfg/EmailConfigTemplateTb.json"):
+    mail_rows = _load_table(data_paths, "FileCfg/EmailConfigTemplateTb.json")
+    cfg_mail_docs = 0
+    for row in mail_rows:
         eid = str(field_value(row, mail_schema["id"], ""))
         sk = str(field_value(row, mail_schema["sender_key"], "") or "")
         tk = str(field_value(row, mail_schema["title_key"], "") or "")
@@ -931,6 +960,8 @@ def extract_interknot_extra(
                                  [("title", tk, "introduction"), ("sender", sk, "introduction"), ("body", dk, "biography")],
                                  protagonist=protagonist, title_slots=("title",)):
                 mail_docs.append(doc)
+                cfg_mail_docs += 1
+    _warn_if_empty("FileCfg/EmailConfigTemplateTb.json", len(mail_rows), cfg_mail_docs)
 
     for k in sorted(raw_tm.keys()):
         if k.startswith("SystemEmail_EmailDesc_") and k not in seen_mail_descs:
@@ -1072,6 +1103,7 @@ def load_bmw_character_entries(
             "extra_texts": extra_texts,
             "row": row,
         })
+    _warn_if_empty("FileCfg/BMWCharacterCollectionConfigTemplateTb.json", len(rows), len(entries))
     return entries
 
 

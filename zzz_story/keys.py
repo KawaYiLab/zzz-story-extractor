@@ -36,10 +36,22 @@ _LEGACY_OPTION_RE = re.compile(r"^(\d+)_Option(\d+)(?:_(\d+))?([MF])?(?:_Main)?$
 # Only numeric chapter tokens are mainline; ``GalGame_ChapterMana`` is an
 # agent story and is handled by ``extras.py``.
 LEGACY_GALGAME_RE = re.compile(r"^GalGame_(Chapter\d+)_([^_]+)_(.+)$")
-_TL_C_CHATPLUS_RE = re.compile(r"^TL_(C\d+)_ChatPlus_([^_]+)_(.+)$")
-_TL_C_SCENE_RE = re.compile(r"^TL_(C\d+)_([^_]+)_(.+)$")
-_TL_CSR_C_RE = re.compile(r"^TL_(Csr|QTE|Cs)_(C\d+)_(.+)_(\d+[MF]?)$")
+_TL_C_CHATPLUS_RE = re.compile(r"^TL_(C\d+)_ChatPlus_(.+)$")
+_TL_C_SCENE_RE = re.compile(r"^TL_(C\d+)_(.+)$")
+_TL_CSR_C_RE = re.compile(r"^TL_(Csr|QTE|Cs|TL)_(C\d+)_(.+)$")
 _TL_CSR_MAINSTORY_RE = re.compile(r"^TL_Csr_Main(?:Story|Stroy)_(.+)_(\d+[MF]?)$")
+_TL_TAIL_PATTERNS = (
+    re.compile(r"^(?P<scene>.+)_(?P<suffix>Option\d+(?:_\d+)?[MF]?)$", re.IGNORECASE),
+    re.compile(r"^(?P<scene>.+)_(?P<suffix>(?:Name|name)(?:_?\d+)?[MF]?)$"),
+    re.compile(r"^(?P<scene>.+)_(?P<suffix>\d+[MF]?)$"),
+)
+
+
+def _split_tl_scene_suffix(rest: str) -> tuple[str, str] | None:
+    for pattern in _TL_TAIL_PATTERNS:
+        if match := pattern.match(rest):
+            return match.group("scene"), match.group("suffix")
+    return None
 
 
 def parse_tl_main_key(key: str) -> ParsedKey | None:
@@ -49,18 +61,21 @@ def parse_tl_main_key(key: str) -> ParsedKey | None:
     match = _TL_C_CHATPLUS_RE.match(key)
     if match:
         ch = tl_chapter_token(match.group(1))
-        if ch:
-            return _scene_key(key, "ChatPlus", ch, match.group(2), match.group(3))
+        tail = _split_tl_scene_suffix(match.group(2))
+        if ch and tail:
+            return _scene_key(key, "ChatPlus", ch, *tail)
     match = _TL_C_SCENE_RE.match(key)
     if match:
         ch = tl_chapter_token(match.group(1))
-        if ch:
-            return _scene_key(key, "Timeline", ch, match.group(2), match.group(3))
+        tail = _split_tl_scene_suffix(match.group(2))
+        if ch and tail:
+            return _scene_key(key, "Timeline", ch, *tail)
     match = _TL_CSR_C_RE.match(key)
     if match:
         ch = tl_chapter_token(match.group(2))
-        if ch:
-            return _scene_key(key, "Timeline", ch, f"{match.group(1)}_{match.group(3)}", match.group(4))
+        tail = _split_tl_scene_suffix(match.group(3))
+        if ch and tail:
+            return _scene_key(key, "Timeline", ch, f"{match.group(1)}_{tail[0]}", tail[1])
     match = _TL_CSR_MAINSTORY_RE.match(key)
     if match:
         ch = tl_chapter_token(match.group(1))

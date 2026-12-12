@@ -172,3 +172,57 @@ def test_companion_group_naming():
     labels = {r["chapter"]: r["chapter_label"] for r in records}
     assert labels["companion.ChapterSeed"] == "代理人故事 · 「席德」：奇花异旅"
     assert labels["companion.ChapterLycaon"] == "代理人故事 · 莱卡恩秘闻"
+
+
+def test_bmw_npc_promoted_to_playable_with_different_code(tmp_path):
+    output = tmp_path / "out"
+    data_dir = tmp_path / "data"
+    bmw_f = PHASE1_TABLE_FIELDS["BMWCharacter"]
+    tm_data = {
+        "Avatar_1651": "艾尔妲",
+        "Avatar_1651_FullName": "艾尔妲·挽昼",
+        "Partner_OutlookDesc_1651": "良好的以太适性",
+        "BMW_Name_3340": "艾尔妲·挽昼",
+        "BMW_Group_3340": "政务统理局",
+        "BMW_Desc_3340": "已经成为可玩代理人的艾尔妲人物志。",
+        "PartnerTalk_Chat_PartnerEldreda_330600056_01": "即使成为代理人，也要继续处理政务。",
+        "EquipmentSuit_31000_name": "测试唱片",
+        "EquipmentSuit_31000_story": "唱片背景",
+        "Bangboo_Name_50001": "邦布一号",
+        "Bangboo_Desc_50001": "邦布说明",
+        "CollectionName_1": "徽章",
+        "CollectionDesc_1": "藏品说明",
+        "PostTitle_1001": "求助帖",
+        "PostText_1001": "求助正文",
+        "Cinema_CinemaConfig_01_Tittle": "星徽骑士",
+        "Cinema_CinemaConfig_01_Description": "电影梗概",
+        "MainStoryChapterNumber_1000": "序章",
+        "MainStoryChapterName_1000": "故事的开端",
+        "LoadingTips_001": "空洞调查协会基础准则。",
+        "PasserBy_Bubble_Street_01": "街区早安。",
+    }
+    _write_json(data_dir / "TextMap/TextMapTemplateTb.json", tm_data)
+    data_paths = {
+        "FileCfg/BMWCharacterCollectionConfigTemplateTb.json": _write_json(
+            data_dir / "FileCfg/BMWCharacterCollectionConfigTemplateTb.json",
+            [{bmw_f["id"]: 3340, bmw_f["name_key"]: "BMW_Name_3340", bmw_f["group_key"]: "BMW_Group_3340", bmw_f["desc_key"]: "BMW_Desc_3340"}],
+        )
+    }
+    avatars = [{"PFOAJKNPCHL": 1651, "HAKHHHCAENA": "Avatar_1651", "JGHFBBCBBBA": "Avatar_1651_FullName", "FEKFJBFGANO": "ailda_new", "OOOHMBMDLBI": 1}]
+    stats = extract_lore(TextMap(tm_data, "CHS"), avatars, output, data_paths=data_paths)
+    assert stats["lore_agent_bmw_merged"] == 1
+    assert stats["lore_npcs"] == 0
+    docs = {
+        row["doc_id"]: row
+        for row in (
+            json.loads(line)
+            for line in (output / "lore/documents.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+        if row.get("record_type") == "document"
+    }
+    assert any(it["source_key"] == "PartnerTalk_Chat_PartnerEldreda_330600056_01" for it in docs["lore:agents:agent:1651"]["items"])
+    assert "lore:agents:npc:3340" not in docs
+    report = check_lore_sources(output, data_dir)
+    assert report["ok"] is True
+    assert report["error_count"] == 0

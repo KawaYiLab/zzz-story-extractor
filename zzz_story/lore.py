@@ -448,11 +448,22 @@ def _extract_agents(
             tag_candidates[f"partner{aid}"].add(canonical)
     playable_ids = {str(field_value(entry, "PFOAJKNPCHL", 0)) for entry in playable}
     tag_to_aid = {tag: next(iter(ids)) for tag, ids in tag_candidates.items() if len(ids) == 1}
+    playable_name_map: dict[str, str] = {}
+    for entry in playable:
+        aid_val = str(field_value(entry, "PFOAJKNPCHL", 0))
+        p_name = _clean(tm.get(field_value(entry, "HAKHHHCAENA") or ""), protagonist=protagonist)
+        p_full = _clean(tm.get(field_value(entry, "JGHFBBCBBBA") or "", p_name), protagonist=protagonist)
+        for alias in (p_name, p_full, p_name.replace(" ", ""), p_full.replace(" ", "")):
+            if alias:
+                playable_name_map.setdefault(alias, aid_val)
     bmw_by_name: dict[str, dict[str, Any]] = {}
+    bmw_id_to_playable_aid: dict[str, str] = {}
     for entry in bmw_entries or ():
         for alias in (entry["name"], entry["name"].replace(" ", "")):
             if alias:
                 bmw_by_name.setdefault(alias, entry)
+                if alias in playable_name_map and entry["id"] not in bmw_id_to_playable_aid:
+                    bmw_id_to_playable_aid[entry["id"]] = playable_name_map[alias]
 
     streams = defaultdict(list)
     dialogue_audit = []
@@ -467,9 +478,11 @@ def _extract_agents(
         if aid not in playable_ids:
             aid = None
         npc_id = None
-        if aid is None and npc_entity_ids:
+        if aid is None:
             candidate_npc = NPC_DIALOGUE_TAG_ALIASES.get((parsed.agent_tag or "").lower())
-            if candidate_npc and candidate_npc in npc_entity_ids:
+            if candidate_npc and candidate_npc in bmw_id_to_playable_aid:
+                aid = bmw_id_to_playable_aid[candidate_npc]
+            elif candidate_npc and npc_entity_ids and candidate_npc in npc_entity_ids:
                 npc_id = candidate_npc
         owner_id = aid or npc_id
         gender = display_side(info, parsed.variant, protagonist)
