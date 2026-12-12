@@ -11,6 +11,14 @@ from . import lore_machine as machine_output
 from .clean import clean_text
 from .dedupe import display_side
 from .filecfg import field_value, table_rows
+from .lore_extra import (
+    extract_cinema_extra,
+    extract_equipment_extra,
+    extract_glossary_codex,
+    extract_interknot_extra,
+    extract_npc_profiles,
+    load_bmw_character_entries,
+)
 from .message_config import load_message_metadata, source_identity
 from .narrative import annotate_attribution
 from .partner_dialogue import parse_partner_dialogue, sequence_order
@@ -75,6 +83,7 @@ TALENT_PREFIX_ALIASES: dict[str, str] = {
 # Map internal char tags in GalGame / Date / Chat / Bubble events to avatar IDs
 DIALOGUE_TAG_ALIASES: dict[str, str] = {
     "partnerno11": "1041",
+    "partnerpheonix": "1641",
     "partnernroma": "1571",
     "partnerorpheus": "1301",
     "orpheus": "1301",
@@ -114,6 +123,13 @@ DIALOGUE_TAG_ALIASES: dict[str, str] = {
     "partneryixuan": "1371",
     "anbi": "1011",
     "nico": "1031",
+}
+
+NPC_DIALOGUE_TAG_ALIASES: dict[str, str] = {
+    "partnereldreda": "3340",
+    "partnerdracaene": "3006",
+    "partnercat": "cat_inkky",
+    "partnercattrust": "cat_inkky",
 }
 
 # Canonical in-game Camp mapping (enum OOOHMBMDLBI and CJELJCPENOL // 100)
@@ -339,6 +355,7 @@ def extract_lore(
     speaker_index=None,
     data_paths: dict[str, Path] | None = None,
     protagonist: str = "M",
+    used_intro_keys: set[str] | None = None,
 ) -> dict[str, int]:
     """Extract all worldview / lore categories and output structured Markdown files."""
     lore_dir = out_dir / "lore"
@@ -350,14 +367,40 @@ def extract_lore(
     text_map = machine_output.SourceTextMap(text_map, machine)
 
     stats: dict[str, int] = {}
+    playable_name_to_aid: dict[str, str] = {}
+    handled_awaken_ids: set[str] = set()
+    npc_dialogue_streams: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    bmw_entries = load_bmw_character_entries(getattr(text_map, "source", text_map), data_paths, protagonist=protagonist)
+    npc_entity_ids: set[str] = {"cat_inkky"} | {entry["id"] for entry in bmw_entries}
+    merged_bmw_ids: set[str] = set()
 
     stats.update(_extract_agents(text_map, avatar_base_data, lore_dir / "agents",
-                                speaker_index=speaker_index, protagonist=protagonist))
+                                speaker_index=speaker_index, protagonist=protagonist,
+                                playable_name_to_aid=playable_name_to_aid,
+                                handled_awaken_ids=handled_awaken_ids,
+                                npc_entity_ids=npc_entity_ids,
+                                npc_dialogue_streams=npc_dialogue_streams,
+                                bmw_entries=bmw_entries,
+                                merged_bmw_ids=merged_bmw_ids))
+    stats.update(extract_npc_profiles(text_map, lore_dir / "agents", data_paths,
+                                      playable_name_to_aid, protagonist=protagonist,
+                                      npc_dialogue_streams=npc_dialogue_streams,
+                                      bmw_entries=bmw_entries,
+                                      merged_bmw_ids=merged_bmw_ids))
     stats.update(_extract_equipment(text_map, lore_dir / "equipment", avatar_base_data, protagonist=protagonist))
+    stats.update(extract_equipment_extra(text_map, lore_dir / "equipment",
+                                         handled_awaken_ids=handled_awaken_ids, protagonist=protagonist))
     stats.update(_extract_interknot(text_map, lore_dir / "interknot",
                                    message_metadata=load_message_metadata(data_paths, text_map, protagonist=protagonist), protagonist=protagonist))
+    stats.update(extract_interknot_extra(text_map, lore_dir / "interknot",
+                                         data_paths=data_paths, protagonist=protagonist))
     stats.update(_extract_cinema(text_map, lore_dir / "cinema", protagonist=protagonist))
+    stats.update(extract_cinema_extra(text_map, lore_dir / "cinema", protagonist=protagonist))
     stats.update(_extract_glossary(text_map, lore_dir / "glossary", protagonist=protagonist))
+    stats.update(extract_glossary_codex(text_map, lore_dir / "glossary",
+                                        data_paths=data_paths, protagonist=protagonist,
+                                        used_intro_keys=used_intro_keys))
     stats.update(extract_street(text_map, lore_dir / "street",
                                 speaker_index=speaker_index, protagonist=protagonist))
 
@@ -373,6 +416,12 @@ def _extract_agents(
     *,
     speaker_index=None,
     protagonist: str = "M",
+    playable_name_to_aid: dict[str, str] | None = None,
+    handled_awaken_ids: set[str] | None = None,
+    npc_entity_ids: set[str] | None = None,
+    npc_dialogue_streams: dict[str, list[dict[str, Any]]] | None = None,
+    bmw_entries: list[dict[str, Any]] | None = None,
+    merged_bmw_ids: set[str] | None = None,
 ) -> dict[str, int]:
     agents_dir.mkdir(parents=True, exist_ok=True)
 
@@ -399,6 +448,11 @@ def _extract_agents(
             tag_candidates[f"partner{aid}"].add(canonical)
     playable_ids = {str(field_value(entry, "PFOAJKNPCHL", 0)) for entry in playable}
     tag_to_aid = {tag: next(iter(ids)) for tag, ids in tag_candidates.items() if len(ids) == 1}
+    bmw_by_name: dict[str, dict[str, Any]] = {}
+    for entry in bmw_entries or ():
+        for alias in (entry["name"], entry["name"].replace(" ", "")):
+            if alias:
+                bmw_by_name.setdefault(alias, entry)
 
     streams = defaultdict(list)
     dialogue_audit = []
@@ -412,6 +466,12 @@ def _extract_agents(
         aid = tag_to_aid.get((parsed.agent_tag or "").lower())
         if aid not in playable_ids:
             aid = None
+        npc_id = None
+        if aid is None and npc_entity_ids:
+            candidate_npc = NPC_DIALOGUE_TAG_ALIASES.get((parsed.agent_tag or "").lower())
+            if candidate_npc and candidate_npc in npc_entity_ids:
+                npc_id = candidate_npc
+        owner_id = aid or npc_id
         gender = display_side(info, parsed.variant, protagonist)
         ct = clean_text(raw, gender)
         display = clean_text(info.speaker, gender).text if info and info.speaker else None
@@ -426,8 +486,8 @@ def _extract_agents(
             "scope": parsed.scope, "family": parsed.family,
             "event_id": parsed.event, "event_tag": parsed.agent_tag,
             "chapter": parsed.scope, "scene": parsed.event,
-            "sequence": parsed.sequence, "agent_id": aid,
-            "context_status": "source_tag" if aid else "unresolved",
+            "sequence": parsed.sequence, "agent_id": owner_id,
+            "context_status": "source_tag" if owner_id else "unresolved",
             "speaker": speaker,
             "source_display_role": display_role,
             "speaker_source": info.source if speaker else "none",
@@ -443,7 +503,10 @@ def _extract_agents(
         dialogue_audit.append(row)
         # The source family is part of an event's identity. Chat and bubble
         # resources with the same numeric ID are not one dialogue stream.
-        streams[(aid, parsed.group)].append(row)
+        if npc_id is not None and npc_dialogue_streams is not None:
+            npc_dialogue_streams[npc_id].append(row)
+        else:
+            streams[(aid, parsed.group)].append(row)
 
     def rendered_dialogues(values):
         result = []
@@ -485,6 +548,10 @@ def _extract_agents(
         machine_output.begin(tm, "agents", aid, aid, "agents/12_漫游者与特别存在.md", doc_type="agent")
         name = _clean(tm.get(field_value(a, "HAKHHHCAENA", ""), ""), protagonist=protagonist)
         full_name = _clean(tm.get(field_value(a, "JGHFBBCBBBA", ""), name), protagonist=protagonist)
+        if playable_name_to_aid is not None:
+            for alias in (name, full_name, name.replace(" ", ""), full_name.replace(" ", "")):
+                if alias:
+                    playable_name_to_aid.setdefault(alias, aid)
         camp_id = field_value(a, "OOOHMBMDLBI", 0)
         cjel = field_value(a, "CJELJCPENOL", 0)
         c_idx = (cjel // 100) - 100 if cjel >= 10000 else camp_id
@@ -563,6 +630,33 @@ def _extract_agents(
                     "desc": w_desc,
                 })
 
+        raw_tm = getattr(tm, "source", tm)
+        awaken_info: dict[str, str] = {}
+        for slot, suf in (("name", "Name"), ("des", "Des"), ("story", "Story")):
+            akey = f"Item_AvatarAwaken_{aid}_{suf}"
+            aval = _clean(raw_tm.get(akey, ""), protagonist=protagonist)
+            if aval:
+                machine_output.source(tm, akey, section_kind="biography", section_title="潜在觉醒")
+                awaken_info[slot] = aval
+        if handled_awaken_ids is not None and awaken_info.get("story"):
+            handled_awaken_ids.add(aid)
+
+        bmw_dossier: list[str] = []
+        bmw_entry = None
+        for alias in (name, full_name, name.replace(" ", ""), full_name.replace(" ", "")):
+            if alias and alias in bmw_by_name:
+                bmw_entry = bmw_by_name[alias]
+                break
+        if bmw_entry is not None and (merged_bmw_ids is None or bmw_entry["id"] not in merged_bmw_ids):
+            if merged_bmw_ids is not None:
+                merged_bmw_ids.add(bmw_entry["id"])
+            if bmw_entry["desc_text"]:
+                machine_output.source(tm, bmw_entry["desc_key"], section_kind="biography", section_title="人物志")
+                bmw_dossier.append(bmw_entry["desc_text"])
+            for ek, etxt in zip(bmw_entry["extra_keys"], bmw_entry["extra_texts"]):
+                machine_output.source(tm, ek, section_kind="biography", section_title="人物志")
+                bmw_dossier.append(etxt)
+
         # Mindscape Cinema 6 Acts
         talent_prefix = TALENT_PREFIX_ALIASES.get(code.lower())
         if not talent_prefix:
@@ -628,6 +722,8 @@ def _extract_agents(
             "impression_belle": impression_belle,
             "impression_gen": impression_gen,
             "w_engines": w_engines,
+            "awaken": awaken_info,
+            "bmw_dossier": bmw_dossier,
             "cinema_acts": cinema_acts,
             "gals": agent_gals,
             "chats": agent_chats,
@@ -732,6 +828,21 @@ def _extract_agents(
                         if w["desc"]:
                             md_lines.append(f"{w['desc']}\n")
 
+                if ag.get("awaken"):
+                    aw = ag["awaken"]
+                    aw_title = aw.get("name", f"{ag['name']} 潜在觉醒")
+                    md_lines.append("#### 潜在觉醒物语\n")
+                    md_lines.append(f"##### {aw_title}\n")
+                    if aw.get("des"):
+                        md_lines.append(f"> **题记**：{aw['des']}\n")
+                    if aw.get("story"):
+                        md_lines.append(f"{aw['story']}\n")
+
+                if ag.get("bmw_dossier"):
+                    md_lines.append("#### 人物志\n")
+                    for entry_text in ag["bmw_dossier"]:
+                        md_lines.append(f"> {entry_text.replace(chr(10), chr(10) + '> ')}\n")
+
                 if ag["gals"]:
                     md_lines.append(f"#### 专属信赖邀约（GalGame事件，共 {len(ag['gals'])} 幕）\n")
                     for g in ag["gals"]:
@@ -795,6 +906,8 @@ def _extract_agents(
             if not row["retained"]:
                 continue
             aid = row["agent_id"]
+            if aid is not None and aid not in playable_ids:
+                continue
             scene_identity = f"{row['scope']}|{row['family']}|{row.get('event_tag') or ''}|{row['scene']}"
             if aid is not None:
                 doc = machine.documents.get(f"lore:agents:agent:{aid}")
@@ -2816,34 +2929,48 @@ def _generate_lore_index(lore_dir: Path, stats: dict[str, int]) -> None:
         "- [09_云岿山与怪啖屋](agents/09_云岿山与怪啖屋.md)：仪玄、橘福福、潘引壶、叶瞬光、伊德海莉、爱丽丝、柚叶、真斗、卢西娅",
         "- [10_坎卜斯黑枝与妄想天使](agents/10_坎卜斯黑枝与妄想天使.md)：照、般岳、琉音、千夏、爱芮、南宫羽、普罗米娅、挽昼、菲欧妮",
         "- [11_达识结社与空巡局](agents/11_达识结社与空巡局.md)：维琳娜、诺姆、希格莉德、克拉蕾、洛克茜、蕾米埃尔",
-        "- [12_漫游者与特别存在](agents/12_漫游者与特别存在.md)：哲、铃、流浪猫小黑等\n",
+        "- [12_漫游者与特别存在](agents/12_漫游者与特别存在.md)：哲、铃、流浪猫小黑等",
+        f"- [14_人物志与重要NPC](agents/14_人物志与重要NPC.md)：收录 {stats.get('lore_npcs', 0)} 位关键 NPC 人物志（另有 {stats.get('lore_agent_bmw_merged', 0)} 条已并入自机代理人档案）\n",
         "### 2. 装备文献与造物图鉴 (`lore/equipment/`)",
         f"- [01_驱动盘唱片物语](equipment/01_驱动盘唱片物语.md)：收录 {stats.get('lore_discs', 0)} 套驱动盘唱片文献、调律属性与 6 重奏分轨物语",
         f"- [02_音擎档案与题记](equipment/02_音擎档案与题记.md)：收录 {stats.get('lore_w_engines', 0)} 款音擎战术构造、核心改装回路与专属题记名言录",
         f"- [03_邦布机体图鉴](equipment/03_邦布机体图鉴.md)：收录 {stats.get('lore_bangboos', 0)} 款邦布机体图鉴、机体格言、技能回路、助战鸣徽与台词",
-        f"- [04_收藏展架与风味展品](equipment/04_收藏展架与风味展品.md)：收录 {stats.get('lore_collectibles', 0)} 件展架藏品、风味物语与题记名言\n",
+        f"- [04_收藏展架与风味展品](equipment/04_收藏展架与风味展品.md)：收录 {stats.get('lore_collectibles', 0)} 件展架藏品、风味物语与题记名言",
+        f"- [05_名片物语与风味藏品](equipment/05_名片物语与风味藏品.md)：收录 {stats.get('lore_flavor_items', 0)} 项名片物语、动态壁纸、纪念饰品与随便观风物藏品\n",
         "### 3. 绳网论坛与通讯 (`lore/interknot/`)",
         "- [01_委托人任务档案](interknot/01_委托人任务档案.md)：全量绳网论坛委托求助信（发帖人/正文/附言/楼层热评）与各街区实装委托档案（委托人/空洞舞台/三星指标/阶段链），严格按五大官方板块与编号递增排序",
-        "- [02_绳网私信与手机短信](interknot/02_绳网私信与手机短信.md)：即时通讯私信会话流（日常吐槽、八卦求助、协会联络）\n",
+        "- [02_绳网私信与手机短信](interknot/02_绳网私信与手机短信.md)：即时通讯私信会话流（日常吐槽、八卦求助、协会联络）",
+        f"- [03_报刊亭新闻与社区热议](interknot/03_报刊亭新闻与社区热议.md)：收录 {stats.get('lore_news', 0)} 条报刊亭新闻/广告与 {stats.get('lore_bmw_posts', 0)} 篇社区热议事件",
+        f"- [04_邮件档案与生日祝福](interknot/04_邮件档案与生日祝福.md)：收录 {stats.get('lore_mails', 0)} 封生日贺信与系统通知邮件",
+        f"- [05_治安局与市井事件记录](interknot/05_治安局与市井事件记录.md)：收录 {stats.get('lore_hsc_events', 0)} 组市民事务与活动互动事件故事\n",
         "### 4. Random Play 录像店影音档案 (`lore/cinema/`)",
-        f"- [01_旧文明电影与影评](cinema/01_旧文明电影与影评.md)：收录 {stats.get('lore_movies', 0)} 部影片长梗概、题材流派、原声台词选摘与顾客影评\n",
+        f"- [01_旧文明电影与影评](cinema/01_旧文明电影与影评.md)：收录 {stats.get('lore_movies', 0)} 部影片长梗概、题材流派、原声台词选摘与顾客影评",
+        f"- [02_录像带馆藏与顾客求片](cinema/02_录像带馆藏与顾客求片.md)：收录 {stats.get('lore_vhs', 0)} 部录像带馆藏介绍与 {stats.get('lore_vhs_requests', 0)} 条顾客求片心愿",
+        f"- [03_观影约会与银幕对白](cinema/03_观影约会与银幕对白.md)：收录 {stats.get('lore_double_date_movies', 0)} 场观影约会银幕对白（{stats.get('lore_double_date_lines', 0)} 句）\n",
         "### 5. 新艾利都世界观百科与空洞规则 (`lore/glossary/`)",
         "- [01_空洞与以太规则](glossary/01_空洞与以太规则.md)：主线全章节历程纪事、以太物理规则、新艾利都生存法则与全量以太侵蚀病理图鉴",
-        "- [02_空洞鸣徽与古物预言](glossary/02_空洞鸣徽与古物预言.md)：零号空洞全 25 大流派鸣徽考据、古物预言与代理人专属共鸣密藏\n",
+        "- [02_空洞鸣徽与古物预言](glossary/02_空洞鸣徽与古物预言.md)：零号空洞全 25 大流派鸣徽考据、古物预言与代理人专属共鸣密藏",
+        f"- [03_世界观词条与百科弹窗](glossary/03_世界观词条与百科弹窗.md)：收录 {stats.get('lore_codex', 0)} 条世界观名词百科弹窗词条",
+        f"- [04_敌方与以骸图鉴](glossary/04_敌方与以骸图鉴.md)：收录 {stats.get('lore_enemies', 0)} 种以骸、叛军与首领敌方档案",
+        f"- [05_零号空洞失物与探索档案](glossary/05_零号空洞失物与探索档案.md)：收录 {stats.get('lore_archives', 0)} 条空洞失物、旧都线索、临界推演与古玩文献",
+        f"- [06_法厄同成就与任务纪事](glossary/06_法厄同成就与任务纪事.md)：收录 {stats.get('lore_chronicles', 0)} 条成就、奖杯、加载过场与录像带纪事\n",
         "### 6. 街区众生相与市井传闻 (`lore/street/`)",
         "- [01_街区路人与市井闲聊](street/01_街区路人与市井闲聊.md)：全 10 大核心地标街区（六分街、光映广场、黑雁工地、芭莱大厦、野火镇、索恩区、卫非地半岛、云岿山、斯科特哨站与街头邦布）全量市井逸事对话与漫步环境气泡全集\n",
         "## 统计概要\n",
-        f"- **收录代理人**：{stats.get('lore_agents', 0)} 位",
+        f"- **收录代理人**：{stats.get('lore_agents', 0)} 位，**非自机 NPC 人物志**：{stats.get('lore_npcs', 0)} 位",
         f"- **互动候选**：{stats.get('lore_dialogue_candidates', 0)} 条；所有来源与路线去向见 agents/dialogue-audit.jsonl",
         "- **短信来源与发送方证据**：见 interknot/message-audit.jsonl",
         f"- **收录驱动盘唱片**：{stats.get('lore_discs', 0)} 套",
         f"- **收录音擎装备**：{stats.get('lore_w_engines', 0)} 款",
         f"- **收录邦布图鉴**：{stats.get('lore_bangboos', 0)} 只",
-        f"- **收录展架藏品**：{stats.get('lore_collectibles', 0)} 件",
+        f"- **收录展架藏品**：{stats.get('lore_collectibles', 0)} 件，**名片与风味造物**：{stats.get('lore_flavor_items', 0)} 项",
         f"- **收录长篇委托**：{stats.get('lore_quests', 0)} 条",
         f"- **收录短信对话**：{stats.get('lore_messages', 0)} 条",
-        f"- **收录旧文明影片**：{stats.get('lore_movies', 0)} 部（影评 {stats.get('lore_movie_comments', 0)} 条）",
-        f"- **收录空洞词条**：{stats.get('lore_tips', 0)} 条，**鸣徽古物**：{stats.get('lore_tarots', 0)} 个",
+        f"- **收录报刊新闻/热议**：{stats.get('lore_news', 0)} 条新闻/广告 + {stats.get('lore_bmw_posts', 0)} 篇热议",
+        f"- **收录邮件与市井事件**：{stats.get('lore_mails', 0)} 封邮件 + {stats.get('lore_hsc_events', 0)} 组事件",
+        f"- **收录旧文明影片**：{stats.get('lore_movies', 0)} 部（影评 {stats.get('lore_movie_comments', 0)} 条）、**录像带与求片**：{stats.get('lore_vhs', 0)} + {stats.get('lore_vhs_requests', 0)} 条、**观影约会**：{stats.get('lore_double_date_movies', 0)} 场",
+        f"- **收录空洞词条与古物**：{stats.get('lore_tips', 0)} 条规则 + {stats.get('lore_tarots', 0)} 个鸣徽古物",
+        f"- **收录百科/敌方/空洞失物/成就纪事**：{stats.get('lore_codex', 0)} + {stats.get('lore_enemies', 0)} + {stats.get('lore_archives', 0)} + {stats.get('lore_chronicles', 0)} 条",
         f"- **收录市井街区逸闻**：{stats.get('lore_street_lines', 0)} 条",
     ]
     (lore_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")

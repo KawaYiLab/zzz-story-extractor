@@ -148,3 +148,38 @@ def parse_season_chapter(token: str) -> tuple[int, int] | None:
     if not match:
         return None
     return int(match.group(1)), int(match.group(2))
+
+
+TL_CHAPTER_MAP: dict[str, str] = {
+    "C21": "Chapter110",
+    "C22": "Chapter120",
+    "C23": "Chapter130",
+    "C24": "Chapter140",
+    "C25": "Chapter150",
+    "C26": "Chapter160",
+    "C27": "Chapter170",
+    "C28": "Chapter180",
+    "C29": "Chapter190",
+    "C30": "Chapter210",
+    "C31": "Chapter220",
+    "C32": "Chapter230",
+    "C33": "Chapter240",
+    "C34": "Chapter250",
+    "Chap025": "Chapter025",
+    "Chap060": "Chapter060",
+}
+
+
+def tl_chapter_token(tag: str) -> str | None:
+    """Map a Timeline chapter marker (``C30``, ``C23``, ``Chap025``) to ``ChapterNNN``."""
+    if tag in TL_CHAPTER_MAP:
+        return TL_CHAPTER_MAP[tag]
+    match = re.fullmatch(r"C(\d)(\d)", tag or "")
+    if match:
+        season, idx = int(match.group(1)), int(match.group(2))
+        if season >= 3:
+            return f"Chapter{season_chapter_token(season, idx + 1)}"
+    chap = re.search(r"Chap(\d+)", tag or "")
+    if chap:
+        return f"Chapter{chap.group(1)}"
+    return None

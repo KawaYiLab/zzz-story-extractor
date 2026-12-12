@@ -29,7 +29,7 @@ from .street_dialogue import STREET_DIALOGUE_PREFIXES
 from .textmap import load_language_map
 from .timeline import VOICE_RE, link_main_copies, scan_timeline_clips
 
-CACHE_VERSION = 10
+CACHE_VERSION = 11
 
 _TIPS_VOICE_RE = re.compile(r"^[A-Za-z]+_Chapter\w+_([A-Za-z]+)_\d+_\d+$")
 _TIPS_NAME_IGNORE = {"选项", "玩家选项", "旁白"}
@@ -680,6 +680,33 @@ def _perform_speakers(
 
     print("Finding ChatPlus timeline resources...")
     clips = scan_timeline_clips(game_dir, catalog, perform_payload)
+    clips_by_key: dict[str, list] = {}
+    for clip in clips:
+        clips_by_key.setdefault(clip.text_key, []).append(clip)
+    for text_key, key_clips in clips_by_key.items():
+        if text_key in speakers:
+            continue
+        avatars = {clip.avatar for clip in key_clips if clip.avatar}
+        displays = {text_map.get(av) for av in avatars if text_map.get(av)}
+        voice_keys = sorted({clip.voice_key for clip in key_clips if clip.voice_key})
+        aliases = {m[2] for vk in voice_keys if (m := VOICE_RE.fullmatch(vk))}
+        alias = next(iter(aliases)) if len(aliases) == 1 else None
+        display = next(iter(displays)) if len(displays) == 1 else (resolve_alias(alias, alias_map) if not avatars and alias else None)
+        if not display and not alias and not voice_keys:
+            continue
+        speakers[text_key] = SpeakerInfo(
+            display,
+            alias,
+            0.95 if display else 0.0,
+            "timeline",
+            bool(voice_keys),
+            {
+                "text_key": text_key,
+                "avatar": next(iter(avatars)) if len(avatars) == 1 else None,
+                "voice_keys": voice_keys,
+                "timelines": sorted({clip.timeline for clip in key_clips if clip.timeline}),
+            },
+        )
     timeline_links = link_main_copies(clips, text_map, perform_payload)
     for key, link in timeline_links.items():
         avatar = link["avatar"]

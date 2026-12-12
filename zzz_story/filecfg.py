@@ -41,6 +41,62 @@ _FIELDS_34 = {
     "GOHLPPCCDPJ": "GDHBMCADAEG",
 }
 
+# Verified 3.4.0 column schemas for Phase 1 lore tables.
+PHASE1_TABLE_FIELDS = {
+    "MonsterCard": {
+        "id": "HIEFBLJIGBM",
+        "name_key": "CKIHFECBHKH",
+        "desc_key": "FOPOANMMADJ",
+        "group_key": "NINOCODIILE",
+        "quote_key": "NKIKOBLDKMN",
+        "skill_key": "MDIAJEFDIKN",
+    },
+    "BMWCharacter": {
+        "id": "HLOPFNBAMGI",
+        "name_key": "FJEONALMNAB",
+        "desc_key": "LAEBKFOKMLG",
+        "group_key": "FJJLDBCINCG",
+    },
+    "BMWEvent": {
+        "id": "KGOICPLLHNG",
+        "name_key": "PLOOPLPKNIP",
+        "content_key": "GIFMNCOJIJD",
+        "chat_ids": "CHBEJBCELAF",
+    },
+    "BMWNetChat": {
+        "id": "NIBCLMDIGML",
+        "user_key": "FHFKHIEDJOD",
+        "answer_key": "MIKCABNAHIB",
+    },
+    "BMWTreasure": {
+        "id": "PKAOHBJMHKC",
+        "name_key": "CJJHAFEMLGK",
+        "desc_key": "GBIGPOKPOHG",
+        "simple_name_key": "DEKCNAAMGKH",
+    },
+    "AntiqueText": {
+        "id": "NNBFFHEGMML",
+        "name_key": "EPFPMAIFLCP",
+        "content_key": "IBBHFKIKAAO",
+        "time_key": "IOLONLLCINE",
+    },
+    "Newsstand": {
+        "id": "HIEFBLJIGBM",
+        "title_key": "EHJBKENJGPI",
+        "desc_key": "NJGMLMFJDDK",
+    },
+    "NewsAD": {
+        "id": "HIEFBLJIGBM",
+        "desc_key": "LFIIFCICMGG",
+    },
+    "Email": {
+        "id": "HIEFBLJIGBM",
+        "sender_key": "EGOLJPLOGCB",
+        "title_key": "ADHPBCIHNKK",
+        "desc_key": "ANIEAOAFPMN",
+    },
+}
+
 
 def table_rows(payload, *, allow_other_wrapper: bool = False) -> list[dict]:
     if isinstance(payload, dict):

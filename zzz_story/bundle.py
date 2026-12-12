@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 from typing import TextIO
 
-MAX_UPLOAD_BYTES = 64 * 1024 * 1024
-MAX_BUNDLE_BYTES = 512 * 1024 * 1024
+MAX_UPLOAD_BYTES = 256 * 1024 * 1024
+MAX_BUNDLE_BYTES = 2 * 1024 * 1024 * 1024
 _AGENT_AUDIT = "agents/dialogue-audit.jsonl"
 _LEGACY_AGENT_SUBSET = "agents/unassigned-dialogue.jsonl"
 
@@ -49,6 +49,6 @@ def write_bundle(corpus: Path, destination: Path) -> None:
         out.write("}}")
         out.flush()
         if out.buffer.tell() > MAX_BUNDLE_BYTES:
-            raise ValueError("语料包解压后超过绳网后端的 512 MiB 导入上限")
+            raise ValueError("语料包解压后超过绳网后端的 2 GiB 导入上限")
     if destination.stat().st_size > MAX_UPLOAD_BYTES:
-        raise ValueError("语料包超过绳网后端的 64 MiB 上传上限")
+        raise ValueError("语料包超过绳网后端的 256 MiB 上传上限")

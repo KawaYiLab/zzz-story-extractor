@@ -60,6 +60,15 @@ REQUIRED_FILES = [
     "FileCfg/MessageGroupConfigTemplateTb.json",
     "FileCfg/MessageNPCTemplateTb.json",
     "FileCfg/MessageItemConfigTemplateTb.json",
+    "FileCfg/MonsterCardConfigTemplateTb.json",
+    "FileCfg/BMWCharacterCollectionConfigTemplateTb.json",
+    "FileCfg/BMWEventCollectionConfigTemplateTb.json",
+    "FileCfg/BMWEventNetChatTemplateTb.json",
+    "FileCfg/BMWTreasureCollectionConfigTemplateTb.json",
+    "FileCfg/AntiqueTextCollectionTemplateTb.json",
+    "FileCfg/NewsstandConfigTemplateTb.json",
+    "FileCfg/NewsADConfigTemplateTb.json",
+    "FileCfg/EmailConfigTemplateTb.json",
     "Data/_unsorted/VoiceData.json",
 ]
 
