@@ -107,6 +107,9 @@ class _NotFound(RuntimeError):
     pass
 
 
+DOWNLOAD_ATTEMPTS = 3
+
+
 def _http_get(url: str) -> requests.Response:
     response = requests.get(
         url,
@@ -130,9 +133,13 @@ def download_file(rel_path: str, destination: Path, refresh: bool = False, *, ba
     tmp = destination.with_suffix(destination.suffix + ".part")
     errors: list[str] = []
     not_found = 0
+    settled: set[str] = set()
     mirrors = bases or (GITEA_RAW, GITHUB_RAW)
-    for base in mirrors:
+    # A dropped connection should not discard a whole snapshot. A 404 is an answer, so it is not repeated.
+    for base, attempt in ((base, n) for base in mirrors for n in range(DOWNLOAD_ATTEMPTS)):
         url = f"{base}/{rel_path}"
+        if base in settled:
+            continue
         try:
             response = _http_get(url)
             total = int(response.headers.get("Content-Length", "0") or "0")
@@ -154,13 +161,19 @@ def download_file(rel_path: str, destination: Path, refresh: bool = False, *, ba
             print(f"  saved {rel_path} ({written / 1e6:.1f} MB)")
             return destination
         except Exception as exc:  # noqa: BLE001 - try the mirror
-            not_found += isinstance(exc, _NotFound)
-            errors.append(f"{url}: {exc}")
+            absent = isinstance(exc, _NotFound)
+            not_found += absent
+            last = absent or attempt == DOWNLOAD_ATTEMPTS - 1
+            if last:
+                settled.add(base)
+                errors.append(f"{url}: {exc}")
             try:
                 tmp.unlink(missing_ok=True)
             except OSError:
                 pass
-            time.sleep(0.5)
+            if not last:
+                print(f"  {rel_path} 下载中断，正在重试（{attempt + 1}/{DOWNLOAD_ATTEMPTS - 1}）……")
+            time.sleep(0.5 if last else 2 * (attempt + 1))
     message = "could not download " + rel_path + "\n" + "\n".join(errors)
     # Only a 404 from every mirror means "absent upstream"; a timeout or 5xx on
     # any mirror leaves the question open and must fail like any other error.
@@ -190,9 +203,12 @@ def _verified_provenance(cache_dir: Path, required_files: list[str] | None = Non
             if not path.is_relative_to(cache_dir.resolve()):
                 return None
             if sha256_file(path) != metadata["sha256"]:
+                print(f"缓存文件与来源记录不符：{rel}")
                 return None
         return provenance
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        if (cache_dir / SOURCE_PROVENANCE).is_file():
+            print(f"无法校验缓存：{exc}")
         return None
 
 

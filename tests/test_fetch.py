@@ -184,3 +184,41 @@ def test_existing_cache_fills_missing_optional_tables_at_recorded_commit(tmp_pat
     fetch.ensure_data(game_version="CNPRODWin3.4.0")
     assert calls == ["flaky.json"]
     assert fetch.fetch_source_version(tmp_path / fetch.DEFAULT_VERSION, required_files=["table.json"]) == "3.4.0"
+
+
+def _mirrors(monkeypatch, answers):
+    from zzz_story import fetch
+
+    asked = []
+
+    def get(url):
+        asked.append(url.split("/")[2])
+        answer = answers[asked[-1]].pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return type("R", (), dict(headers={}, iter_content=lambda self, chunk_size: [answer], close=lambda self: None))()
+
+    monkeypatch.setattr(fetch, "_http_get", get)
+    monkeypatch.setattr(fetch.time, "sleep", lambda _s: None)
+    return fetch, asked, ("https://one", "https://two")
+
+
+def test_a_dropped_connection_is_tried_again(tmp_path, monkeypatch):
+    fetch, asked, bases = _mirrors(monkeypatch, {"one": [OSError("dropped"), OSError("dropped"), b"x" * 200]})
+    fetch.download_file("a.json", tmp_path / "a.json", bases=bases)
+    assert (tmp_path / "a.json").read_bytes() == b"x" * 200 and asked == ["one"] * 3
+
+
+def test_a_missing_file_is_asked_for_once(tmp_path, monkeypatch):
+    import pytest
+
+    from zzz_story.fetch import UpstreamFileMissing, _NotFound
+
+    fetch, asked, bases = _mirrors(monkeypatch, {"one": [_NotFound("404")], "two": [_NotFound("404")]})
+    with pytest.raises(UpstreamFileMissing):
+        fetch.download_file("a.json", tmp_path / "a.json", bases=bases)
+    assert asked == ["one", "two"]
+    fetch, asked, bases = _mirrors(monkeypatch, {"one": [OSError("dropped")] * 3, "two": [_NotFound("404")]})
+    with pytest.raises(RuntimeError, match="dropped") as error:
+        fetch.download_file("a.json", tmp_path / "a.json", bases=bases)
+    assert not isinstance(error.value, UpstreamFileMissing) and asked == ["one"] * 3 + ["two"]
