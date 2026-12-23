@@ -1,0 +1,463 @@
+{
+  "source": {
+    "path": "Data/UI/ConfigNewbie.bytes",
+    "cab": "CAB-1ccfadd0c4b6d870cc8ebfde02d75774",
+    "object": -5372714708251164673,
+    "sha256": "e232e811a69ea961992ca3796732fa835695fa2ccac9b5822cdd80eb1eb0ca9c"
+  },
+  "tables": {
+    "ConfigNewbieItem": "66a2019e7f20e35de1f300cd2473de5f8b90c33102144193e7f637dbea639278",
+    "NewbieGroup": "d11aaa73f40724f8f495afe6de002818f99d39bd1cdb34778c8d284fab48d8a6",
+    "TipsConfig": "499751ee91b172c8ca74a81fb5c0037fb3687ddfc5409b9e0ff5180ad9330890",
+    "ConditionConfig": "cb40a37275ac42b0532a7f40db96eace45678ebb7768e67f4e571bd2b777bf29"
+  },
+  "sha256": "f7006d9cac8f7a0fa5f257be8508bbec2a09c1d601d3ae4ab0f2f79dc1709df6",
+  "groups": {
+    "8": {
+      "registration": {
+        "page": "BangbooModGaragePage",
+        "expression": "1040140212",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2]],
+        "alternatives": [1008]
+      },
+      "scripts": [{"id":8,"force_end":false,"nodes":[[20000801,false,"NewBie_SubTips_Common01"],[20000802,false,"NewBie_SubTips_Common01"],[20000803,false,"NewBie_SubTips_Common01"],[20000804,false,"NewBie_SubTips_20000804"],[20000805,true,"NewBie_SubTips_Common01"]]},{"id":1008,"force_end":false,"nodes":[[20000801,false,"NewBie_SubTips_Common01"],[20000802,false,"NewBie_SubTips_Common01"],[20000804,false,"NewBie_SubTips_20000804"],[20000804,false,"NewBie_SubTips_20000804"],[20000804,false,"NewBie_SubTips_20000804"],[20000805,true,"NewBie_SubTips_Common01"]]}]
+    },
+    "18": {
+      "registration": {
+        "page": "LineupSelectPage",
+        "expression": "1040140212",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":18,"force_end":false,"nodes":[[20001801,false,"NewBie_SubTips_20001801"],[20001802,true,"NewBie_SubTips_Common01"],[20001803,false,"NewBie_SubTips_20000804"],[20001804,false,"NewBie_SubTips_Common01"]]}]
+    },
+    "28": {
+      "registration": null,
+      "scripts": [{"id":28,"force_end":true,"nodes":[[20002803,false,"NewBie_SubTips_20002803"],[20002812,false,""],[20002813,false,""],[20002804,false,"NewBie_SubTips_20002804"],[20002807,false,"NewBie_SubTips_Common01"],[20002808,false,"NewBie_SubTips_Common01"],[20002809,false,"NewBie_SubTips_Common01"],[20002810,false,"NewBie_SubTips_Common01"],[20002811,false,"NewBie_SubTips_Common01"]]}]
+    },
+    "30": {
+      "registration": null,
+      "scripts": [{"id":30,"force_end":false,"nodes":[[20003001,false,""],[20003002,false,"NewBie_SubTips_20003002"],[20003003,true," "],[20003004,false," "],[20003005,false,"NewBie_SubTips_Common01"]]}]
+    },
+    "53": {
+      "registration": {
+        "page": "VideoshopPage",
+        "expression": "1040140212&30070021",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2],[30070021,3007,"",21,2]],
+        "alternatives": [1053]
+      },
+      "scripts": [{"id":53,"force_end":false,"nodes":[[20005302,false,"NewBie_SubTips_20005302"],[20005304,false,"NewBie_SubTips_20005304"],[20005301,false,"NewBie_SubTips_20005301"]]},{"id":1053,"force_end":false,"nodes":[[20005302,false,"NewBie_SubTips_20005302"],[20005304,true,"NewBie_SubTips_20005304"],[20005301,true,"NewBie_SubTips_20005301"]]}]
+    },
+    "54": {
+      "registration": {
+        "page": "MainCityPage",
+        "expression": "1040140194",
+        "conditions": [[1040140194,3014,"ID:10021173|State:3",1,2]],
+        "alternatives": [1054,2054]
+      },
+      "scripts": [{"id":54,"force_end":false,"nodes":[[0,false,""],[0,false,""],[20005404,false,"NewBie_SubTips_200510201"],[20005406,false,"NewBie_SubTips_20005403"],[20005409,true,"NewBie_SubTips_200510201"]]},{"id":1054,"force_end":false,"nodes":[[0,false,""],[0,false,""],[0,false,""],[20005403,false,"20005405"],[20005404,false,"NewBie_SubTips_200510201"],[20005405,false,"NewBie_SubTips_200510201"],[20005406,false,"NewBie_SubTips_200510301"],[20005407,false,"NewBie_SubTips_200510301"],[20005408,false,"NewBie_SubTips_200510401"],[2005121,false,"NewBie_SubTips_20005106"],[20005409,true,"NewBie_SubTips_20005109"]]},{"id":2054,"force_end":false,"nodes":[[0,false,""],[0,false,""],[20005404,false,"NewBie_SubTips_200510201"],[20005406,false,"NewBie_SubTips_20005403"],[20005409,true,"NewBie_SubTips_200510401"]]}]
+    },
+    "69": {
+      "registration": {
+        "page": "MainCityPage",
+        "expression": "1040140338|1040141008",
+        "conditions": [[1040140338,3014,"ID:4025205|State:3",1,2],[1040141008,3014,"ID:225070101|State:3",1,2]],
+        "alternatives": [1069,2069]
+      },
+      "scripts": [{"id":69,"force_end":false,"nodes":[[20006901,false,"NewBie_SubTips_20006901"],[20006902,false,"NewBie_SubTips_20006902"],[20006903,false," "],[20006904,false," "],[20006905,false," "],[20006906,false," "],[20006907,false,"NewBie_SubTips_20006907"]]},{"id":1069,"force_end":false,"nodes":[[20006901,false,"NewBie_SubTips_20006901"],[20006902,false,"NewBie_SubTips_20006902"],[20006903,false," "],[20006904,false," "],[20006905,false," "],[20006906,false," "],[20006907,false,"NewBie_SubTips_20006907"]]},{"id":2069,"force_end":false,"nodes":[[20006901,false,"NewBie_SubTips_20006901"],[20006902,false,"NewBie_SubTips_20006902"],[20006903,false," "],[20006904,false," "],[20006905,false," "],[20006906,false," "],[20006907,false,"NewBie_SubTips_20006907"]]}]
+    },
+    "71": {
+      "registration": {
+        "page": "DoubleElitePage",
+        "expression": "1040140212&30070021",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2],[30070021,3007,"",21,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":71,"force_end":false,"nodes":[[20007101,false,""],[20007102,false,""],[20007104,false,"NewBie_SubTips_Common01"],[20007103,false,""],[20007106,false,""]]}]
+    },
+    "72": {
+      "registration": {
+        "page": "VRBossInfoPage",
+        "expression": "1040141002",
+        "conditions": [[1040141002,3014,"ID:10021159|State:3",1,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":72,"force_end":false,"nodes":[[20007203,false,""],[20007204,false,"NewBie_SubTips_Common01"],[20007205,false,"NewBie_SubTips_Common01"],[20007206,false,"NewBie_SubTips_Common01"]]}]
+    },
+    "73": {
+      "registration": {
+        "page": "VRBossInfoPage",
+        "expression": "1040140212&30070025",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2],[30070025,3007,"",25,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":73,"force_end":false,"nodes":[[20007303,true,"NewBie_SubTips_Common01"],[20007304,false,"NewBie_SubTips_Common01"],[20007305,false,"NewBie_SubTips_Common01"],[20007306,false,"NewBie_SubTips_20003501"],[20007307,false,""]]}]
+    },
+    "80": {
+      "registration": {
+        "page": "MainCityPage",
+        "expression": "1040141015",
+        "conditions": [[1040141015,3014,"ID:10021192|State:3",1,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":80,"force_end":false,"nodes":[[20008001,false,"NewBie_SubTips_01"],[20008006,false,"NewBie_SubTips_Common02"],[20008002,false,"NewBie_SubTips_Common02"],[0,false,"NewBie_SubTips_Common02"],[20008004,false,"NewBie_SubTips_Common01"],[20008003,false,"NewBie_SubTips_Common01"],[20008005,false,"NewBie_SubTips_Common01"]]}]
+    },
+    "97": {
+      "registration": {
+        "page": "MainStoryPageV3",
+        "expression": "1040150057",
+        "conditions": [[1040150057,3014,"ID:10020280|State:3",1,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":97,"force_end":false,"nodes":[[20009701,true,""],[20009702,false,""],[0,false,""],[20009703,false,""],[20009704,false,""],[20009705,false,""]]}]
+    },
+    "141": {
+      "registration": null,
+      "scripts": [{"id":141,"force_end":false,"nodes":[[0,false,""],[0,false,"0"],[200014101,false,""],[200014102,false,"NewBie_SubTips_200014102"],[200014103,false,""],[200014104,false,""],[200014105,false,"NewBie_SubTips_200014105"],[200014106,false,""],[200014107,false,"NewBie_SubTips_200014107"],[200014108,false,""]]},{"id":1141,"force_end":false,"nodes":[[0,false,""],[0,false,""],[0,false,""],[200014101,false,""],[20015208,false,""],[200014109,false,""],[200014109,false,""],[200014109,false,""],[200014102,false,""],[200014103,false,""],[200014105,false,""],[200014106,false,""],[200014110,false,""],[200014110,false,""],[200014110,false,""],[200014110,false,""],[200014107,false,"NewBie_SubTips_200014107"],[200014108,false,""]]},{"id":2141,"force_end":false,"nodes":[[0,false,""],[0,false,"0"],[200014101,false,""],[200014102,false,"NewBie_SubTips_200014102"],[200014103,false,""],[200014104,false,""],[200014105,false,"NewBie_SubTips_200014105"],[200014106,false,""],[200014107,false,"NewBie_SubTips_200014107"],[200014108,false,""]]}]
+    },
+    "146": {
+      "registration": {
+        "page": "MainCityPage",
+        "expression": "1040140557|1040140963",
+        "conditions": [[1040140557,3014,"ID:10021208|State:3",1,2],[1040140963,3014,"ID:225040114|State:3",1,2]],
+        "alternatives": [1146,2146]
+      },
+      "scripts": [{"id":146,"force_end":false,"nodes":[[0,false,""],[0,false,""],[200014601,false,"NewBie_SubTips_Common01"],[200014602,false,"NewBie_SubTips_Common01"],[200014603,false,"NewBie_SubTips_Common01"],[200014604,false,"NewBie_SubTips_Common01"]]},{"id":1146,"force_end":false,"nodes":[[0,false,""],[0,false,""],[0,false,""],[200014601,false,"NewBie_SubTips_Common01"],[200014602,false,"NewBie_SubTips_Common01"],[200014603,false,"NewBie_SubTips_Common01"],[200014604,false,"NewBie_SubTips_Common01"]]},{"id":2146,"force_end":false,"nodes":[[0,false,""],[0,false,""],[200014601,false,"NewBie_SubTips_Common01"],[200014602,false,"NewBie_SubTips_Common01"],[200014603,false,"NewBie_SubTips_Common01"],[200014604,false,"NewBie_SubTips_Common01"]]}]
+    },
+    "147": {
+      "registration": {
+        "page": "GaChaPageV2",
+        "expression": "1040140212",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":147,"force_end":false,"nodes":[[200014301,false,""],[200014302,false,"NewBie_SubTips_200014302"],[200014303,false,""],[200014304,false,""],[200014305,false,""]]}]
+    },
+    "152": {
+      "registration": {
+        "page": "MainCityPage",
+        "expression": "1040140337",
+        "conditions": [[1040140337,3014,"ID:10021158|State:3",1,2]],
+        "alternatives": [1152,2152]
+      },
+      "scripts": [{"id":152,"force_end":false,"nodes":[[0,false,""],[0,false,"0"],[20015201,false,"NewBie_SubTips_20015201"],[200014102,false,"NewBie_SubTips_200014102"],[200014103,false,""],[200014104,false,""],[200014106,false,""],[200014107,false,"NewBie_SubTips_200014107"],[200014108,false,""],[20015202,false,""],[20015203,false,"NewBie_SubTips_20015203"],[20015204,false,""],[20015206,false,"NewBie_SubTips_20015206"],[20015207,false,""]]},{"id":1152,"force_end":false,"nodes":[[0,false,""],[0,false,""],[0,false,""],[20015201,false,"NewBie_SubTips_20015201"],[20015208,false,"NewBie_SubTips_200510201"],[200014102,false,"NewBie_SubTips_200014102"],[200014103,false,""],[200014106,false,""],[200014108,false,""],[20015203,false,"NewBie_SubTips_20015203"],[20015204,false,""],[20015207,false,""]]},{"id":2152,"force_end":false,"nodes":[[0,false,""],[0,false,"0"],[20015201,false,"NewBie_SubTips_20015201"],[200014102,false,"NewBie_SubTips_200014102"],[200014103,false,""],[200014104,false,""],[200014106,false,""],[200014107,false,"NewBie_SubTips_200014107"],[200014108,false,""],[20015202,false,""],[20015203,false,"NewBie_SubTips_20015203"],[20015204,false,""],[20015206,false,"NewBie_SubTips_20015206"],[20015207,false,""]]}]
+    },
+    "195": {
+      "registration": {
+        "page": "RoleRecommandPage",
+        "expression": "1040140212&30070021",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2],[30070021,3007,"",21,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":195,"force_end":false,"nodes":[[200019502,false,""],[200019503,false,""],[200019504,false,""],[200019505,false,""],[200019506,false," "],[200019507,false," "]]}]
+    },
+    "196": {
+      "registration": {
+        "page": "RoleInfoPage",
+        "expression": "1040140212&30070021",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2],[30070021,3007,"",21,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":196,"force_end":false,"nodes":[[200019601,false,"NewBie_SubTips_200019601"],[200019602,false,""],[200019603,false,""],[200019604,false," "]]}]
+    },
+    "202": {
+      "registration": {
+        "page": "AbyssS3EntrancePage",
+        "expression": "",
+        "conditions": [],
+        "alternatives": []
+      },
+      "scripts": [{"id":202,"force_end":false,"nodes":[[200020201,false,""],[200020202,false,"NewBie_SubTips_20005304"],[200020203,false,"NewBie_SubTips_200020203"],[200020204,false,"NewBie_SubTips_20002804"],[200020205,false,"NewBie_SubTips_20009812"],[200020206,false,"NewBie_SubTips_200020206"],[200020207,false,""],[200020208,false,""]]}]
+    },
+    "285": {
+      "registration": {
+        "page": "VideoshopPage",
+        "expression": "1040140212&30070021",
+        "conditions": [[1040140212,3014,"ID:19900101|State:3",1,2],[30070021,3007,"",21,2]],
+        "alternatives": []
+      },
+      "scripts": [{"id":285,"force_end":false,"nodes":[[20005304,false,"NewBie_SubTips_20005302"],[20005301,false,"NewBie_SubTips_20005301"]]}]
+    },
+    "287": {
+      "registration": {
+        "page": "MainCityPage",
+        "expression": "1040150057",
+        "conditions": [[1040150057,3014,"ID:10020280|State:3",1,2]],
+        "alternatives": [1287,2287]
+      },
+      "scripts": [{"id":287,"force_end":false,"nodes":[[20028701,false,""],[0,false,""],[0,false,""],[20028702,false,""],[20028703,false,""],[20028704,false,""],[20028705,false,""],[20028706,false,""],[20028707,false,""],[20028708,false,""]]},{"id":1287,"force_end":false,"nodes":[[20028701,false,""],[0,false,""],[0,false,""],[0,false,""],[20028702,false,""],[20028703,false,""],[20028704,false,""],[20028705,false,""],[20028706,false,""],[20028707,false,""],[20028708,false,""]]},{"id":2287,"force_end":false,"nodes":[[20028701,false,""],[0,false,""],[0,false,""],[20028702,false,""],[20028703,false,""],[20028704,false,""],[20028705,false,""],[20028706,false,""],[20028707,false,""],[20028708,false,""]]}]
+    }
+  },
+  "tips": {
+    "20000801": ["Tips_20000801",30032],
+    "20000802": ["Tips_20000802",30032],
+    "20000803": ["Tips_20000803",30032],
+    "20000804": ["Tips_20000804",30032],
+    "20000805": ["Tips_20000805",30032],
+    "20001801": ["Tips_20001801",2011],
+    "20001802": ["Tips_20001802",2011],
+    "20001803": ["Tips_20001803",2011],
+    "20001804": ["Tips_20001804",2011],
+    "20002803": ["Tips_20002803",30133],
+    "20002812": ["Tips_20002812",30133],
+    "20002813": ["Tips_20002813",30133],
+    "20002804": ["Tips_20002804",30133],
+    "20002807": ["Tips_20002807",30133],
+    "20002808": ["Tips_20002808",30133],
+    "20002809": ["Tips_20002809",30133],
+    "20002810": ["Tips_20002810",30133],
+    "20002811": ["Tips_20002811",30133],
+    "20003001": ["Tips_20003001",30133],
+    "20003002": ["Tips_20003002",30133],
+    "20003003": ["Tips_20003003",30133],
+    "20003004": ["Tips_20003004",30133],
+    "20003005": ["Tips_20003005",30133],
+    "20005302": ["Tips_20005302",2004],
+    "20005304": ["Tips_20005304",2004],
+    "20005301": ["Tips_20005301",2004],
+    "20005404": ["Tips_20005404",2011],
+    "20005406": ["Tips_20005406",2011],
+    "20005409": ["Tips_20005409",2011],
+    "20005403": ["Tips_20005403",2011],
+    "20005405": ["Tips_20005405",2011],
+    "20005407": ["Tips_20005407",2011],
+    "20005408": ["Tips_20005408",2011],
+    "2005121": ["Tips_2005121",1011],
+    "20006901": ["Tips_20006901",2011],
+    "20006902": ["Tips_20006902",2011],
+    "20006903": ["Tips_20006903",2011],
+    "20006904": ["Tips_20006904",2011],
+    "20006905": ["Tips_20006905",2011],
+    "20006906": ["Tips_20006906",2011],
+    "20006907": ["Tips_20006907",2011],
+    "20007101": ["Tips_20007101",30134],
+    "20007102": ["Tips_20007102",30134],
+    "20007104": ["Tips_20007104",30134],
+    "20007103": ["Tips_20007103",30134],
+    "20007106": ["Tips_20007106",30134],
+    "20007203": ["Tips_20007203",30117],
+    "20007204": ["Tips_20007204",30117],
+    "20007205": ["Tips_20007205",30117],
+    "20007206": ["Tips_20007206",30117],
+    "20007303": ["Tips_20007303",30135],
+    "20007304": ["Tips_20007304",30135],
+    "20007305": ["Tips_20007305",30135],
+    "20007306": ["Tips_20007306",30135],
+    "20007307": ["Tips_20007307",30135],
+    "20008001": ["Tips_20008001",2011],
+    "20008006": ["Tips_20008006",2011],
+    "20008002": ["Tips_20008002",2011],
+    "20008004": ["Tips_20008004",2011],
+    "20008003": ["Tips_20008003",2011],
+    "20008005": ["Tips_20008005",2011],
+    "20009701": ["Tips_20009701",100],
+    "20009702": ["Tips_20009702",100],
+    "20009703": ["Tips_20009703",100],
+    "20009704": ["Tips_20009704",100],
+    "20009705": ["Tips_20009705",100],
+    "200014101": ["Tips_200014101",100],
+    "200014102": ["Tips_200014102",100],
+    "200014103": ["Tips_200014103",100],
+    "200014104": ["Tips_200014104",100],
+    "200014105": ["Tips_200014105",100],
+    "200014106": ["Tips_200014106",100],
+    "200014107": ["Tips_200014107",100],
+    "200014108": ["Tips_200014108",100],
+    "20015208": ["Tips_200015208",100],
+    "200014109": ["Tips_200014109",100],
+    "200014110": ["Tips_200014110",100],
+    "200014601": ["Tips_200014601",100],
+    "200014602": ["Tips_200014602",100],
+    "200014603": ["Tips_200014603",100],
+    "200014604": ["Tips_200014604",100],
+    "200014301": ["Tips_200014301",100],
+    "200014302": ["Tips_200014302",100],
+    "200014303": ["Tips_200014303",100],
+    "200014304": ["Tips_200014304",100],
+    "200014305": ["Tips_200014305",100],
+    "20015201": ["Tips_200015201",100],
+    "20015202": ["Tips_200015202",100],
+    "20015203": ["Tips_200015203",100],
+    "20015204": ["Tips_200015204",100],
+    "20015206": ["Tips_200015206",100],
+    "20015207": ["Tips_200015207",100],
+    "200019502": ["Tips_200019502",100],
+    "200019503": ["Tips_200019503",100],
+    "200019504": ["Tips_200019504",100],
+    "200019505": ["Tips_200019505",100],
+    "200019506": ["Tips_200019506",100],
+    "200019507": ["Tips_200019507",100],
+    "200019601": ["Tips_200019601",100],
+    "200019602": ["Tips_200019602",100],
+    "200019603": ["Tips_200019603",100],
+    "200019604": ["Tips_200019604",100],
+    "200020201": ["Tips_200020201",100],
+    "200020202": ["Tips_200020202",100],
+    "200020203": ["Tips_200020203",100],
+    "200020204": ["Tips_200020204",100],
+    "200020205": ["Tips_200020205",100],
+    "200020206": ["Tips_200020206",100],
+    "200020207": ["Tips_200020207",100],
+    "200020208": ["Tips_200020208",100],
+    "20028701": ["Tips_20028701",100],
+    "20028702": ["Tips_20028702",100],
+    "20028703": ["Tips_20028703",100],
+    "20028704": ["Tips_20028704",100],
+    "20028705": ["Tips_20028705",100],
+    "20028706": ["Tips_20028706",100],
+    "20028707": ["Tips_20028707",100],
+    "20028708": ["Tips_20028708",100]
+  },
+  "words": {
+    "NewBie_SubTips_01": "2e4d3cf3310733541683c4a7aa8a8fdbaba5e3933248f1874e74e04fd69b0525",
+    "NewBie_SubTips_20000804": "f932fbe654394782b30443f026b4086e0ffd9e2e72421f4b567e5c1ac330ca8d",
+    "NewBie_SubTips_200014102": "5c69e2ab3e468d67bcc4dd0e3c031a0bdc778bece77f64425753a4bd4d0385a7",
+    "NewBie_SubTips_200014105": "324a1abf46236c8efff2f32ec4e4044bd7fd160f7ad1b8ae707034414653b7b7",
+    "NewBie_SubTips_200014107": "fc85ac47f745fb0554e58241a8b80cdd4ae78dd2bffe22cf7548bb7e5ae7fa5f",
+    "NewBie_SubTips_200014302": "45a137b876f155bdd17174cd7599a4fa7839c48d42e541188663b5538847bcca",
+    "NewBie_SubTips_20001801": "333ef767fb7a0218878938d1e34132dda2f30bcd48334141c7110f3a96376ffa",
+    "NewBie_SubTips_200019601": "c297acfed45a1cdd230309fefe0907f1028778269f7337bb4125899f96ca16b9",
+    "NewBie_SubTips_200020203": "ec754a7b72c9867eda053f26852ea08dc9f0b3bed18238f7b3e1154f3ec1849e",
+    "NewBie_SubTips_200020206": "32c4098b54b70f38709aaf49054744fdb047b89c09936126c073ee455da53777",
+    "NewBie_SubTips_20002803": "b9e897487d9eea2716213f0b9a4b61a6c15c8ef637c227ca97dbfdc88da1e2a4",
+    "NewBie_SubTips_20002804": "1c519077658a7b66b8883bb8e8879d26d6ff80198281e2d26b22ef9164e3d6cc",
+    "NewBie_SubTips_20003002": "06f3b7154be5ed569c10de65fd88ac14abd08fced761545ffd237c69a8a585f1",
+    "NewBie_SubTips_20003501": "4b26ae81e0d7d7af14a0da219958a4f052c6bfdeb7a4e4db0f3938305e54dc11",
+    "NewBie_SubTips_20005106": "f011d52e6fab0ff545275d82a19c539c2c87720fea2c81958e0ab51fbd430414",
+    "NewBie_SubTips_20005109": "07522bb8b554aff4b7a36ecbe22c98e6d9735c3c83b791005b1004c56f797ef9",
+    "NewBie_SubTips_20005301": "666ed31dd065288f292093d9d2d56f5250cd3d81a72dabc1b5fae47b6627af90",
+    "NewBie_SubTips_20005302": "8169b48673fdc809522c9b86d22e9d63ef2bec306855b1895b54e57489dc37a0",
+    "NewBie_SubTips_20005304": "ea319ac7a063d32af66391cd6a7a081bf9cbe18c0ad21e06f4d7a8a96467763b",
+    "NewBie_SubTips_20005403": "ee491ff9a4cd31a44c279e490abe829c3424c2a1d9ae7277c024b4272eadfdc8",
+    "NewBie_SubTips_20006901": "8b25f0f5c16ff54c82a1d2b4467bcb5231476c09f023a9bb522197045f980266",
+    "NewBie_SubTips_20006902": "91d62b82b8149772b181c2c6dcf3d8fbbfed327e1cfde935424975912dec8a23",
+    "NewBie_SubTips_20006907": "77c06ee7091dd7a92d1e2f202b77108f44424af385b777513dc01be958a132ff",
+    "NewBie_SubTips_20009812": "e2cc0c8c0129c2d59f7ad895d48fb401141aec062094b4a3b6d328b6d309d946",
+    "NewBie_SubTips_20015201": "cb88a721b7ed5f4cba648105e21d9a6e7a3e188a74d33212e2a3b77146ca4df8",
+    "NewBie_SubTips_20015203": "318fb903dcba89d1c9fb09f6e4f06803f201512c733367ac69947a2e2a3dd978",
+    "NewBie_SubTips_20015206": "44757ed6cf4b1c2b40760ed4619afa0b5c78493d51a58e2eb658552778efe03f",
+    "NewBie_SubTips_200510201": "d3286dd18dc54ea68d8a52b03eb7bfca544e328bbf90d336e0cbf17213c9e917",
+    "NewBie_SubTips_200510301": "8b76a017d5effc9a6451f29b48459d4812ed26a57d2dffac37cff2c678c88de4",
+    "NewBie_SubTips_200510401": "159014843177362799ba48f4e9e334e06c3eb6d84e09687a547aefc56a5ff763",
+    "NewBie_SubTips_Common01": "c45490593608b075487a022680e11333027dbd5f4b73c9f637473c19d93e8ad2",
+    "NewBie_SubTips_Common02": "262881acc3fa6043a7738d0e6504a5bc2de079d5023c8b742829f5731fa22f88",
+    "Tips_20000801": "935715bc138a2d0f58cd38a875fb455ce5d58f336a18424c65f29b8664e761d3",
+    "Tips_20000802": "e20695e4cf68f645ff3f621db930cea802da33abd16345f1d187b22ab7a4f93d",
+    "Tips_20000803": "da404975fd381c8711d22efd59b83eadc1c3b547cf97b91bbd79702bf0d3a786",
+    "Tips_20000804": "71d3f5d9b3f8013f8317ca5a0a44b615670180fcb5ac2fe6c93ecbdf27721dea",
+    "Tips_20000805": "5b4183c633bf6dc62d51a1a5fa822ddea0c97599d50a5cb440d867f33d9e4a42",
+    "Tips_200014101": "c1265a893d95821a3e9dc0589c7d6abdeb5351255dbea994113c22904f84e930",
+    "Tips_200014102": "00e4ca3ed5381754d86f0b780194fff4a337dea3d2f23a943a0b05d1c9a29d74",
+    "Tips_200014103": "0c5a8192604f3972c9a7091d9fca65319f023e7c9d6624cdf9fe9ea1dddd7105",
+    "Tips_200014104": "92dc1c586988d7263dba2aed70dc031da5d9e57896548911b18cee2f66a6f4ab",
+    "Tips_200014105": "8f9be760fc5ff674fe1fdb1bc55399fdc9ee8f764453389b1f709c09818ef4db",
+    "Tips_200014106": "139059ccce36a701f56c09d95ce143d833ebb90135bbc75e7830f9fb50f04747",
+    "Tips_200014107": "495b646279f6b75610c3513e2c9aeeaf4f322f8165923e708e6ee01ea6d9430b",
+    "Tips_200014108": "381c69f01b1ac7cdb9c463f332eb4d893abdc181eecbdd36023d6948344edce1",
+    "Tips_200014109": "08fa1fbecde1736fc84dd89dc737750d6a6890b5434db8638ab84b5aa5a23085",
+    "Tips_200014110": "5957b64c6aad2370bc233f0edb9ed7432a9226528c59fdf7c358c5b563350016",
+    "Tips_200014301": "73b80ff50f2058fed31fbe364f238379952643988e63f7add9cfcc60c4a797ea",
+    "Tips_200014302": "6c63ca7ce39cff8e6b59acfa3c3bfa7e65f78389bd5c3c76baf51710d2dd48b2",
+    "Tips_200014303": "a1d39e811028ff6c39344c5fdbcd9c5d70b48c577b2f7da85141be48cbf0d585",
+    "Tips_200014304": "42138051d568b86627adf4fe689cd5c1231978619ee7810077aa9529c3b3a9a2",
+    "Tips_200014305": "c0fa453ebf766b0b9d0eecefd1afac88b7c9295a764d5dab5db8e660ffc67485",
+    "Tips_200014601": "3b2fc981a67074b450fd1e986d04f3281af9d87299a49ee621cbb954ae49786f",
+    "Tips_200014602": "fddeb53a52e89bf9e65a226373289be3751a08b18012ad73f752cc5ab23bf420",
+    "Tips_200014603": "70c4ce626bda3e234e195fe5add015e6a5f96a1826808b528f7a11f5258a9bb1",
+    "Tips_200014604": "6aa42643d4544d6e9b6b0263e7b9b027b515127bdd507eba9deeec3d19326fd1",
+    "Tips_200015201": "f4dd3e4e1dbf233e080796962a848f75028e93025febc6a54937ec4d10f22978",
+    "Tips_200015202": "39c413fc085232d84c964498625cd6df0f4a856e6cde17289c63def581388ee0",
+    "Tips_200015203": "53d0f8c41b863b4cd7f76a885bad4ed532ab57fba75a28bd43f9560f128f3f58",
+    "Tips_200015204": "6bff403e12450431d6c812adef69a93f14ea77356e041c70636372c3cad77585",
+    "Tips_200015206": "91197405c3cce463ce0d66f1e3b54caff1f2ba31f61e18ccc91020245257af5b",
+    "Tips_200015207": "12cb6bdb01eb65ceacd61483efb8400742f489f1cb87611b31303b94abb854ae",
+    "Tips_200015208": "d1b8b6d154b8f7960261880b9bc54d57062a991f679713978302eabb117b4d35",
+    "Tips_20001801": "b1b60ce033c6b4f1161b3fb0a4b338b905c4b58c5914d3293da09288d35c65bb",
+    "Tips_20001802": "79c6c7ce3de09a3ab61a6749507b99de298a0f3378a97cddbe0b41f4294f88ad",
+    "Tips_20001803": "7e9e2ec264e4e4449e0d31077d7b2953d3dcf550f96da892ac93f2ab8f88f511",
+    "Tips_20001804": "3191a2ba3554d045a1ab75e0cba4c6bc8f137262ebe8310afedc9d4bbbd1689d",
+    "Tips_200019502": "cd2cd64e86f675a99202155da4908a11b3ca605351e063df6e9816938345df9e",
+    "Tips_200019503": "b14fa9df333c451f803f00fc90ad56d7205ef362e0259af016efe3fe04d7beaa",
+    "Tips_200019504": "9200427f3ba3d2edcd5e151b41619096307830c8a13615d4f5a61f14ffefde82",
+    "Tips_200019505": "291430905d238856f7d539cafc7736c5c0146fc5d1f7e55051654f01ceb16bf1",
+    "Tips_200019506": "f7e90f69fa46f09e348f7d724aac1fe63ee70a5ce8e38334723c56bbeba47594",
+    "Tips_200019507": "c56fc04c2a225c2cd3d9a02d65ea14970f764efd7ef871ca940a005586779706",
+    "Tips_200019601": "fa462e7d2e46ecf7e17d0ea01ee3a82dc76a9749b9d0a3f9f348e0c7952b1468",
+    "Tips_200019602": "8dc7885d55981f99d8ac139028d8350450504c31a458126abde56c8191a62305",
+    "Tips_200019603": "ab4d182583f6d7945c5e01d3b8741498ebb746cf6637034f6bc894611fdff254",
+    "Tips_200019604": "7b92714d6386bca43a99e4cbd65b6609c6b04d49831d80e6e3f694ec6261bdda",
+    "Tips_200020201": "9b9f7610f896deaa478175015254403015ee711bab1fb8e83532a504992f760b",
+    "Tips_200020202": "4c5b421ffb083446181a290c1b99fd73e60eca122b7ba397d6b0a558ce5f8a3f",
+    "Tips_200020203": "6ab5efe42f0b2ac43c18fbb5729e13c445280a21e38f83d6acea7cfba6d0929b",
+    "Tips_200020204": "7c6d558568e348af6eaf0278c4e6a778297e95ca9db9d1b8f102a1934843f392",
+    "Tips_200020205": "16da68cba9b6ecf3049f0325a3403664a33ef284286a9f082621b050dacdfb32",
+    "Tips_200020206": "bc310ce3b5a6406142237823d40038c2376336f9dec596ceca0b952853a530bb",
+    "Tips_200020207": "44526f77e987bfbb144b22463779f9d94ac565ca8674820bee2aebd61c66fbfb",
+    "Tips_200020208": "ba02700712767da0f094422d8a8bf336135f17d8015cd5c67891db3821e07394",
+    "Tips_20002803": "71708e3d35f0fa5b828aace401817acb32b326d242917580394cdb70395f1648",
+    "Tips_20002804": "4472ad74d849f25e21c711b20d31bd447c69cbc4a06bd26d386276d24e80cd43",
+    "Tips_20002807": "2287edc31f5065601427518eeb8bf4be20a9c7389bd5cf1af8195b2ff1420fde",
+    "Tips_20002808": "d68b3e23689cb4488c86c75437479fed6ffa757a808ee1b4af6999a99ad48840",
+    "Tips_20002809": "8098169e424982154b7c5d5906bf54f5f5fdeac8bb4825de65da9a9d670db6bc",
+    "Tips_20002810": "fc0ca6abfcf6bd545f050454fd0c43d1b18f1a7a6ff63ea26ceef08b2d8dd8fb",
+    "Tips_20002811": "b9cacd36d8a19b46fcac3f6f84ec55283f1e6772ec161912ef0dfd346d982638",
+    "Tips_20002812": "61574c5e4933311153919f1d8c2e7cab4c9fe7f6148ad672306bdf7a6f1286c2",
+    "Tips_20002813": "e1762d306c64ac67bcfd97caafd4b3efa6ee1e8f209479a189b91399cf1450dc",
+    "Tips_20003001": "e8f838b729fb16e5c3b1bca70246821321f439217281c52e1d03869048d528ce",
+    "Tips_20003002": "a4d056b4d313190dc4e44dcdac5b3d3f9cdbefd9acabd3d4c3e760cede6fc95b",
+    "Tips_20003003": "b225fce594f9f077bc5943514b6578c21fefe6c1de7af01ceee055ece2d6cf35",
+    "Tips_20003004": "b83ca2f06713bcd71aed653f924fdb6542dfa373a2324ce1d3cffec82f16c3a3",
+    "Tips_20003005": "923b9bdf93de8c2d979375560148c85b2f2402ac3a3a086d240cd0a6c26a7937",
+    "Tips_20005301": "e1b90709d05d0323174479ce6e675aeb85f196b66c63daaf04fe06131c7e6c19",
+    "Tips_20005302": "385488e7f6e311eea8357bfacb23ddee5fc6d08c5a0c87d5de99f376d9669651",
+    "Tips_20005304": "0912e4b2b26dd173336ac858ad07c9014b5f172c60e187dd5aa4a285c61d2f88",
+    "Tips_20005403": "64bbced9961de6a0ae8d8fb7de57ead44d61014f9ea9066c54fe95378bbef674",
+    "Tips_20005404": "d5ba37db5a781452ab7871aebb0b2054663899d1aafce44ec2f904d4ba4cd3df",
+    "Tips_20005405": "195fc4d2d355b3eed13863995a2335199ffa80a9cd242f27fe68d51e2df44dcf",
+    "Tips_20005406": "0fcd00ac86df77a2cf92faab3740a099702795437d847024dd5cb3bb2b35066d",
+    "Tips_20005407": "e1fb058a475b83ef02ae8815c9103966b707148db36567189ce04c10c1e9202a",
+    "Tips_20005408": "6b68294d69345a42206662b8b311286f7fcfdc9c981dfa31eb1c056550774189",
+    "Tips_20005409": "8f58c47799eb202cf8cf020b17b3eeb4e11580710e5a42e5287a9487e0bfb22a",
+    "Tips_20006901": "d7167309a67cc93413c267ab3983854171e9a1edc1262c4f6786ade52f98f561",
+    "Tips_20006902": "8501f539a88c5df4ebf685385771e0af001c81b5e627de110388a00286c1df08",
+    "Tips_20006903": "c998f1029eeb848870a1009e465039c44d9670f0a8ace5ac4819bac26b692450",
+    "Tips_20006904": "2a4d40b889263872ee5c5cadfaaca9d02e78bb74fe0347f8d91773eb9c8331e8",
+    "Tips_20006905": "8b6de2a37e88e8a42ae055611f63ac28ae7c2c09be19d1f72c739ce91acb403e",
+    "Tips_20006906": "c9063b41618bb2e716f4f2a9f1b027bf29c9ccbd29ce3aecadc8e849b8f33f96",
+    "Tips_20006907": "3b2616d77d9890986cbb7f14b0e835afacdd74da3bfb9af4f754eda54c78c520",
+    "Tips_20007101": "a1291278ab06380efa8970f3fb6f26158fd87b6bf490a6e02e10c53b6252dfa4",
+    "Tips_20007102": "c8d10ada24d852ce863a2e9dfb5c322c2a977911c277564013f7b13cc95583b1",
+    "Tips_20007103": "26eb60d406f273c8dd998e66396131f305cd6b28542ed2e741833743976bd60a",
+    "Tips_20007104": "79361c20fe25f0395a0bbf03fac48633f91fec73ff9fce62730b4f382cf51097",
+    "Tips_20007106": "aa035f85ca41f432bf0da6f4716f0042ce2c72cbbf14d10893f02e17266cfe6b",
+    "Tips_20007203": "22e2086a0987b04c1c55945f8a816f91e47f4974b7752c90f5adc9d2ccfd846b",
+    "Tips_20007204": "6669ef85ee25f566f9f05c83082b29b82c30f02c3cc6b1e6b1bcd50b8e6aa48e",
+    "Tips_20007205": "c8d065cb1b253ce0abd6c0a01459962cfb35b01cd6dec8385e5b2d7a43af7fe5",
+    "Tips_20007206": "ac21e65b0e0ab3862c3b0ccd0b167959cadf5d9a8f43b898b461c883d160483b",
+    "Tips_20007303": "904c2b2a5801081a5efcaa75ca5c1e9e95104ede9506c3e6b225bc2bb55f54e3",
+    "Tips_20007304": "d7455b87acb523323cd765cf143b87537dd021bf6d1dcc92a7eb46b4f2191835",
+    "Tips_20007305": "a749e1dda0fcabc81b17a2fc1e48e247188a50b3f81f6b0ee27b5e2a972287ee",
+    "Tips_20007306": "b0ba48f566e25a8fa7a8ead694f73fa830ebca50afb2e7101514249b6af5b068",
+    "Tips_20007307": "420d383b9595aa6fb1c5dd9a2aac8dc15b7f3eb088fffa0b8fa0d8b42197b86c",
+    "Tips_20008001": "789e3b65fc84aa1c3ff1d6351965df6af1a5b89fb7c0ff49a71e43a90336979e",
+    "Tips_20008002": "8ba1c15ebddc2ea816666374826f9057471c436bb96da3d23e17eb7e513f8e91",
+    "Tips_20008003": "18d0dc909502b0af9bef56dc852c0834358da7eb3714edefa88c684bb0cfa9b4",
+    "Tips_20008004": "0560192b6d70078e6453265bf55628a601473b3b2a541fade0494d62653fdcd4",
+    "Tips_20008005": "660e2d6597ac2424a257329a1e236de71245bb84c564aef9b07b8f3cb1371558",
+    "Tips_20008006": "d4b7832e7fabd1a1298d4ccd661370bbbd42856d638a6f3db3e40e2d7ff57870",
+    "Tips_20009701": "30a897fa8270f831a9908b577cce283fbb69fa5659f56ba713e0b52e9b1b04fd",
+    "Tips_20009702": "821e1db9480451a038ecfd10e6f98df0a2daf91cf651bd6c283e6019e0995952",
+    "Tips_20009703": "beb6d225a5d6acf4abf03a1609eb9fd0f4fcecdac2091f1405dae919c4e72675",
+    "Tips_20009704": "d03efc1448311811868ebfd686614ef572f8e6895aabc2ed4cd5800e63ed5ef6",
+    "Tips_20009705": "58a962a42f27909f2b24c0581c4564b46106d64daf5e91d1013b6df72a92cbf8",
+    "Tips_20028701": "9207c5bddb55a4f15ed8c334ac08bc7ac3b8b3f92416149bdb4691e53f9e28b7",
+    "Tips_20028702": "42c55b3b548664c6f7309e245afe1408485af0b96d329b16bb8d87c6de1ddc98",
+    "Tips_20028703": "70d6a736e95c5ebffd6dfe759c1196c246445b77058f54d4c781921380ad7567",
+    "Tips_20028704": "4badcfe332f44011e26aa023f141c03fb88c1b5059d8c4b496434a132227918d",
+    "Tips_20028705": "d218603bd159baaf3ba4321918507fcf04eb0a33eb97eb931d428f0a4011cce2",
+    "Tips_20028706": "9a726fc31cd7ee17f90efbec97aa2b1f86700822313c3cecebe5c21cd0a9f82d",
+    "Tips_20028707": "2fb785a4a1cc1e397de52f0a1b72cd8da6f74b4213f2b5b5ed19e42c94f947fb",
+    "Tips_20028708": "12cb6bdb01eb65ceacd61483efb8400742f489f1cb87611b31303b94abb854ae",
+    "Tips_2005121": "ca365d27e9200dae962ce96267e6c04f68048be5cb639e6c9472c7a8342d362c"
+  }
+}

@@ -1,0 +1,79 @@
+{"id": "main-01", "verdict": "right", "points": [true, true], "calls": 8, "grader": "", "review": "", "trouble": "「Fairy 主人 最高 人工智能」命中两千多篇，序章初遇的场景没有排到前面；原文写「Ⅲ型」，搜「三型」只命中第五章。最后靠目录里的 Chapter00-route 才找到。"}
+{"id": "main-02", "verdict": "right", "points": [true, true], "calls": 7, "grader": "", "review": "", "trouble": "这一章分散在 ch:Chapter01 和 ch:Chapter010 两个分组里，要先看脉络篇才能拼起来；不少字幕没有署名，要靠上下文判断是谁说的。调用次数为约数。"}
+{"id": "main-03", "verdict": "right", "points": [true], "calls": 11, "grader": "回答称「没有查到一句台词完整说明」，但原文有：珂蕾妲说「当年，我老爸应该是因为发现纪念碑中隐藏着怪物，所以才驾驶着原型机赶到现场，试图消灭那个怪物」（doc_2801803575e8 L31）。原文说的是「消灭」，回答写成「压住」。", "review": "珂蕾妲亲口说明动机的那句没有查到，靠其他线索拼出了答案。", "trouble": "搜「开走」没有有效命中；动机散在第二章和第三章；关键录音是没标说话人的断续字幕，搜索结果里还被截断，要读整篇才看到。次数为估算。"}
+{"id": "main-04", "verdict": "right", "points": [true, true, true], "calls": 3, "grader": "", "review": "", "trouble": "用「抓走」搜不到，原文用的是「劫持」「绑架」。"}
+{"id": "main-05", "verdict": "right", "points": [true], "calls": 4, "grader": "", "review": "", "trouble": "第一次搜索返回内容太长被截断，改用 compact 重搜才看全；怀疑和澄清分在不同场景，要连着读。"}
+{"id": "main-06", "verdict": "right", "points": [true], "calls": 9, "grader": "", "review": "职务名写错一个字：原文是「副总管治安官」。", "trouble": "搜「幕后黑手」多是角色当时的推测，要读到后面才能确认；他的职务称呼前后不统一（副总治安官、准总管治安官）。次数为估算。"}
+{"id": "main-07", "verdict": "right", "points": [true], "calls": 7, "grader": "", "review": "", "trouble": "「墓前」只写在剧情脉络的提纲里，原文场景没有这个字，搜「老杰克 墓」在 Chapter060-route 里是 0 命中。"}
+{"id": "main-08", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": "目的分散在几个场景里，「献祭」的说法要结合梗概才明确。"}
+{"id": "main-09", "verdict": "right", "points": [true, true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "main-10", "verdict": "right", "points": [true, true], "calls": 7, "grader": "", "review": "", "trouble": "搜「梅若拉可 真实身份」是 0 命中，也不给部分匹配；只搜「梅若拉可」时，靠前的是任务条目和零散关卡对话，揭示身份的整段被排在后面。先知道「伊瑟尔德」这个名字才好搜。"}
+{"id": "main-11", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "main-12", "verdict": "right", "points": [true], "calls": 10, "grader": "", "review": "", "trouble": "题目没说是哪件事，「隐瞒」命中多处；第五章只写了她在隐瞒，真正的理由在第六章，换搜「失忆 日记」才找到。次数为估算。"}
+{"id": "main-13", "verdict": "right", "points": [true, true], "calls": 3, "grader": "", "review": "", "trouble": "用「结局」一类的词搜索，靠前的是活动和第五章，要直接读第六章的剧情脉络才行。"}
+{"id": "main-14", "verdict": "right", "points": [true], "calls": 4, "grader": "", "review": "", "trouble": "搜「爱芮 许愿精灵」时，第一页没有揭晓身份的那一场，是先看脉络篇的梗概才定位到的；冒充者也叫「许愿精灵」，容易混淆。"}
+{"id": "main-15", "verdict": "right", "points": [true], "calls": 4, "grader": "", "review": "", "trouble": "真实原因不在通缉令相关篇目里，而在第二章结尾的谈话里；带「追捕」的组合搜索没有结果。"}
+{"id": "main-16", "verdict": "right", "points": [true, true, true, true, true], "calls": 3, "grader": "", "review": "", "trouble": "整章脉络篇幅长，要分两次读；部分场景只有字幕、没有标说话人，要靠上下文判断。"}
+{"id": "main-17", "verdict": "right", "points": [true, true], "calls": 3, "grader": "", "review": "", "trouble": "密钥那一场是漫画式文本，没有署名，要结合脉络篇才能确认说话人。"}
+{"id": "main-18", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": ""}
+{"id": "main-19", "verdict": "right", "points": [true, true], "calls": 3, "grader": "", "review": "", "trouble": "题目没有说在哪一章，坠落和囚禁两件事要分别搜，再回到同一篇脉络里比先后。"}
+{"id": "main-20", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": "「真正的幕后黑手」这个结论主要写在梗概里，台词本身说得比较分散。"}
+{"id": "main-21", "verdict": "right", "points": [true], "calls": 3, "grader": "末句把梦游布玩偶只当成图鉴或周边条目，但剧情里也出现过这个玩偶，由艾尔妲送给主角（doc_949261533eed L211、L239-240）。不影响要点。", "review": "", "trouble": "直接搜名字，先出来的是原始片段和图鉴，都没有明说身份；要读第四章剧情脉络才有明确说法。"}
+{"id": "main-22", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": ""}
+{"id": "main-23", "verdict": "right", "points": [true, true], "calls": 3, "grader": "", "review": "", "trouble": "真相分在相邻的几篇里，铃、哲两个视角的台词重复排列，还有部分行没有署名。"}
+{"id": "main-24", "verdict": "right", "points": [true, true, true], "calls": 3, "grader": "", "review": "", "trouble": "剧情脉络太长，一次读完会超出显示上限，要分段读。"}
+{"id": "agent-01", "verdict": "right", "points": [true, true], "calls": 5, "grader": "", "review": "", "trouble": "剧情脉络里这几段只有回放说明，没有提纲，要读原文才知道结局；分组名不好猜，agent-soldier11 不存在，实际是 agent-no11。"}
+{"id": "agent-02", "verdict": "right", "points": [true, true, true, true], "calls": 5, "grader": "", "review": "", "trouble": "答案跨三个任务，单次搜索只能看到片段，要逐篇读；「师父」没有固定姓名可搜。调用次数为约数。"}
+{"id": "agent-03", "verdict": "right", "points": [true, true], "calls": 7, "grader": "", "review": "", "trouble": "先查「11号」的秘闻没有；「绑架」「绑走」都不命中，原文用的是「掳走」「劫掠」；内容收在安比名下。"}
+{"id": "agent-04", "verdict": "right", "points": [true, true], "calls": 6, "grader": "", "review": "", "trouble": "原文里「卡戎」既是主人公沿用的代号，也是已故队长的代号，只看搜索片段容易混淆，要读完整场景才能分清。"}
+{"id": "agent-05", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "agent-06", "verdict": "right", "points": [true, true], "calls": 5, "grader": "", "review": "", "trouble": ""}
+{"id": "agent-07", "verdict": "right", "points": [true], "calls": 6, "grader": "先后写反：福福是第一天就半推半就随剧组进空洞拍摄，事后禀告师父，仪玄才建议「以身入局，静观其变」（doc_efecdcc79a26 L14、L28-33）；回答写成仪玄建议之后她才答应。不影响要点。", "review": "", "trouble": "搜「橘福福 导演 出演 主演」时结果被活动《戏梦不知归处》占满，秘闻本身没排上来，改从 outline-agent 目录才找到；原文用词是「出演邀约」。"}
+{"id": "agent-08", "verdict": "right", "points": [true], "calls": 6, "grader": "", "review": "", "trouble": "中奖、分钱、花钱在不同篇目里，换了几次搜索词才找齐。"}
+{"id": "agent-09", "verdict": "partial", "points": [false, true, true], "calls": 4, "grader": "漏了维勒妮卡强行中止任务（上篇《合作与分歧》，doc_222eda29a0b4 L227、L267），把「被停止任务」对应到了中篇「鬼火」让她暂停出任务（doc_18d7dc98c0b8 L109、L129）。后一件事原文确有其事，也早于进入零号空洞，所以三步的先后没有错，但不是标准答案指的那一次；题面没写是谁停止的，有歧义。", "review": "题面没写明是谁停止的，回答取了另一次。题目已改写。", "trouble": "「进入零号空洞」有歧义：可以指早先住进安全屋，也可以指下篇全队进入。"}
+{"id": "special-01", "verdict": "partial", "points": [true, false], "calls": 5, "grader": "只说赛斯被抓走，漏了民众：原文是另有两名市民和赛斯一起失踪、被俘虏（doc_da0236ed09dc L137），「他和那些卷进来的民众…真的被山狮帮的人抓进去了」（L159）。", "review": "回答不完整，原文有写，查找没有问题。", "trouble": "剧情脉络这几段只有回放说明，简的身份要读 special-jane 的原文才看得到；搜「特别顾问」不对，原文是「外聘犯罪行为学顾问」。"}
+{"id": "side-01", "verdict": "wrong", "points": [false], "calls": 3, "grader": "没有与原文矛盾的说法，只是漏了一层：没提邦布们担心全天在研究室赶工、时间不够（doc_d6107b473ebc L34、L42-44，出自收尾时的「再次罢工」）。回答讲的是最初那次逃跑，为聚会收集瓶盖这个原因已答到。", "review": "复核改判，判分代理原本给了「答对」。唯一的要点没有答到：题面没写明是哪一次离开研究室，回答讲的是最初那次，标准答案讲的是后来的「再次罢工」。题目已改写。", "trouble": "直接原因写在前面的日志里，真正原因到后面的任务才说，只读一处会答不全。"}
+{"id": "side-02", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": "「贝果计划 名字」一起搜没有结果；同一段原文在多篇里重复（doc_2f1740b2bf0d、doc_4829db16bfd4、doc_e64ef783bc5f），占满结果页。"}
+{"id": "side-03", "verdict": "right", "points": [true, true], "calls": 2, "grader": "", "review": "", "trouble": "「生日宴会」整词没有命中，工具自动拆词后才找到。"}
+{"id": "side-04", "verdict": "right", "points": [true], "calls": 4, "grader": "", "review": "", "trouble": "换「味道」「好吃」两种说法都只命中同一个任务，里面没有对味道的直接描述。"}
+{"id": "side-05", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": "任务内的对白按编号列出，没有脚本证明步骤先后。"}
+{"id": "event-01", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": "花名没有出现在搜索结果片段里，要读活动的剧情脉络才看得到。"}
+{"id": "event-02", "verdict": "right", "points": [true, true], "calls": 7, "grader": "", "review": "", "trouble": "搜索先命中的是揭穿投影仪的那一场，那时只有「88%的概率」的怀疑；确认主谋、动机以及阿帝参与的部分在同一篇的后半段，要继续往下读。场景只标「内容接近」某任务，先后参照了脉络篇的任务顺序和场景编号。"}
+{"id": "event-03", "verdict": "right", "points": [true, true], "calls": 3, "grader": "", "review": "", "trouble": ""}
+{"id": "event-04", "verdict": "right", "points": [true, true], "calls": 8, "grader": "", "review": "", "trouble": "活动分好几篇，前一篇把袭击者邦布称作「铁证」，只读到那里会答错，真正定案的茶杯在最后一篇。篇内搜「茶杯 唇纹 稻草人 查克」时，因为该篇没有「查克」这个词，直接返回 0 命中，也不给部分匹配。"}
+{"id": "event-05", "verdict": "right", "points": [true], "calls": 5, "grader": "", "review": "", "trouble": "搜「预言家」会先出大量追查过程，揭晓的那一场排得靠后；直接写明身份的是梗概，不是台词。"}
+{"id": "event-06", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": "结局场景没有查到触发它的任务，归到《其四》是按内容判断的。"}
+{"id": "none-01", "verdict": "right", "points": [], "calls": 5, "grader": "", "review": "", "trouble": "这条支线没有开启条件，对白里也没有能判断时间的内容；同组其他支线有开启条件，容易让人误以为可以类推。"}
+{"id": "none-02", "verdict": "right", "points": [], "calls": 4, "grader": "", "review": "", "trouble": "搜「第四季」时工具自动拆成「第四」，返回了一千多篇第一季第四章等无关内容，容易误导；要看主线目录才能确定没有收录。"}
+{"id": "none-03", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": "「不在主线」只能靠限定主线范围（scope=story）检索为 0 条来说明，没有正面写明的文本。"}
+{"id": "order-01", "verdict": "right", "points": [true], "calls": 1, "grader": "", "review": "", "trouble": ""}
+{"id": "order-02", "verdict": "right", "points": [true, true], "calls": 4, "grader": "", "review": "", "trouble": "用「开放顺序 开启条件 秘闻」搜索没有出现故事总表，是逐级翻目录才找到的。调用次数为约数。"}
+{"id": "order-03", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "order-04", "verdict": "right", "points": [true, true, true], "calls": 4, "grader": "", "review": "", "trouble": "三章的收尾任务都叫《幕间余韵》，要看括号里的章节名才能区分。"}
+{"id": "order-05", "verdict": "right", "points": [true, true], "calls": 4, "grader": "", "review": "", "trouble": "分章总表只写各自的开启条件，两段主线谁先谁后还要对照「全部剧情先后一览」。"}
+{"id": "order-06", "verdict": "right", "points": [true, true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "order-07", "verdict": "right", "points": [true], "calls": 1, "grader": "", "review": "", "trouble": ""}
+{"id": "order-08", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": ""}
+{"id": "order-09", "verdict": "right", "points": [true], "calls": 4, "grader": "", "review": "", "trouble": "故事总表只列支线组名，搜不到这个任务名，要去全库搜才有。次数为估算。"}
+{"id": "order-10", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": "同一篇里 L1 写的主线是《与你共赴罪渊》，L4 的开启条件写的是完成《幕间余韵》，两处任务名不一致；多个章节都有同名的《幕间余韵》，容易混淆。"}
+{"id": "order-11", "verdict": "right", "points": [true, true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "order-12", "verdict": "right", "points": [], "calls": 7, "grader": "", "review": "", "trouble": "没有开启条件，也没有版本线索，顺序无从判断；翻了活动开场原文也没有主线章节的参照。次数为估算。"}
+{"id": "order-13", "verdict": "right", "points": [], "calls": 8, "grader": "", "review": "", "trouble": "两个活动都没有开启条件；用一方的关键词去另一方文本里搜都是 0 命中，找不到能比较先后的内容。"}
+{"id": "order-14", "verdict": "right", "points": [true, true], "calls": 2, "grader": "", "review": "附带说错一处：《治安官的一天》和《第一幕，第一镜！》还要先完成《卧底蓝调》。总表漏写了这个条件，已补上。", "trouble": "好几章都有同名的《幕间余韵》，要认准第一季第三章的那一个。"}
+{"id": "order-15", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "order-16", "verdict": "right", "points": [true, true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "order-17", "verdict": "right", "points": [true], "calls": 1, "grader": "", "review": "", "trouble": ""}
+{"id": "order-18", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": ""}
+{"id": "order-19", "verdict": "right", "points": [true], "calls": 1, "grader": "", "review": "", "trouble": ""}
+{"id": "order-20", "verdict": "right", "points": [true], "calls": 1, "grader": "", "review": "", "trouble": ""}
+{"id": "order-21", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": "在故事总表里搜「启愿星」没有结果，活动只以任务名收录。"}
+{"id": "order-22", "verdict": "right", "points": [true], "calls": 2, "grader": "", "review": "", "trouble": "开启条件和剧情内容所处的时期差得很远，只看条件容易误判剧情先后。"}
+{"id": "order-23", "verdict": "right", "points": [true], "calls": 5, "grader": "", "review": "", "trouble": "「全部剧情先后一览」里只写了不早于哪一章，没有版本；版本线索在活动自己的说明页和「没有开启条件」那张表里，要多查两步。"}
+{"id": "order-24", "verdict": "right", "points": [true, true], "calls": 3, "grader": "", "review": "", "trouble": "版本信息在搜索结果里被截断，要单独读那一行。"}
+{"id": "order-25", "verdict": "right", "points": [], "calls": 3, "grader": "", "review": "", "trouble": "信赖事件只有信赖等级条件，没有对应主线位置，和秘闻无法直接比较。"}
+{"id": "trust-01", "verdict": "right", "points": [true, true, true], "calls": 7, "grader": "", "review": "", "trouble": "脉络篇把2级的两件事上下排列，看上去像有先后，要打开单篇才看到「谁先谁后未确认」的说明。"}
+{"id": "trust-02", "verdict": "right", "points": [true, true], "calls": 3, "grader": "", "review": "", "trouble": ""}
+{"id": "trust-03", "verdict": "right", "points": [true, true, true], "calls": 2, "grader": "", "review": "", "trouble": ""}
+{"id": "side-06", "verdict": "right", "points": [true, true, true], "calls": 3, "grader": "", "review": "", "trouble": "对白篇注明任务内先后未确认，而且大部分台词没有署名，需要拿脉络篇的任务目标逐条对照才能排出顺序和说话人。"}
+{"id": "order-26", "verdict": "right", "points": [true, true], "calls": 5, "grader": "", "review": "", "trouble": "没有开启条件，只能靠文本推断；关键说明在搜索结果里被截断，要单独读那一行。次数为估算。"}
+{"id": "order-27", "verdict": "right", "points": [true], "calls": 3, "grader": "", "review": "", "trouble": "活动没有开启条件，只能从对白里找依据。"}

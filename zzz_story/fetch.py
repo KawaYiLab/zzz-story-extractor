@@ -11,6 +11,9 @@ from pathlib import Path
 
 import requests
 
+from .catalog import resource_block_dirs, resource_manifest
+from .filecfg import SEASON_ACCESS_FILES
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CACHE_ROOT = PROJECT_ROOT / "data" / "cache"
 DEFAULT_VERSION = "3.4.0"
@@ -67,6 +70,7 @@ REQUIRED_FILES = [
 # snapshots or future versions that drop/rename a seasonal table warn instead
 # of failing the entire extraction.
 OPTIONAL_FILES = [
+    *SEASON_ACCESS_FILES.values(),
     "FileCfg/MonsterCardConfigTemplateTb.json",
     "FileCfg/BMWCharacterCollectionConfigTemplateTb.json",
     "FileCfg/BMWEventCollectionConfigTemplateTb.json",
@@ -205,18 +209,46 @@ def fetch_source_version(cache_dir: Path | None = None, refresh: bool = False, *
     return version if isinstance(version, str) and version else "unknown"
 
 
-def _upstream_snapshot() -> tuple[str, str]:
-    """Resolve one commit before downloading, keeping all tables in one snapshot."""
-    with requests.get(f"{GITEA_API}/commits?limit=1", timeout=20,
+def game_build(game: Path, version: str) -> str:
+    """Read the active patch, without falling through a partial update to stale revisions."""
+    if not re.fullmatch(r"[A-Za-z]+(?:Win|REL)\d+\.\d+\.\d+", version):
+        return ""
+    try:
+        root = next(b.parent for b in resource_block_dirs(game) if resource_manifest(b).is_file())
+        parts = [(root / f"{k}_revision").read_text(encoding="utf-8-sig").strip()
+                 for k in ("res", "silence", "data")]
+    except (OSError, UnicodeError, StopIteration):
+        return ""
+    if not all(re.fullmatch(r"[1-9][0-9]*", part) for part in parts):
+        return ""
+    return f"{version}_R{parts[0]}_S{parts[1]}_D{parts[2]}"
+
+
+def _upstream_snapshot(build: str = "") -> tuple[str, str, str]:
+    """Prefer the installed build, otherwise return the latest labeled data commit."""
+    with requests.get(f"{GITEA_API}/commits?limit=10", timeout=30,
                       headers={"User-Agent": "zzz-story-extractor/0.1"}) as response:
         response.raise_for_status()
         payload = response.json()
-    commit = payload[0]["sha"]
-    if not re.fullmatch(r"[0-9a-fA-F]{40}", commit):
-        raise ValueError("upstream did not return a valid commit SHA")
-    message = payload[0]["commit"]["message"]
-    match = re.search(r"(?:Win|REL)(\d+\.\d+\.\d+)", message, re.IGNORECASE)
-    return commit, match.group(1) if match else "unknown"
+    if not isinstance(payload, list):
+        raise ValueError("数据源未返回提交列表")
+    latest = None
+    for row in payload:
+        if not isinstance(row, dict) or not isinstance(row.get("commit"), dict):
+            continue
+        label = str(row["commit"].get("message")).partition("\n")[0].strip()
+        match = re.fullmatch(r"[A-Za-z]*(?:Win|REL)(\d+\.\d+\.\d+)(?:_R\d+_S\d+_D\d+)?", label)
+        if not match:
+            continue
+        if not re.fullmatch(r"[0-9a-fA-F]{40}", str(row.get("sha"))):
+            raise ValueError("upstream did not return a valid commit SHA")
+        snapshot = row["sha"], match[1], label
+        if not build or label == build:
+            return snapshot
+        latest = latest or snapshot
+    if latest:
+        return latest
+    raise ValueError("近期提交中找不到带版本号的数据快照")
 
 
 def _language_files(lang: str) -> list[str]:
@@ -301,6 +333,7 @@ def ensure_data(
     data_dir: Path | None = None,
     *,
     game_version: str = "",
+    build: str = "",
 ) -> dict[str, Path]:
     """Return absolute paths for the files the extractor needs."""
     lang = lang.upper()
@@ -328,7 +361,9 @@ def ensure_data(
         provenance = _verified_provenance(target, required)
         local = re.search(r"\d+\.\d+\.\d+", game_version)
         if provenance:
-            if not local or local.group() == provenance.get("version"):
+            if (not local or local.group() == provenance.get("version")) and (
+                not build or provenance.get("build") == build
+            ):
                 _fill_optional(target, provenance)
                 return _collect_paths(target, required)
             print("本机游戏与缓存版本不同，正在检查数据源……")
@@ -342,8 +377,20 @@ def ensure_data(
 
     from .writers import write_json
     target.parent.mkdir(parents=True, exist_ok=True)
-    commit, version = _upstream_snapshot()
+    try:
+        commit, version, label = _upstream_snapshot(build)
+        if build and label != build:
+            if provenance:
+                raise ValueError("近期提交中没有对应的修订号")
+            print(f"未找到 {build}，采用最近的文本快照 {label}。播放索引仍需核对本机配置。")
+    except (requests.RequestException, ValueError) as exc:
+        if not provenance:
+            raise
+        print(f"未取得 {build or game_version} 的对应快照，保留已校验的缓存。播放索引仍需核对本机配置（{exc}）。")
+        return _collect_paths(target, required)
     if provenance and commit == provenance["commit"]:
+        provenance.update(build=label, version=version)
+        write_json(target / SOURCE_PROVENANCE, provenance)
         _fill_optional(target, provenance)
         return _collect_paths(target, required)
     bases = _snapshot_bases(commit)
@@ -363,7 +410,7 @@ def ensure_data(
             except UpstreamFileMissing:
                 print(f"warning: optional table not in snapshot {commit[:12]}: {rel}")
                 absent.append(rel)
-        provenance = {"commit": commit, "version": version, "absent_optional": absent, "files": {
+        provenance = {"commit": commit, "version": version, "build": label, "absent_optional": absent, "files": {
             rel: {"sha256": sha256_file(stage / rel), "bytes": (stage / rel).stat().st_size}
             for rel in downloaded
             if (stage / rel).is_file()

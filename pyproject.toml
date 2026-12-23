@@ -11,9 +11,12 @@ requires-python = ">=3.11"
 dependencies = [
   "requests>=2.31",
   "pyooz>=0.0.8",
+  "lz4>=4.3",
   "xxhash>=4.0",
   "cryptography>=42",
   "UnityPy>=1.25.4,<2",
+  "msgpack>=1.0.8,<2",
+  "flatbuffers>=24.3.25,<26",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +27,10 @@ zzz-story = "zzz_story.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["zzz_story*"]
+
+[tool.setuptools.package-data]
+"zzz_story.playback" = ["story_access.json", "story_groups.json", "story_videos.json", "story_clues.json", "story_trust.json", "story_matches.json"]
+"zzz_story.sources" = ["visit_chats.json", "partner_shop.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

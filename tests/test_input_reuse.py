@@ -83,6 +83,7 @@ def test_extract_reuses_loaded_inputs_and_extra_candidates(tmp_path, monkeypatch
     assert languages == ["EN"]
     assert len(classify_calls) == 1
     for rel in ("FileCfg/AvatarBaseTemplateTb.json", "FileCfg/PerformTemplateTb.json",
-                "FileCfg/OngoingTipsConfigTemplateTb.json"):
+                "FileCfg/OngoingTipsConfigTemplateTb.json", "FileCfg/QuestConfigTemplateTb.json",
+                "FileCfg/ArchivePerformTemplateTb.json"):
         assert reads[data / rel] == 1
     assert json.loads((out / "extra.jsonl").read_text(encoding="utf-8"))["text"] == "活动台词"

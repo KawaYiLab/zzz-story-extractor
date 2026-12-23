@@ -22,9 +22,9 @@ def test_one_click_reuses_matching_snapshot_and_recovers_damaged_cache(tmp_path,
     monkeypatch.setattr(fetch, "OPTIONAL_FILES", [])
     requests = []
 
-    def snapshot():
+    def snapshot(build):
         requests.append(True)
-        return "a" * 40, "3.3.0"
+        return "a" * 40, "3.3.0", "CNPRODWin3.3.0"
 
     def download(rel, destination, **kwargs):
         destination.write_text("{}", encoding="utf-8")
@@ -49,6 +49,54 @@ def _fake_cache(tmp_path, monkeypatch, optional):
     monkeypatch.setattr(fetch, "OPTIONAL_FILES", optional)
     monkeypatch.setattr(fetch.time, "sleep", lambda _s: None)
     return fetch
+
+
+def test_matching_game_patch_is_pinned_even_with_a_newer_commit_or_same_version(tmp_path, monkeypatch):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    fetch = _fake_cache(tmp_path, monkeypatch, [])
+    version = "CNPRODWin3.4.0"
+    root = tmp_path / "ZenlessZoneZero_Data" / "Persistent"
+    root.mkdir(parents=True)
+    (root / "res_version_persist").touch()
+    for i, kind in enumerate(("res", "silence", "data"), 1):
+        (root / f"{kind}_revision").write_text(str(i))
+    build = fetch.game_build(tmp_path, version)
+    assert build == version + "_R1_S2_D3"
+    newer = version + "_R1_S2_D4"
+    rows = [{"commit": {"message": name}, "sha": key * 40}
+            for key, name in (("a", "Add .gitattributes"), ("b", newer), ("c", build))]
+    response = SimpleNamespace(raise_for_status=lambda: None, json=lambda: rows)
+    monkeypatch.setattr(fetch.requests, "get", lambda *a, **kw: nullcontext(response))
+    assert fetch._upstream_snapshot() == ("b" * 40, "3.4.0", newer)
+    assert fetch._upstream_snapshot(build) == ("c" * 40, "3.4.0", build)
+    monkeypatch.setattr(fetch, "download_file",
+                        lambda rel, path, **kw: path.write_text(kw["bases"][0].split("/")[-1]))
+    path = fetch.ensure_data(game_version=version, build=version + "_R1_S2_D5")["table.json"]
+    assert fetch.read_json(path.parent / fetch.SOURCE_PROVENANCE)["build"] == newer
+    fetch.ensure_data(game_version=version, build=build)
+    assert path.read_text() == "c" * 40
+    fetch.ensure_data(game_version=version, build=version + "_R1_S2_D5")
+    assert path.read_text() == "c" * 40
+    fetch.ensure_data(game_version=version, build=newer)
+    assert path.read_text() == "b" * 40
+    before = (path.parent / fetch.SOURCE_PROVENANCE).read_bytes()
+    assert fetch.read_json(path.parent / fetch.SOURCE_PROVENANCE)["build"] == newer
+    requests = []
+
+    def offline(*a, **kw):
+        requests.append(True)
+        raise fetch.requests.ConnectionError("offline")
+
+    monkeypatch.setattr(fetch.requests, "get", offline)
+    fetch.ensure_data(game_version=version, build=newer)
+    fetch.ensure_data(data_dir=path.parent, game_version=version, build=build)
+    assert not requests
+    assert fetch.ensure_data(game_version=version, build=build)["table.json"] == path
+    assert requests == [True] and (path.parent / fetch.SOURCE_PROVENANCE).read_bytes() == before
+    (root / "silence_revision").unlink()
+    assert not fetch.game_build(tmp_path, version)
 
 
 def _http(statuses):
@@ -78,7 +126,7 @@ def test_optional_table_degrades_only_when_every_mirror_says_404(tmp_path, monke
     import pytest
 
     fetch = _fake_cache(tmp_path, monkeypatch, ["gone.json", "flaky.json"])
-    monkeypatch.setattr(fetch, "_upstream_snapshot", lambda: ("a" * 40, "3.4.0"))
+    monkeypatch.setattr(fetch, "_upstream_snapshot", lambda _: ("a" * 40, "3.4.0", "CNPRODWin3.4.0"))
     monkeypatch.setattr(fetch.requests, "get", _http({"gone.json": 404, "flaky.json": RuntimeError("timeout")}))
     with pytest.raises(RuntimeError, match="flaky.json"):
         fetch.ensure_data(game_version="CNPRODWin3.4.0")
@@ -101,9 +149,9 @@ def test_existing_cache_fills_missing_optional_tables_at_recorded_commit(tmp_pat
     fetch = _fake_cache(tmp_path, monkeypatch, [])
     snapshots = []
 
-    def snapshot():
+    def snapshot(build):
         snapshots.append(True)
-        return "b" * 40, "3.4.0"
+        return "b" * 40, "3.4.0", "CNPRODWin3.4.0"
 
     def download(rel, destination, **kwargs):
         destination.parent.mkdir(parents=True, exist_ok=True)

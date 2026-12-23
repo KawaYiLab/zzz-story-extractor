@@ -1,0 +1,2907 @@
+[
+ {
+  "key": "agent-no11",
+  "kind": "agent",
+  "title": "洞中谍（「11号」）",
+  "groups": [
+   "companion.ChapterNo11",
+   "companion.Type11"
+  ],
+  "tape": 10001,
+  "quests": [
+   10030116,
+   10030117,
+   10030118
+  ]
+ },
+ {
+  "key": "agent-nekomata",
+  "kind": "agent",
+  "title": "贼猫御鼠（猫又）",
+  "groups": [
+   "companion.ChapterMana",
+   "companion.ChapterNekomiya"
+  ],
+  "tape": 10002,
+  "quests": [
+   10030119,
+   10030120,
+   10030121
+  ]
+ },
+ {
+  "key": "agent-grace",
+  "kind": "agent",
+  "title": "钢铁的女巫（格莉丝）",
+  "groups": [
+   "companion.ChapterGrace"
+  ],
+  "tape": 10004,
+  "quests": [
+   10030122,
+   10030123,
+   10030124
+  ]
+ },
+ {
+  "key": "agent-koleda",
+  "kind": "agent",
+  "title": "满级小学生（珂蕾妲）",
+  "groups": [
+   "companion.ChapterKoleda"
+  ],
+  "tape": 10005,
+  "quests": [
+   12035401,
+   12035402,
+   12035403
+  ]
+ },
+ {
+  "key": "agent-lycaon",
+  "kind": "agent",
+  "title": "而英雄总是归于幕后（莱卡恩）",
+  "groups": [
+   "companion.ChapterLycaon"
+  ],
+  "tape": 10006,
+  "quests": [
+   12035501,
+   12035502,
+   12035503
+  ]
+ },
+ {
+  "key": "agent-rina",
+  "kind": "agent",
+  "title": "直到您彻底遗忘（丽娜）",
+  "groups": [
+   "companion.ChapterRina"
+  ],
+  "tape": 10007,
+  "quests": [
+   12035601,
+   12035602,
+   12035603
+  ]
+ },
+ {
+  "key": "agent-qingyi",
+  "kind": "agent",
+  "title": "失踪邦口（青衣）",
+  "groups": [
+   "companion.ChapterQingyi",
+   "companion.ChapterQingYi"
+  ],
+  "tape": 10008,
+  "quests": [
+   12035701,
+   12035702,
+   12035703
+  ]
+ },
+ {
+  "key": "agent-burnice",
+  "kind": "agent",
+  "title": "幸运当头（柏妮思）",
+  "groups": [
+   "companion.ChapterBurnice"
+  ],
+  "tape": 10009,
+  "quests": [
+   12035801,
+   12035802,
+   12035803
+  ]
+ },
+ {
+  "key": "agent-ellen",
+  "kind": "agent",
+  "title": "我是艾莲，在忙，有事留言（艾莲）",
+  "groups": [
+   "companion.ChapterEllen"
+  ],
+  "tape": 10010,
+  "quests": [
+   12035901,
+   12035902,
+   12035903
+  ]
+ },
+ {
+  "key": "agent-lighter",
+  "kind": "agent",
+  "title": "无人喝彩之冠（莱特）",
+  "groups": [
+   "companion.ChapterLighter"
+  ],
+  "tape": 10011,
+  "quests": [
+   12030600,
+   12030601,
+   12030602
+  ]
+ },
+ {
+  "key": "agent-harumasa",
+  "kind": "agent",
+  "title": "此地长眠者（浅羽悠真）",
+  "groups": [
+   "companion.ChapterHarumasa",
+   "companion.ChapterHarumasa_Level"
+  ],
+  "tape": 10012,
+  "quests": [
+   12036101,
+   12036102,
+   12036103
+  ]
+ },
+ {
+  "key": "agent-anby",
+  "kind": "agent",
+  "title": "白银的复苏（零号·安比）",
+  "groups": [
+   "companion.ChapterAnbySP",
+   "companion.ActivitySPAnbi"
+  ],
+  "tape": 10013,
+  "quests": [
+   12036301,
+   12036302,
+   12036303
+  ]
+ },
+ {
+  "key": "agent-trigger",
+  "kind": "agent",
+  "title": "目不可及（扳机）",
+  "groups": [
+   "companion.ChapterTrigger"
+  ],
+  "tape": 10014,
+  "quests": [
+   12036201
+  ]
+ },
+ {
+  "key": "agent-jufufu",
+  "kind": "agent",
+  "title": "猛虎伏魔传！（橘福福）",
+  "groups": [
+   "companion.ChapterJuFufu"
+  ],
+  "tape": 10015,
+  "quests": [
+   12036401
+  ]
+ },
+ {
+  "key": "agent-seed",
+  "kind": "agent",
+  "title": "花之谷的芙罗拉（席德）",
+  "groups": [
+   "companion.ChapterSeed"
+  ],
+  "tape": 10016,
+  "quests": [
+   12036501,
+   12036502,
+   12036503
+  ]
+ },
+ {
+  "key": "agent-lucia",
+  "kind": "agent",
+  "title": "失梦者奇谭（卢西娅）",
+  "groups": [
+   "companion.ChapterLucia",
+   "companion.Lucia"
+  ],
+  "tape": 10017,
+  "quests": [
+   12036601,
+   12036602,
+   12036603
+  ]
+ },
+ {
+  "key": "special-jane",
+  "kind": "special",
+  "title": "卧底蓝调（简·杜）",
+  "groups": [
+   "companion.Special1UndercoverR&B",
+   "activity.Special1UndercoverR&B"
+  ],
+  "tape": 20001,
+  "quests": [
+   40301,
+   40302,
+   40303,
+   40304
+  ]
+ },
+ {
+  "key": "special-yanagi",
+  "kind": "special",
+  "title": "虚拟杀机（月城柳）",
+  "groups": [
+   "companion.Special2VirtualRevenge",
+   "activity.Special2VirtualRevenge"
+  ],
+  "tape": 20002,
+  "quests": [
+   40500,
+   40501,
+   40502,
+   40503
+  ]
+ },
+ {
+  "key": "special-astra",
+  "kind": "special",
+  "title": "闪耀的此刻（耀嘉音）",
+  "groups": [
+   "companion.Special3AstraNomicalMoment"
+  ],
+  "tape": 20003,
+  "quests": [
+   40620,
+   40621,
+   40623,
+   40625
+  ]
+ },
+ {
+  "key": "tape-ordinary-day",
+  "kind": "side",
+  "title": "只是录像店平凡的一天（艺术源于生活）",
+  "groups": [
+   "Chapter015"
+  ],
+  "tape": 10018,
+  "quests": [
+   12036701
+  ]
+ },
+ {
+  "key": "12EtherVirtual",
+  "kind": "event",
+  "title": "漫行于以太虚境",
+  "groups": [
+   "activity.12EtherVirtual"
+  ],
+  "matched": [
+   70140,
+   70142
+  ],
+  "version": "1.2"
+ },
+ {
+  "key": "12PuzzleActivity",
+  "kind": "event",
+  "title": "没有查到名称（12PuzzleActivity）",
+  "groups": [
+   "activity.12PuzzleActivity"
+  ],
+  "matched": []
+ },
+ {
+  "key": "141-Remake03",
+  "kind": "event",
+  "title": "「141」电池艺术",
+  "groups": [
+   "activity.141-Remake03",
+   "activity.141-Remake04"
+  ],
+  "matched": [
+   70258
+  ]
+ },
+ {
+  "key": "141Market",
+  "kind": "event",
+  "title": "杂货店「141」的宣传活动（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.141Market"
+  ],
+  "matched": []
+ },
+ {
+  "key": "141Remake",
+  "kind": "event",
+  "title": "友情联络",
+  "groups": [
+   "activity.141Remake"
+  ],
+  "matched": [
+   70070,
+   70071,
+   70072,
+   70073,
+   70074,
+   70075,
+   70076,
+   70077
+  ]
+ },
+ {
+  "key": "AH001",
+  "kind": "event",
+  "title": "安东与阿全的裂隙委托（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.AH001"
+  ],
+  "matched": []
+ },
+ {
+  "key": "AbyssS2",
+  "kind": "event",
+  "title": "寻踪觅迹、悬丝索引",
+  "groups": [
+   "activity.AbyssS2",
+   "activity.AbyssS2-Part01",
+   "activity.AbyssS2-Part02"
+  ],
+  "matched": [
+   70250,
+   70252,
+   70256
+  ]
+ },
+ {
+  "key": "AbyssS2-Story4",
+  "kind": "event",
+  "title": "零号空洞：厄影弥途",
+  "groups": [
+   "activity.AbyssS2-Story4"
+  ],
+  "matched": [
+   70257
+  ]
+ },
+ {
+  "key": "AbyssS2AgentRush",
+  "kind": "event",
+  "title": "祸首歼灭战",
+  "groups": [
+   "activity.AbyssS2AgentRush",
+   "activity.AbyssS2AgentRush2"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Activity",
+  "kind": "event",
+  "title": "幽灵船大冒险",
+  "groups": [
+   "activity.Activity"
+  ],
+  "matched": [
+   6000301,
+   6000302,
+   6000303,
+   6000304,
+   6000305
+  ]
+ },
+ {
+  "key": "ActivityAngelsRunErrands",
+  "kind": "event",
+  "title": "天使与缪斯妄想",
+  "groups": [
+   "activity.ActivityAngelsRunErrands"
+  ],
+  "matched": [
+   6002402,
+   6002403,
+   6002404,
+   6002405,
+   6002406
+  ],
+  "version": "2.5"
+ },
+ {
+  "key": "ActivityBangbooDream",
+  "kind": "event",
+  "title": "三寸雄心（没有统一名称，共 4 个任务）",
+  "groups": [
+   "activity.ActivityBangbooDream"
+  ],
+  "matched": [
+   70436,
+   70437,
+   70439,
+   70440
+  ]
+ },
+ {
+  "key": "ActivityBangbooMerchMonger",
+  "kind": "event",
+  "title": "最靓布档传说",
+  "groups": [
+   "activity.ActivityBangbooMerchMonger"
+  ],
+  "matched": [
+   6010301,
+   6010302,
+   6010303,
+   6010304
+  ]
+ },
+ {
+  "key": "ActivityCinema",
+  "kind": "event",
+  "title": "缘于引力的邂逅",
+  "groups": [
+   "activity.ActivityCinema"
+  ],
+  "matched": [
+   70543,
+   70544,
+   70545,
+   70546,
+   70547,
+   70548,
+   70599
+  ],
+  "version": "2.0"
+ },
+ {
+  "key": "ActivityCombatKachaV3",
+  "kind": "event",
+  "title": "她的打卡，它的战斗",
+  "groups": [
+   "activity.ActivityCombatKachaV3"
+  ],
+  "matched": [
+   6003102,
+   6003103,
+   6003104,
+   6003105,
+   6003106,
+   6003107
+  ]
+ },
+ {
+  "key": "ActivityCombatPause",
+  "kind": "event",
+  "title": "咔嚓咔嚓空洞记者",
+  "groups": [
+   "activity.ActivityCombatPause"
+  ],
+  "matched": [
+   70320,
+   70321,
+   70322,
+   70323,
+   70324,
+   70325
+  ]
+ },
+ {
+  "key": "ActivityCombatPause34",
+  "kind": "event",
+  "title": "什么最「火热」？（没有统一名称，共 7 个任务）",
+  "groups": [
+   "activity.ActivityCombatPause34"
+  ],
+  "matched": [
+   6012401,
+   6012402,
+   6012403,
+   6012404,
+   6012405,
+   6012406,
+   6012407
+  ]
+ },
+ {
+  "key": "ActivityCombatPhoto",
+  "kind": "event",
+  "title": "空洞闪耀计划",
+  "groups": [
+   "activity.ActivityCombatPhoto"
+  ],
+  "matched": [
+   6001401,
+   6001402,
+   6001403,
+   6001404,
+   6001405,
+   6001406
+  ]
+ },
+ {
+  "key": "ActivityComment",
+  "kind": "event",
+  "title": "出击！差评大作战",
+  "groups": [
+   "activity.ActivityComment"
+  ],
+  "matched": [
+   6005300,
+   6005301,
+   6005302,
+   6005303,
+   6005304,
+   6005305,
+   6005306,
+   6005307
+  ],
+  "version": "2.7"
+ },
+ {
+  "key": "ActivityDailycheckHIA",
+  "kind": "event",
+  "title": "满分集卡专家",
+  "groups": [
+   "activity.ActivityDailycheckHIA"
+  ],
+  "matched": [
+   6003201,
+   6003202,
+   6003203
+  ]
+ },
+ {
+  "key": "ActivityDetective",
+  "kind": "event",
+  "title": "乌鸦与奇闻",
+  "groups": [
+   "activity.ActivityDetective"
+  ],
+  "matched": [
+   6010401,
+   6010402,
+   6010403,
+   6010404,
+   6010405,
+   6010406
+  ],
+  "version": "3.0"
+ },
+ {
+  "key": "ActivityDetectiveV2",
+  "kind": "event",
+  "title": "乌鸦与奇探",
+  "groups": [
+   "activity.ActivityDetectiveV2"
+  ],
+  "matched": [
+   6011201,
+   6011202,
+   6011203,
+   6011204,
+   6011205,
+   6011206
+  ],
+  "version": "3.2"
+ },
+ {
+  "key": "ActivityDetectiveV3",
+  "kind": "event",
+  "title": "雾月诡案",
+  "groups": [
+   "activity.ActivityDetectiveV3"
+  ],
+  "matched": [
+   6011601,
+   6011602,
+   6011603,
+   6011604,
+   6011605,
+   6011606
+  ],
+  "version": "3.3"
+ },
+ {
+  "key": "ActivityDigibooV3_2",
+  "kind": "event",
+  "title": "科迪的推销之道（没有统一名称，共 3 个任务）",
+  "groups": [
+   "activity.ActivityDigibooV3_2"
+  ],
+  "matched": [
+   6011301,
+   6011302,
+   6011303
+  ],
+  "version": "3.2"
+ },
+ {
+  "key": "ActivityFoodtruckRemake",
+  "kind": "event",
+  "title": "美味食光全城热配",
+  "groups": [
+   "activity.ActivityFoodtruckRemake",
+   "companion.FoodtruckRemake"
+  ],
+  "matched": [
+   70522,
+   70523,
+   70524,
+   70525,
+   70526
+  ],
+  "version": "1.7"
+ },
+ {
+  "key": "ActivityFruitToys",
+  "kind": "event",
+  "title": "失踪的「秘宝」",
+  "groups": [
+   "activity.ActivityFruitToys"
+  ],
+  "matched": [
+   6000801,
+   6000802,
+   6000803,
+   6000804,
+   6000805,
+   6000806,
+   6000807,
+   6000808,
+   6000809,
+   6000810,
+   6000811
+  ]
+ },
+ {
+  "key": "ActivityHeartfeltNote",
+  "kind": "event",
+  "title": "心意不可思议！",
+  "groups": [
+   "activity.ActivityHeartfeltNote"
+  ],
+  "matched": [
+   6012501,
+   6012502,
+   6012503,
+   6012504
+  ]
+ },
+ {
+  "key": "ActivityJufufu",
+  "kind": "event",
+  "title": "猛虎刚下山",
+  "groups": [
+   "activity.ActivityJufufu"
+  ],
+  "matched": [
+   70573,
+   70574,
+   70575,
+   70579,
+   70642,
+   70643,
+   70644,
+   70646,
+   70647,
+   70648,
+   70649
+  ]
+ },
+ {
+  "key": "ActivityLighter",
+  "kind": "event",
+  "title": "野火双镖客",
+  "groups": [
+   "activity.ActivityLighter"
+  ],
+  "matched": [
+   70230,
+   70232,
+   70234,
+   70236,
+   70238
+  ],
+  "version": "1.3"
+ },
+ {
+  "key": "ActivityLivehouse",
+  "kind": "event",
+  "title": "星光! 妄想? 逐梦启航！（没有统一名称，共 4 个任务）",
+  "groups": [
+   "activity.ActivityLivehouse"
+  ],
+  "matched": [
+   6003302,
+   6003303,
+   6003304,
+   6003305
+  ]
+ },
+ {
+  "key": "ActivityLucia",
+  "kind": "event",
+  "title": "勇者的札记",
+  "groups": [
+   "activity.ActivityLucia"
+  ],
+  "matched": [
+   6003602,
+   6003603,
+   6003611,
+   6003612,
+   6003613,
+   6003614
+  ]
+ },
+ {
+  "key": "ActivityPaleland",
+  "kind": "event",
+  "title": "「苍白恶土」",
+  "groups": [
+   "activity.ActivityPaleland"
+  ],
+  "matched": [
+   70300,
+   70301
+  ]
+ },
+ {
+  "key": "ActivityPoliceOffice",
+  "kind": "event",
+  "title": "老婆婆讲述的仪式（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.ActivityPoliceOffice"
+  ],
+  "matched": []
+ },
+ {
+  "key": "ActivityQuestioner",
+  "kind": "event",
+  "title": "治安官的一天",
+  "groups": [
+   "activity.ActivityQuestioner"
+  ],
+  "matched": [
+   10130082,
+   10130083,
+   10130084,
+   10130085,
+   10130086
+  ],
+  "version": "1.1"
+ },
+ {
+  "key": "ActivityScanner",
+  "kind": "event",
+  "title": "太空探秘",
+  "groups": [
+   "activity.ActivityScanner"
+  ],
+  "matched": [
+   70744,
+   70745,
+   70746,
+   70747,
+   70748
+  ]
+ },
+ {
+  "key": "ActivityScaryNight",
+  "kind": "event",
+  "title": "怪奇诡屋惊魂记",
+  "groups": [
+   "activity.ActivityScaryNight",
+   "activity.ScaryNightActivity"
+  ],
+  "matched": [
+   6011501,
+   6011502,
+   6011503,
+   6011504
+  ],
+  "version": "3.3"
+ },
+ {
+  "key": "ActivitySmashBro",
+  "kind": "event",
+  "title": "问题士兵补习班",
+  "groups": [
+   "activity.ActivitySmashBro"
+  ],
+  "matched": [
+   6000601,
+   6000602,
+   6000603,
+   6000604,
+   6000605
+  ]
+ },
+ {
+  "key": "ActivityTeamCombet",
+  "kind": "event",
+  "title": "灾潮特遣分队",
+  "groups": [
+   "activity.ActivityTeamCombet"
+  ],
+  "matched": [
+   6004701,
+   6004702,
+   6004703,
+   6004704,
+   6004705
+  ]
+ },
+ {
+  "key": "ActivityTeamTrial",
+  "kind": "event",
+  "title": "招募新俱乐部的挑战接待（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.ActivityTeamTrial"
+  ],
+  "matched": [],
+  "version": "1.1"
+ },
+ {
+  "key": "ActivityWantedPoster",
+  "kind": "event",
+  "title": "「罪恶克星」缉查录",
+  "groups": [
+   "activity.ActivityWantedPoster"
+  ],
+  "matched": [
+   6005001,
+   6005002,
+   6005003,
+   6005004,
+   6005005,
+   6005006
+  ]
+ },
+ {
+  "key": "ActivityYum",
+  "kind": "event",
+  "title": "美味大作战",
+  "groups": [
+   "activity.ActivityYum"
+  ],
+  "matched": [
+   70549,
+   70550,
+   70551,
+   70552,
+   70553
+  ]
+ },
+ {
+  "key": "ActivityZhao",
+  "kind": "event",
+  "title": "兔子小姐百分百",
+  "groups": [
+   "activity.ActivityZhao"
+  ],
+  "matched": [
+   6003901,
+   6003902,
+   6003903,
+   6003904,
+   6003905,
+   6003921,
+   6003922,
+   6003923,
+   6003924,
+   6003925
+  ]
+ },
+ {
+  "key": "ArcadeActivity",
+  "kind": "event",
+  "title": "亚莎的《怪奇旅伴》比赛（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.ArcadeActivity"
+  ],
+  "matched": []
+ },
+ {
+  "key": "ArcadeMon",
+  "kind": "event",
+  "title": "出门在外靠旅伴",
+  "groups": [
+   "activity.ArcadeMon"
+  ],
+  "matched": [
+   70001,
+   70002,
+   70003
+  ]
+ },
+ {
+  "key": "ArpeggioHollow",
+  "kind": "event",
+  "title": "断层之谜",
+  "groups": [
+   "activity.ArpeggioHollow"
+  ],
+  "matched": [
+   70200,
+   70201,
+   70202,
+   70203,
+   70204,
+   70205,
+   70206
+  ]
+ },
+ {
+  "key": "BallGame",
+  "kind": "event",
+  "title": "模考逆袭计划",
+  "groups": [
+   "activity.BallGame"
+  ],
+  "matched": [
+   6010101,
+   6010102,
+   6010103,
+   6010104,
+   6010105,
+   6010106
+  ],
+  "version": "3.0"
+ },
+ {
+  "key": "BangBooAB",
+  "kind": "event",
+  "title": "从游戏开始的「修行棋谈」",
+  "groups": [
+   "activity.BangBooAB"
+  ],
+  "matched": [
+   6000201,
+   6000203
+  ],
+  "version": "2.1"
+ },
+ {
+  "key": "BangBooAB2",
+  "kind": "event",
+  "title": "没有查到名称（BangBooAB2）",
+  "groups": [
+   "activity.BangBooAB2"
+  ],
+  "matched": []
+ },
+ {
+  "key": "BangbooActivity",
+  "kind": "event",
+  "title": "孩子的交友监督",
+  "groups": [
+   "activity.BangbooActivity"
+  ],
+  "matched": [
+   10130141,
+   10130142,
+   10130143,
+   10130144,
+   10130145,
+   101301417,
+   101301418,
+   101301419,
+   101301427,
+   101301428,
+   101301429,
+   101301437,
+   101301438,
+   101301439,
+   101301447
+  ]
+ },
+ {
+  "key": "BangbooQuixote",
+  "kind": "event",
+  "title": "骑士与城堡（没有统一名称，共 12 个任务）",
+  "groups": [
+   "activity.BangbooQuixote"
+  ],
+  "matched": [
+   70510,
+   70511,
+   70512,
+   70513,
+   70514,
+   70515,
+   70516,
+   70517,
+   70518,
+   70519,
+   70520,
+   70521
+  ]
+ },
+ {
+  "key": "BangbooRunActivity",
+  "kind": "event",
+  "title": "「嗯呢」助教计划",
+  "groups": [
+   "activity.BangbooRunActivity",
+   "activity.ActivityPhoto"
+  ],
+  "matched": [
+   70092,
+   70093,
+   70101,
+   70102,
+   70103,
+   70104,
+   70105,
+   70106
+  ]
+ },
+ {
+  "key": "BangbooTDS2",
+  "kind": "event",
+  "title": "小邦布勇任防卫军",
+  "groups": [
+   "activity.BangbooTDS2",
+   "activity.BangbooTD"
+  ],
+  "matched": [
+   6000701,
+   6000702,
+   6000703,
+   6000704,
+   6000705
+  ]
+ },
+ {
+  "key": "BangbooTowerDefense",
+  "kind": "event",
+  "title": "小邦布大战坏以骸",
+  "groups": [
+   "activity.BangbooTowerDefense"
+  ],
+  "matched": [
+   70311,
+   70312,
+   70313,
+   70314
+  ],
+  "version": "1.4"
+ },
+ {
+  "key": "BattleTowerS2",
+  "kind": "event",
+  "title": "拟真鏖战试炼",
+  "groups": [
+   "activity.BattleTowerS2"
+  ],
+  "matched": []
+ },
+ {
+  "key": "BranchingStories",
+  "kind": "event",
+  "title": "启幕编演：骑士初临",
+  "groups": [
+   "activity.BranchingStories"
+  ],
+  "matched": [
+   6012301
+  ]
+ },
+ {
+  "key": "CampIdleActivity3",
+  "kind": "event",
+  "title": "异乡墨客",
+  "groups": [
+   "activity.CampIdleActivity3"
+  ],
+  "matched": [
+   70741
+  ]
+ },
+ {
+  "key": "Cinema",
+  "kind": "event",
+  "title": "引力映叙时光",
+  "groups": [
+   "activity.Cinema"
+  ],
+  "matched": [
+   6003002,
+   6003003,
+   6003014,
+   6003015,
+   6003016,
+   6003017,
+   6003018,
+   6003019,
+   6003020,
+   6003021,
+   6003022,
+   6003023
+  ]
+ },
+ {
+  "key": "CoinBrushingBattle",
+  "kind": "event",
+  "title": "没有查到名称（CoinBrushingBattle）",
+  "groups": [
+   "activity.CoinBrushingBattle"
+  ],
+  "matched": []
+ },
+ {
+  "key": "ColonelInHeart",
+  "kind": "event",
+  "title": "罗温与果墩墩的俱乐部聚会（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.ColonelInHeart"
+  ],
+  "matched": []
+ },
+ {
+  "key": "CombatPauseV3",
+  "kind": "event",
+  "title": "咔嚓咔嚓的争吵声（没有统一名称，共 7 个任务）",
+  "groups": [
+   "activity.CombatPauseV3"
+  ],
+  "matched": [
+   6010801,
+   6010802,
+   6010803,
+   6010804,
+   6010805,
+   6010806,
+   6010807
+  ]
+ },
+ {
+  "key": "DriftingBottles",
+  "kind": "event",
+  "title": "寻梦瓶游记",
+  "groups": [
+   "activity.DriftingBottles"
+  ],
+  "matched": [
+   6003702,
+   6003703,
+   6003704
+  ]
+ },
+ {
+  "key": "DriftingBottles02",
+  "kind": "event",
+  "title": "心愿代投中",
+  "groups": [
+   "activity.DriftingBottles02"
+  ],
+  "matched": [
+   6004201,
+   6004202,
+   6004203,
+   6004204,
+   6004205,
+   6004206,
+   6004207,
+   6004208,
+   6004209,
+   6004210,
+   6004211,
+   6004212,
+   6004213,
+   6004214,
+   6004215
+  ]
+ },
+ {
+  "key": "Elpls",
+  "kind": "event",
+  "title": "丽都垂钓盛会",
+  "groups": [
+   "activity.Elpls"
+  ],
+  "matched": [
+   70369
+  ]
+ },
+ {
+  "key": "EndlessSummer",
+  "kind": "event",
+  "title": "仲夏游梦绮谭",
+  "groups": [
+   "activity.EndlessSummer",
+   "activity.Summer"
+  ],
+  "matched": [
+   6000100,
+   6000101,
+   6000102,
+   6000103,
+   6000104,
+   6000105,
+   6000106,
+   6000107,
+   6000108,
+   6000150,
+   6000151,
+   6000152,
+   6000153,
+   6000154,
+   6000155
+  ],
+  "version": "2.1"
+ },
+ {
+  "key": "FlipCardGame",
+  "kind": "event",
+  "title": "最靓鱼档传说",
+  "groups": [
+   "activity.FlipCardGame"
+  ],
+  "matched": [
+   6003401,
+   6003402,
+   6003403
+  ]
+ },
+ {
+  "key": "FoodQteActivity",
+  "kind": "event",
+  "title": "咔滋酥脆出餐计划",
+  "groups": [
+   "activity.FoodQteActivity",
+   "activity.FoodQte"
+  ],
+  "matched": [
+   6010701,
+   6010702,
+   6010703,
+   6010704,
+   6010705,
+   6010706
+  ],
+  "version": "3.1"
+ },
+ {
+  "key": "FoodTruck",
+  "kind": "event",
+  "title": "幸运三明治",
+  "groups": [
+   "activity.FoodTruck"
+  ],
+  "matched": [
+   70111
+  ],
+  "version": "1.3"
+ },
+ {
+  "key": "ForbiddenArea",
+  "kind": "event",
+  "title": "青溟之引（没有统一名称，共 6 个任务）",
+  "groups": [
+   "activity.ForbiddenArea"
+  ],
+  "matched": [
+   6002101,
+   6002102,
+   6002103,
+   6002104,
+   6002105,
+   6002106,
+   6002107,
+   6002108,
+   6002109
+  ],
+  "version": "2.5"
+ },
+ {
+  "key": "FortuneTellingQA",
+  "kind": "event",
+  "title": "解忧轶事录",
+  "groups": [
+   "activity.FortuneTellingQA"
+  ],
+  "matched": [
+   6007701,
+   6007702,
+   6007703,
+   6007704,
+   6007705,
+   6007706,
+   6007708
+  ]
+ },
+ {
+  "key": "GameDay",
+  "kind": "event",
+  "title": "都市电玩节",
+  "groups": [
+   "activity.GameDay"
+  ],
+  "matched": [
+   70386
+  ]
+ },
+ {
+  "key": "GoldenWeek",
+  "kind": "event",
+  "title": "沙罗黄金周",
+  "groups": [
+   "activity.GoldenWeek"
+  ],
+  "matched": [
+   10130101,
+   10130102,
+   10130103,
+   10130104,
+   10130105,
+   10130106,
+   10130107,
+   10130108,
+   10130130,
+   10130131,
+   10130132,
+   10130133,
+   10130134,
+   10130135,
+   10130136,
+   10130137,
+   10130138,
+   10130139
+  ]
+ },
+ {
+  "key": "HIAWeekly",
+  "kind": "event",
+  "title": "设计师的烦恼（没有统一名称，共 5 个任务）",
+  "groups": [
+   "activity.HIAWeekly"
+  ],
+  "matched": [
+   70172,
+   70175,
+   70176,
+   70177,
+   70178
+  ]
+ },
+ {
+  "key": "HSOS6Activity",
+  "kind": "event",
+  "title": "星芒闪耀之处",
+  "groups": [
+   "activity.HSOS6Activity"
+  ],
+  "matched": [
+   70173
+  ]
+ },
+ {
+  "key": "HSRTactics",
+  "kind": "event",
+  "title": "戏梦不知归处",
+  "groups": [
+   "activity.HSRTactics"
+  ],
+  "matched": [
+   6012101,
+   6012102,
+   6012103,
+   6012104,
+   6012105,
+   6012106,
+   6012108,
+   6012109,
+   6012111
+  ],
+  "version": "3.4"
+ },
+ {
+  "key": "HackerPlus",
+  "kind": "event",
+  "title": "杀毒日志",
+  "groups": [
+   "activity.HackerPlus"
+  ],
+  "matched": [
+   6011801,
+   6011802,
+   6011803,
+   6011804,
+   6011805,
+   6011806
+  ]
+ },
+ {
+  "key": "HoloStrikeWarzone",
+  "kind": "event",
+  "title": "全息强袭战域",
+  "groups": [
+   "activity.HoloStrikeWarzone"
+  ],
+  "matched": [
+   70286,
+   70560,
+   70561,
+   70562,
+   70563,
+   70564
+  ]
+ },
+ {
+  "key": "HoloStrikeWarzoneRe01",
+  "kind": "event",
+  "title": "拟境序列对决",
+  "groups": [
+   "activity.HoloStrikeWarzoneRe01"
+  ],
+  "matched": [
+   6001902,
+   6001903,
+   6001904,
+   6001905,
+   6001906
+  ]
+ },
+ {
+  "key": "HoloStrikeWarzoneRe02",
+  "kind": "event",
+  "title": "潜影暗流交锋",
+  "groups": [
+   "activity.HoloStrikeWarzoneRe02"
+  ],
+  "matched": [
+   6002500,
+   6002501,
+   6002502,
+   6002503,
+   6002504,
+   6002505
+  ]
+ },
+ {
+  "key": "HotPot",
+  "kind": "event",
+  "title": "滚烫寻鲜记",
+  "groups": [
+   "activity.HotPot",
+   "activity.Hotpot"
+  ],
+  "matched": [
+   6004500,
+   6004501,
+   6004502,
+   6004503,
+   6004504,
+   6004505,
+   6004506,
+   6004507,
+   6004508,
+   6004509,
+   6004510,
+   6004511
+  ],
+  "version": "2.7"
+ },
+ {
+  "key": "JigsawPuzzle-Remake01",
+  "kind": "event",
+  "title": "战地影像鉴定大师",
+  "groups": [
+   "activity.JigsawPuzzle-Remake01"
+  ],
+  "matched": [
+   70041
+  ]
+ },
+ {
+  "key": "JigsawV3",
+  "kind": "event",
+  "title": "修复吧！漂流画集",
+  "groups": [
+   "activity.JigsawV3"
+  ],
+  "matched": [
+   6011701,
+   6011702,
+   6011703,
+   6011704,
+   6011705,
+   6011706
+  ]
+ },
+ {
+  "key": "Mcdonalds",
+  "kind": "event",
+  "title": "BFF友谊麦岁！",
+  "groups": [
+   "activity.Mcdonalds"
+  ],
+  "matched": [
+   70170
+  ],
+  "version": "1.4"
+ },
+ {
+  "key": "MegaRobot_Chapter2",
+  "kind": "event",
+  "title": "黄金魔神拍摄日",
+  "groups": [
+   "activity.MegaRobot_Chapter2"
+  ],
+  "matched": [
+   6004101,
+   6004102,
+   6004103,
+   6004104,
+   6004105
+  ],
+  "version": "2.4"
+ },
+ {
+  "key": "MonsterFantasy",
+  "kind": "event",
+  "title": "残梦未尽之时",
+  "groups": [
+   "activity.MonsterFantasy"
+  ],
+  "matched": [
+   6001100,
+   6001101,
+   6001102,
+   6001103,
+   6001104,
+   6001105,
+   6001106,
+   6001107,
+   6001108,
+   6001109,
+   6001110,
+   6001111,
+   6001112,
+   6001113,
+   6001114,
+   6001115,
+   6001116,
+   6001117,
+   6001118,
+   6001119,
+   6001196,
+   6001197,
+   6001198
+  ],
+  "version": "2.3"
+ },
+ {
+  "key": "OperationSaveBootopia",
+  "kind": "event",
+  "title": "游乐岛拯救计划",
+  "groups": [
+   "activity.OperationSaveBootopia",
+   "activity.Bangkov"
+  ],
+  "matched": [
+   6004903,
+   6004904,
+   6004905,
+   6004906,
+   6004907,
+   6004908,
+   6004909,
+   6004910,
+   6004911,
+   6004912,
+   6004913,
+   6004914,
+   6004915,
+   6004916,
+   6004918,
+   6004919,
+   6004922,
+   6004923,
+   6004924,
+   6004925,
+   6004926,
+   6004927,
+   6004928,
+   6004930
+  ],
+  "version": "2.8"
+ },
+ {
+  "key": "OverlordsFeast",
+  "kind": "event",
+  "title": "「霸主」的欢宴",
+  "groups": [
+   "activity.OverlordsFeast",
+   "activity.ActivityOverlord"
+  ],
+  "matched": [
+   70011,
+   70012,
+   70013,
+   70014,
+   70015,
+   70016,
+   70017,
+   70019,
+   70020,
+   70021,
+   70022,
+   70024,
+   70025,
+   70026,
+   70027,
+   70028,
+   70031,
+   70034,
+   70035
+  ],
+  "version": "1.2"
+ },
+ {
+  "key": "PhotoCheckIn",
+  "kind": "event",
+  "title": "乘上春日的影像",
+  "groups": [
+   "activity.PhotoCheckIn"
+  ],
+  "matched": [
+   70530,
+   70531,
+   70532,
+   70533,
+   70534,
+   70535,
+   70536
+  ]
+ },
+ {
+  "key": "PhotoQuest",
+  "kind": "event",
+  "title": "第一幕，第一镜！",
+  "groups": [
+   "activity.PhotoQuest",
+   "activity.Scene1Act1"
+  ],
+  "matched": [
+   10130052,
+   10130053,
+   10130054,
+   10130055,
+   10130056,
+   10130057,
+   10130058,
+   10130059,
+   10130090,
+   10130091,
+   10130092,
+   10130093,
+   10130094,
+   10130095,
+   10130096,
+   10130097,
+   10130098,
+   10130099,
+   10130100,
+   10130150,
+   10130151,
+   10130152,
+   10130157,
+   10130158,
+   10130201,
+   10130202,
+   10130203
+  ]
+ },
+ {
+  "key": "Pinball",
+  "kind": "event",
+  "title": "弹球勇者",
+  "groups": [
+   "activity.Pinball",
+   "activity.ActivityPinball"
+  ],
+  "matched": [
+   6011101,
+   6011102,
+   6011103,
+   6011104,
+   6011105
+  ],
+  "version": "3.2"
+ },
+ {
+  "key": "PulchraActivity",
+  "kind": "event",
+  "title": "送货不易 大猫叹气",
+  "groups": [
+   "activity.PulchraActivity"
+  ],
+  "matched": [
+   70431,
+   70432,
+   70433,
+   70434,
+   70435
+  ]
+ },
+ {
+  "key": "RP001",
+  "kind": "event",
+  "title": "没有查到名称（RP001）",
+  "groups": [
+   "activity.RP001"
+  ],
+  "matched": []
+ },
+ {
+  "key": "RandomBreak",
+  "kind": "event",
+  "title": "金牌售后",
+  "groups": [
+   "activity.RandomBreak"
+  ],
+  "matched": [
+   10130061,
+   10130062,
+   10130063,
+   10130064,
+   10130065,
+   10130066
+  ]
+ },
+ {
+  "key": "ReverbArena",
+  "kind": "event",
+  "title": "琴恩介绍活动（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.ReverbArena"
+  ],
+  "matched": []
+ },
+ {
+  "key": "RhythmRave",
+  "kind": "event",
+  "title": "音跃狂潮",
+  "groups": [
+   "activity.RhythmRave"
+  ],
+  "matched": [
+   6001001,
+   6001002,
+   6001003,
+   6001004,
+   6001005,
+   6001006,
+   6001007,
+   6001008,
+   6001009,
+   6001010,
+   6001012,
+   6001013,
+   6001014
+  ]
+ },
+ {
+  "key": "RhythmV2",
+  "kind": "event",
+  "title": "满格音浪大作战",
+  "groups": [
+   "activity.RhythmV2"
+  ],
+  "matched": [
+   6012800,
+   6012801,
+   6012802,
+   6012803,
+   6012804,
+   6012805
+  ],
+  "version": "3.4"
+ },
+ {
+  "key": "Ride",
+  "kind": "event",
+  "title": "绳匠委托工作日",
+  "groups": [
+   "activity.Ride"
+  ],
+  "matched": [
+   6004602,
+   6004603,
+   6004604,
+   6004605,
+   6004606
+  ]
+ },
+ {
+  "key": "SayItWithFlowers",
+  "kind": "event",
+  "title": "花语未明之言",
+  "groups": [
+   "activity.SayItWithFlowers"
+  ],
+  "matched": [
+   70470,
+   70471,
+   70472,
+   70473,
+   70474,
+   70475,
+   70477
+  ],
+  "version": "1.7"
+ },
+ {
+  "key": "SbrAfternoonTea",
+  "kind": "event",
+  "title": "目标是茶会主理人！（没有统一名称，共 5 个任务）",
+  "groups": [
+   "activity.SbrAfternoonTea"
+  ],
+  "matched": [
+   6012201,
+   6012202,
+   6012203,
+   6012204,
+   6012205
+  ],
+  "version": "3.4"
+ },
+ {
+  "key": "SeedActivity",
+  "kind": "event",
+  "title": "春日总动员",
+  "groups": [
+   "activity.SeedActivity"
+  ],
+  "matched": [
+   6003502,
+   6003503,
+   6003511,
+   6003512,
+   6003513,
+   6003514
+  ]
+ },
+ {
+  "key": "ServiceCenterGame",
+  "kind": "event",
+  "title": "走近丽都异闻",
+  "groups": [
+   "activity.ServiceCenterGame"
+  ],
+  "matched": [
+   6005101,
+   6005102,
+   6005103,
+   6005104,
+   6005105,
+   6005106,
+   6005107
+  ]
+ },
+ {
+  "key": "ShunguangEvent",
+  "kind": "event",
+  "title": "山下存百味（没有统一名称，共 5 个任务）",
+  "groups": [
+   "activity.ShunguangEvent"
+  ],
+  "matched": [
+   6001800,
+   6001801,
+   6001802,
+   6001803,
+   6001804,
+   6001805,
+   6001897,
+   6001898,
+   6001899
+  ],
+  "version": "2.4"
+ },
+ {
+  "key": "SpringFestival",
+  "kind": "event",
+  "title": "如愿璀璨之日",
+  "groups": [
+   "activity.SpringFestival"
+  ],
+  "matched": [
+   70051,
+   70052,
+   70053,
+   70054,
+   70055
+  ],
+  "version": "1.5"
+ },
+ {
+  "key": "SpringFestivalSide",
+  "kind": "event",
+  "title": "大小姐的新年家事（没有统一名称，共 6 个任务）",
+  "groups": [
+   "activity.SpringFestivalSide"
+  ],
+  "matched": [
+   70261,
+   70262,
+   70263,
+   70264,
+   70265,
+   70266
+  ]
+ },
+ {
+  "key": "SpringGoGo",
+  "kind": "event",
+  "title": "「福」至沓来",
+  "groups": [
+   "activity.SpringGoGo"
+  ],
+  "matched": [
+   6004301,
+   6004302,
+   6004303,
+   6004310,
+   6004311,
+   6004312
+  ]
+ },
+ {
+  "key": "SummerTideTreasure",
+  "kind": "event",
+  "title": "恰浪花逐夏而至",
+  "groups": [
+   "activity.SummerTideTreasure"
+  ],
+  "matched": [
+   6010601,
+   6010602,
+   6010603,
+   6010604
+  ],
+  "version": "3.1"
+ },
+ {
+  "key": "TheDivineMaze",
+  "kind": "event",
+  "title": "连携调查：神之迷宫",
+  "groups": [
+   "activity.TheDivineMaze"
+  ],
+  "matched": [
+   6002208,
+   6002209,
+   6002210,
+   6002211,
+   6002212
+  ]
+ },
+ {
+  "key": "TheGoldenMechaGodBattle",
+  "kind": "event",
+  "title": "「钢魂：黄金之绊」",
+  "groups": [
+   "activity.TheGoldenMechaGodBattle"
+  ],
+  "matched": [
+   70291,
+   70292,
+   70293,
+   70294,
+   70296
+  ]
+ },
+ {
+  "key": "TowerGlory",
+  "kind": "event",
+  "title": "鏖战试炼：荣耀",
+  "groups": [
+   "activity.TowerGlory"
+  ],
+  "matched": [
+   6002701,
+   6002702
+  ]
+ },
+ {
+  "key": "UltimateAngler",
+  "kind": "event",
+  "title": "厄匹斯极钓大师赛",
+  "groups": [
+   "activity.UltimateAngler"
+  ],
+  "matched": [
+   70350,
+   70351,
+   70352,
+   70353,
+   70354,
+   70356,
+   70357,
+   70358,
+   70359,
+   70360,
+   70361,
+   70362,
+   70363,
+   70364,
+   70365,
+   70369,
+   70370,
+   70371,
+   70372
+  ],
+  "version": "1.5"
+ },
+ {
+  "key": "VRClub",
+  "kind": "event",
+  "title": "莱娅与可琳的 VR 挑战（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.VRremake"
+  ],
+  "matched": []
+ },
+ {
+  "key": "VRHotWar",
+  "kind": "event",
+  "title": "虚界热战风云",
+  "groups": [
+   "activity.VRRemake"
+  ],
+  "matched": [
+   70404,
+   70405,
+   70406,
+   70407,
+   70408,
+   70409
+  ]
+ },
+ {
+  "key": "WishPost",
+  "kind": "event",
+  "title": "心愿邮局营业时间",
+  "groups": [
+   "activity.WishPost"
+  ],
+  "matched": [
+   6011001,
+   6011002,
+   6011003,
+   6011004,
+   6011005,
+   6011006,
+   6011007,
+   6011008,
+   6011009,
+   6011010,
+   6011011,
+   6011012,
+   6011013,
+   6011014,
+   6011015,
+   6011016,
+   6011017,
+   6011018,
+   6011019,
+   6011020,
+   6011021
+  ],
+  "version": "3.1"
+ },
+ {
+  "key": "YanagiVR",
+  "kind": "event",
+  "title": "电子战场乱斗",
+  "groups": [
+   "activity.YanagiVR"
+  ],
+  "matched": [
+   70221,
+   70222,
+   70223,
+   70224,
+   70225
+  ]
+ },
+ {
+  "key": "Zenkov",
+  "kind": "event",
+  "title": "迷宫诡域",
+  "groups": [
+   "activity.Zenkov"
+  ],
+  "matched": []
+ },
+ {
+  "key": "jigsaw3.0",
+  "kind": "event",
+  "title": "拼出澄辉夏日！",
+  "groups": [
+   "activity.jigsaw3.0"
+  ],
+  "matched": [
+   6000501,
+   6000502,
+   6000503,
+   6000504,
+   6000505,
+   6000506,
+   6000507,
+   6000508,
+   6000509,
+   6000510,
+   6000511,
+   6000512
+  ]
+ },
+ {
+  "key": "jigsaw4.0",
+  "kind": "event",
+  "title": "冒险影像定格帧",
+  "groups": [
+   "activity.jigsaw4.0"
+  ],
+  "matched": [
+   6004801,
+   6004804,
+   6004805,
+   6004807,
+   6004808,
+   6004809
+  ]
+ },
+ {
+  "key": "310SecretRegion",
+  "kind": "side",
+  "title": "子午馆的秘密",
+  "groups": [
+   "side.310SecretRegion"
+  ],
+  "matched": [
+   2310145
+  ]
+ },
+ {
+  "key": "320SecretRegion",
+  "kind": "side",
+  "title": "被囚禁的绘本（没有统一名称，共 2 个任务）",
+  "groups": [
+   "side.320SecretRegion"
+  ],
+  "matched": [
+   2324501,
+   2324502
+  ]
+ },
+ {
+  "key": "320Shopkeeper1",
+  "kind": "side",
+  "title": "云端异乡日记",
+  "groups": [
+   "side.320Shopkeeper1"
+  ],
+  "matched": [
+   2324701
+  ]
+ },
+ {
+  "key": "320Shopkeeper2",
+  "kind": "side",
+  "title": "错位的信笺",
+  "groups": [
+   "side.320Shopkeeper2"
+  ],
+  "matched": [
+   2324801
+  ]
+ },
+ {
+  "key": "330SecretRegion",
+  "kind": "side",
+  "title": "情报屋的增值服务",
+  "groups": [
+   "side.330SecretRegion"
+  ],
+  "matched": [
+   2330101
+  ]
+ },
+ {
+  "key": "330Shopkeeper1",
+  "kind": "side",
+  "title": "生日礼物得要平时没的东西",
+  "groups": [
+   "side.330Shopkeeper1"
+  ],
+  "matched": [
+   2330401
+  ]
+ },
+ {
+  "key": "330Shopkeeper2",
+  "kind": "side",
+  "title": "是！导演！",
+  "groups": [
+   "side.330Shopkeeper2"
+  ],
+  "matched": [
+   2330301
+  ]
+ },
+ {
+  "key": "Antique",
+  "kind": "side",
+  "title": "大地光辉（没有统一名称，共 3 个任务）",
+  "groups": [
+   "side.Antique"
+  ],
+  "matched": [
+   2250101,
+   2250102,
+   2250103
+  ]
+ },
+ {
+  "key": "BangChessSide340",
+  "kind": "side",
+  "title": "最好的对手，最棒的伙伴",
+  "groups": [
+   "side.BangChessSide340"
+  ],
+  "matched": [
+   2340201
+  ]
+ },
+ {
+  "key": "BattleTowerIntro",
+  "kind": "side",
+  "title": "鏖战高塔",
+  "groups": [
+   "activity.BattleTowerIntro"
+  ],
+  "matched": [
+   13045011,
+   13045013
+  ]
+ },
+ {
+  "key": "Chapter01",
+  "kind": "side",
+  "title": "第一季 第一章的支线",
+  "groups": [
+   "side.Chapter01"
+  ],
+  "matched": [
+   10030102,
+   10030103,
+   10030108,
+   10030110,
+   10030111,
+   10030112,
+   10030113,
+   10030114,
+   10030115,
+   10030150,
+   12100101,
+   12100102,
+   12100103,
+   12100108,
+   12100109,
+   12100112,
+   13010011,
+   13010021,
+   13010023,
+   13010061,
+   130100902,
+   130101202
+  ]
+ },
+ {
+  "key": "Chapter02",
+  "kind": "side",
+  "title": "第一季 第二章的支线",
+  "groups": [
+   "side.Chapter02"
+  ],
+  "matched": [
+   10030203,
+   10030204,
+   10030207,
+   10030209,
+   10030210,
+   10030211,
+   10030212,
+   10030221,
+   10030222,
+   13002011,
+   13020011,
+   13020012,
+   13020031,
+   13020032,
+   13020033,
+   13020040,
+   13020041,
+   13020042,
+   13020071,
+   13020072,
+   13020073,
+   13020081,
+   13020082,
+   100302170
+  ]
+ },
+ {
+  "key": "Chapter025",
+  "kind": "side",
+  "title": "第一季 第二章间章的支线",
+  "groups": [
+   "side.Chapter025"
+  ],
+  "matched": [
+   12100262,
+   13025011,
+   13025012,
+   13025021,
+   13025022,
+   13025033,
+   13025061,
+   13025081,
+   13025082,
+   13025083,
+   13025091,
+   13025092,
+   13025093,
+   13025101,
+   13025102,
+   13025111,
+   13025112,
+   13025131,
+   13025141,
+   13025151,
+   13025152,
+   13025171
+  ]
+ },
+ {
+  "key": "Chapter03",
+  "kind": "side",
+  "title": "第一季 第三章的支线",
+  "groups": [
+   "side.Chapter03"
+  ],
+  "matched": [
+   13003011,
+   13030011,
+   13030015,
+   13030021,
+   13030024,
+   13030025,
+   13030051,
+   13030052,
+   13030061,
+   13030081,
+   13030082,
+   13030091,
+   13030092,
+   13030093,
+   13030094,
+   13030095,
+   13030101,
+   13030102,
+   13030111,
+   13030112,
+   13030113,
+   13030114,
+   13030121,
+   13030131,
+   13030141,
+   13030142,
+   13030143,
+   13030161,
+   13030162,
+   13030191,
+   13030192,
+   13030211,
+   13030221,
+   13030241,
+   13030242
+  ]
+ },
+ {
+  "key": "Chapter04",
+  "kind": "side",
+  "title": "第一季 第四章的支线",
+  "groups": [
+   "side.Chapter04",
+   "side.Chapter040",
+   "side.040"
+  ],
+  "matched": [
+   700421,
+   700431,
+   700441,
+   700451,
+   700461,
+   700471,
+   700472,
+   700491,
+   700492,
+   700493,
+   3040031,
+   3040121,
+   3040241,
+   13004011,
+   13004021,
+   13004051,
+   13004052,
+   13004053,
+   13040011,
+   13040012,
+   13040021,
+   13040023,
+   13040061,
+   13040081,
+   13040091,
+   13040111,
+   13040141,
+   13040142,
+   13040143,
+   13040144
+  ]
+ },
+ {
+  "key": "Chapter1",
+  "kind": "side",
+  "title": "没有查到名称（Chapter1）",
+  "groups": [
+   "side.Chapter1"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Chapter99",
+  "kind": "side",
+  "title": "寻叶逐花（没有统一名称，共 5 个任务）",
+  "groups": [
+   "side.Chapter99"
+  ],
+  "matched": [
+   10019911,
+   10039901,
+   10039902,
+   10039904,
+   13990041
+  ]
+ },
+ {
+  "key": "GoldenBanboo",
+  "kind": "side",
+  "title": "追逐黄金邦布（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "side.GoldenBanbooLevel1",
+   "side.GoldenBanbooLevel2"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Limbo",
+  "kind": "side",
+  "title": "空洞银行（没有统一名称，共 8 个任务）",
+  "groups": [
+   "side.Limbo"
+  ],
+  "matched": [
+   13099041,
+   13099051,
+   13099061,
+   13099071,
+   13099091,
+   13099101,
+   13099111,
+   13099121
+  ]
+ },
+ {
+  "key": "LimboIntro",
+  "kind": "side",
+  "title": "零号空洞的调查员登记和考核（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "side.LimboIntro2",
+   "side.limbo"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Limbotask",
+  "kind": "side",
+  "title": "没有查到名称（Limbotask）",
+  "groups": [
+   "activity.Limbotask"
+  ],
+  "matched": []
+ },
+ {
+  "key": "NewHadalZone",
+  "kind": "side",
+  "title": "深入危局",
+  "groups": [
+   "side.NewHadalZone"
+  ],
+  "matched": [
+   13045051
+  ]
+ },
+ {
+  "key": "SecretRegion1st340",
+  "kind": "side",
+  "title": "拟境寻宝大冒险",
+  "groups": [
+   "side.SecretRegion1st340"
+  ],
+  "matched": [
+   2340301
+  ]
+ },
+ {
+  "key": "SecretRegion2nd340",
+  "kind": "side",
+  "title": "致灯塔",
+  "groups": [
+   "side.SecretRegion2nd340"
+  ],
+  "matched": [
+   2340401,
+   2340402,
+   2340403
+  ]
+ },
+ {
+  "key": "Shopkeeper2nd340",
+  "kind": "side",
+  "title": "「我希望那是雨天」",
+  "groups": [
+   "side.Shopkeeper2nd340"
+  ],
+  "matched": [
+   2340501
+  ]
+ },
+ {
+  "key": "ShowCase",
+  "kind": "side",
+  "title": "格莉丝送来的模型（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "side.ShowCase"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Side014",
+  "kind": "side",
+  "title": "如约溺于海港-其一（没有统一名称，共 7 个任务）",
+  "groups": [
+   "side.Side014"
+  ],
+  "matched": [
+   13005011,
+   13005012,
+   13005013,
+   13005021,
+   13005022,
+   13005023,
+   13005031
+  ]
+ },
+ {
+  "key": "Side026",
+  "kind": "side",
+  "title": "曦光携来的轻吟（没有统一名称，共 2 个任务）",
+  "groups": [
+   "side.Side026"
+  ],
+  "matched": [
+   2260101,
+   2260201
+  ]
+ },
+ {
+  "key": "Side030",
+  "kind": "side",
+  "title": "秘域访客（没有统一名称，共 4 个任务）",
+  "groups": [
+   "side.Side030"
+  ],
+  "matched": [
+   2300201,
+   2300202,
+   2300203,
+   2300204
+  ]
+ },
+ {
+  "key": "Side20JFF",
+  "kind": "side",
+  "title": "没有查到名称（Side20JFF）",
+  "groups": [
+   "side.Side20JFF"
+  ],
+  "matched": []
+ },
+ {
+  "key": "SideSuibianTempleRevival",
+  "kind": "side",
+  "title": "走近辉瓷",
+  "groups": [
+   "side.SideSuibianTempleRevival"
+  ],
+  "matched": [
+   2200201,
+   2200202,
+   2200203
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-1",
+  "kind": "side",
+  "title": "神秘的机器",
+  "groups": [
+   "side.SideSuibianTempleRevival-1"
+  ],
+  "matched": [
+   2200301
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-10",
+  "kind": "side",
+  "title": "记忆碎片",
+  "groups": [
+   "side.SideSuibianTempleRevival-10"
+  ],
+  "matched": [
+   2201201
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-11",
+  "kind": "side",
+  "title": "谜语人",
+  "groups": [
+   "side.SideSuibianTempleRevival-11"
+  ],
+  "matched": [
+   2201301
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-2",
+  "kind": "side",
+  "title": "神奇邦布在哪里",
+  "groups": [
+   "side.SideSuibianTempleRevival-2"
+  ],
+  "matched": [
+   2200401
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-4",
+  "kind": "side",
+  "title": "丽都大揭秘",
+  "groups": [
+   "side.SideSuibianTempleRevival-4"
+  ],
+  "matched": [
+   2200601
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-5",
+  "kind": "side",
+  "title": "布想上班",
+  "groups": [
+   "side.SideSuibianTempleRevival-5"
+  ],
+  "matched": [
+   2200701
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-6",
+  "kind": "side",
+  "title": "矿工与活性化秽息（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "side.SideSuibianTempleRevival-6"
+  ],
+  "matched": []
+ },
+ {
+  "key": "SideSuibianTempleRevival-7",
+  "kind": "side",
+  "title": "盗洞客",
+  "groups": [
+   "side.SideSuibianTempleRevival-7"
+  ],
+  "matched": [
+   2200901
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-8",
+  "kind": "side",
+  "title": "讨彩头",
+  "groups": [
+   "side.SideSuibianTempleRevival-8"
+  ],
+  "matched": [
+   2201001
+  ]
+ },
+ {
+  "key": "SideSuibianTempleRevival-9",
+  "kind": "side",
+  "title": "害怕邦布的员工（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "side.SideSuibianTempleRevival-9"
+  ],
+  "matched": []
+ },
+ {
+  "key": "SideSuibianTempleRevivalBQZG",
+  "kind": "side",
+  "title": "商业竞争",
+  "groups": [
+   "side.SideSuibianTempleRevivalBQZG"
+  ],
+  "matched": [
+   2201401
+  ]
+ },
+ {
+  "key": "SuibianTemple",
+  "kind": "side",
+  "title": "凋荣十载随便一观",
+  "groups": [
+   "side.SuibianTemple"
+  ],
+  "matched": [
+   2200001,
+   2200002,
+   2200003,
+   2200004,
+   2200005,
+   2200006,
+   2200007
+  ]
+ },
+ {
+  "key": "SunbringerSide340",
+  "kind": "side",
+  "title": "生日快乐，意外加倍！",
+  "groups": [
+   "side.SunbringerSide340",
+   "side.Side340"
+  ],
+  "matched": [
+   2340101
+  ]
+ },
+ {
+  "key": "ActivityStar",
+  "kind": "aside",
+  "title": "制作测试文本",
+  "groups": [
+   "activity.ActivityStar",
+   "activity.ForOperate"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Avatar",
+  "kind": "aside",
+  "title": "没有查到名称（Avatar）",
+  "groups": [
+   "companion.Avatar"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Ch01",
+  "kind": "aside",
+  "title": "录像店客人的自言自语（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "side.Ch01",
+   "side.Chapter5000",
+   "side.ChapterNekomiya",
+   "side.ConcealCh01"
+  ],
+  "matched": []
+ },
+ {
+  "key": "FortuneNEPS",
+  "kind": "aside",
+  "title": "看治安局海报时的自言自语（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.FortuneNEPS"
+  ],
+  "matched": []
+ },
+ {
+  "key": "Operation",
+  "kind": "aside",
+  "title": "街头活动的介绍和闲聊（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.Operation"
+  ],
+  "matched": []
+ },
+ {
+  "key": "RejoinActivity",
+  "kind": "aside",
+  "title": "久别归来时街坊的问候（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.RejoinActivity"
+  ],
+  "matched": []
+ },
+ {
+  "key": "RemielleActivity",
+  "kind": "aside",
+  "title": "蕾米埃尔的招呼语（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.RemielleActivity"
+  ],
+  "matched": []
+ },
+ {
+  "key": "RoscaeliferShop",
+  "kind": "aside",
+  "title": "罗斯凯利法各店铺的招呼语（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "activity.RoscaeliferShop"
+  ],
+  "matched": []
+ },
+ {
+  "key": "SideLines",
+  "kind": "aside",
+  "title": "支线里零散的提示和招呼（内容概述，游戏里没有查到名称）",
+  "groups": [
+   "side.4",
+   "side.Chapter2",
+   "side.Chapter002Interlude",
+   "side.Side34"
+  ],
+  "matched": []
+ },
+ {
+  "key": "SideSuibianTempleOracle",
+  "kind": "aside",
+  "title": "没有查到名称（SideSuibianTempleOracle）",
+  "groups": [
+   "side.SideSuibianTempleOracle"
+  ],
+  "matched": []
+ }
+]

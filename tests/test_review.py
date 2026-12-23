@@ -51,7 +51,7 @@ def test_review_refresh_failure_preserves_existing_dataset(tmp_path, monkeypatch
         path = target / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("old")
-    monkeypatch.setattr(fetch, "_upstream_snapshot", lambda: ("a" * 40, "3.3.0"))
+    monkeypatch.setattr(fetch, "_upstream_snapshot", lambda _: ("a" * 40, "3.3.0", "CNPRODWin3.3.0"))
     def failed(rel, destination, **kwargs):
         assert all("a" * 40 in base for base in kwargs["bases"])
         raise RuntimeError("failed download")

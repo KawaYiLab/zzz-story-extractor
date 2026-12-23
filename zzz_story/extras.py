@@ -90,6 +90,7 @@ def extract_extras(
     domains: Iterable[str] = EXTRA_DOMAINS,
     candidates: list[ContentKey] | None = None,
     avatar_base_data=None,
+    allow_inline_speaker: bool = True,
 ) -> tuple[list[dict], ExtraStats]:
     """Return ``(records, stats)`` for the selected extra domains.
 
@@ -178,7 +179,7 @@ def extract_extras(
         if speaker in {"选项", "玩家选项", "旁白"}:
             speaker = None
         speaker_source = info.source if speaker else "none"
-        inline = _INLINE_SPEAKER_RE.match(text) if not speaker else None
+        inline = _INLINE_SPEAKER_RE.match(text) if allow_inline_speaker and not speaker else None
         if inline and inline["name"] not in _NAME_IGNORE:
             speaker = inline["name"]
             speaker_source = "inline"

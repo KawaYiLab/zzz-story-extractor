@@ -6,6 +6,8 @@ BinaryDataReader.cs (Apache-2.0). This reads data, never instantiates types.
 
 from __future__ import annotations
 
+import base64
+import binascii
 import struct
 from dataclasses import dataclass, field
 
@@ -163,6 +165,18 @@ def perform_entries(raw: bytes) -> tuple[str, list[Entry]]:
     except UnicodeDecodeError as exc:
         raise OdinError("invalid object name") from exc
     format_id, size = struct.unpack_from("<ii", raw, offset)
+    if format_id == 0 and size == 0 and offset + 16 <= len(raw):
+        # In 1.0 and 1.1 the byte array and reference list are empty.
+        # The next length-prefixed string contains the same Odin stream.
+        refs, length = struct.unpack_from("<ii", raw, offset + 8)
+        start = offset + 16
+        if refs != 0 or length <= 0 or start + length > len(raw):
+            raise OdinError("invalid legacy serializationData header")
+        try:
+            payload = base64.b64decode(raw[start:start + length], validate=True)
+        except binascii.Error as exc:
+            raise OdinError("invalid legacy serializationData string") from exc
+        return name, read_entries(payload)
     if format_id != 0 or size <= 0 or offset + 8 + size > len(raw):
         raise OdinError("not a binary serializationData payload")
     return name, read_entries(raw[offset + 8:offset + 8 + size])

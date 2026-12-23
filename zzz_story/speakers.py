@@ -21,7 +21,7 @@ from .catalog import (
 from .clean import clean_text
 from .content import EXTRA_DOMAINS, classify_key
 from .fetch import read_game_version, read_json, sha256_file
-from .filecfg import field_value, table_rows
+from .filecfg import AvatarFields, TipFields, field_value, table_rows
 from .partner_dialogue import PARTNER_DIALOGUE_PREFIXES
 from .perform import scan_perform_blocks
 from .perform_graph import configured_routes, graph_links, link_unused_copies
@@ -47,6 +47,7 @@ _OTHER_VOICE_SOURCE = re.compile(
 )
 _CHAPTER_NORMALIZE = re.compile(r"chapter0*(\d+)", re.IGNORECASE)
 _NAME_CLEAN = re.compile(r"[\s\-_·.&/（）()\[\]【】「」:：,，]+")
+_DISPLAY_KEY = re.compile(r"_Name\d*$", re.IGNORECASE)
 _CJK = re.compile(r"[\u4e00-\u9fff]")
 _NAME_KEYS = (
     "Partner_Name",
@@ -60,7 +61,7 @@ _NAME_KEYS = (
 )
 _GENERIC_NAMES = {
     "黑色", "白色", "红色", "蓝色", "绿色", "黄色", "紫色", "灰色", "选项", "旁白",
-    "男性", "女性", "未知", "无", "其他", "全部", "搜索", "确认", "取消",
+    "男性", "女性", "未知", "无", "其他", "全部", "搜索", "确认", "取消", "名称",
 }
 _MANUAL_ALIASES = {
     "fairy": "Fairy",
@@ -110,14 +111,14 @@ def load_alias_map(text_map, en_map: dict[str, str], avatar_payload) -> dict[str
     aliases: dict[str, str] = {}
     for row in table_rows(avatar_payload):
         display = (
-            text_map.get(str(field_value(row, "HAKHHHCAENA", "")))
-            or text_map.get(str(field_value(row, "JGHFBBCBBBA", "")))
-            or field_value(row, "ABBKMFEEJNJ")
+            text_map.get(str(field_value(row, AvatarFields.NAME_KEY, "")))
+            or text_map.get(str(field_value(row, AvatarFields.FULL_NAME_KEY, "")))
+            or field_value(row, AvatarFields.ALIAS)
             or ""
         )
         if not display or not _CJK.search(display):
             continue
-        banks = field_value(row, "NBEKFBKGEPP", "")
+        banks = field_value(row, AvatarFields.VOICE_BANKS, "")
         if isinstance(banks, str):
             for match in _ALIAS_IN_BANKS.finditer(banks):
                 alias = match.group(1)
@@ -126,7 +127,7 @@ def load_alias_map(text_map, en_map: dict[str, str], avatar_payload) -> dict[str
                 key = normalize_name(alias)
                 if key not in aliases or not _CJK.search(aliases[key]):
                     aliases[key] = display
-        for key in ("FEKFJBFGANO", "ABBKMFEEJNJ"):
+        for key in (AvatarFields.CODE, AvatarFields.ALIAS):
             value = field_value(row, key)
             if isinstance(value, str) and value:
                 normalized = normalize_name(value)
@@ -173,6 +174,10 @@ def resolve_alias(alias: str, aliases: dict[str, str]) -> str | None:
         return None
     if normalized in aliases:
         return aliases[normalized]
+    # A missing display key such as Chat_ChapterTGS_28_Name1 must
+    # never resolve via a substring like the UI field Weapon_Sort_Name.
+    if _DISPLAY_KEY.search(alias):
+        return None
 
     for prefix in _ALIAS_PREFIXES:
         if normalized.startswith(prefix) and len(normalized) > len(prefix):
@@ -333,18 +338,18 @@ def ongoing_tips_speakers(
         return {}
     payload = (json_loader or read_json)(path)
     for row in table_rows(payload):
-        text_key = field_value(row, "FGAHJLHNEDB")
+        text_key = field_value(row, TipFields.TEXT_KEY)
         if not isinstance(text_key, str):
             continue
         # TextMap membership avoids assigning a missing source. Support the
         # old test map protocol as well as the normal TextMap dictionary.
         if hasattr(text_map, "__contains__") and text_key not in text_map:
             continue
-        name = text_map.get(str(field_value(row, "BLOGJEGIBOH") or ""))
+        name = text_map.get(str(field_value(row, TipFields.NAME_KEY) or ""))
         if name and name not in _GENERIC_NAMES and name not in _TIPS_NAME_IGNORE:
             candidates.setdefault(text_key, set()).add((name, None))
             continue
-        voices = [field_value(row, field) for field in ("CIBKAFBOGCI", "PFOBGIIIICG")]
+        voices = [field_value(row, field) for field in (TipFields.WISE_VOICE, TipFields.BELLE_VOICE)]
         resolved = []
         for voice in (voices[0] or voices[1], voices[1] or voices[0]):
             match = _TIPS_VOICE_RE.match(voice) if isinstance(voice, str) else None
@@ -381,8 +386,8 @@ def ongoing_voice_names(data_paths: dict[str, Path], text_map, protagonist: str 
     payload = (json_loader or read_json)(path)
     candidates = {}
     for row in table_rows(payload):
-        text_key = field_value(row, "FGAHJLHNEDB")
-        name_key = field_value(row, "BLOGJEGIBOH")
+        text_key = field_value(row, TipFields.TEXT_KEY)
+        name_key = field_value(row, TipFields.NAME_KEY)
         if not isinstance(text_key, str) or not isinstance(name_key, str):
             continue
         if hasattr(text_map, "__contains__") and text_key not in text_map:
@@ -391,7 +396,7 @@ def ongoing_voice_names(data_paths: dict[str, Path], text_map, protagonist: str 
         if not name or name in _GENERIC_NAMES or name in _TIPS_NAME_IGNORE:
             continue
         # Preserve the displayed identity for the selected protagonist route.
-        male, female = field_value(row, "CIBKAFBOGCI"), field_value(row, "PFOBGIIIICG")
+        male, female = field_value(row, TipFields.WISE_VOICE), field_value(row, TipFields.BELLE_VOICE)
         for voice, side in dict.fromkeys(((male or female, "M"), (female or male, "F"))):
             if protagonist and side != protagonist:
                 continue
@@ -400,7 +405,7 @@ def ongoing_voice_names(data_paths: dict[str, Path], text_map, protagonist: str 
             display = name if not protagonist and (not male or not female or male == female) else clean_text(name, side).text
             evidence = {"source": "FileCfg/OngoingTipsConfigTemplateTb.json",
                         "source_key": text_key, "name_key": name_key, "name": display,
-                        "row_id": field_value(row, "IDGNMKGGEGK")}
+                        "row_id": field_value(row, TipFields.ID)}
             entries = candidates.setdefault(voice, [])
             if not entries or entries[-1] != evidence:
                 entries.append(evidence)
@@ -790,6 +795,14 @@ def _index_from_speakers(
         else:
             key_info[key] = peers[0][1]
     stats.mapped_keys = len(key_info)
+    # A live story node can name a key outside the generic text grammar.
+    # Keep only exact, resource-backed records after normal matching so a
+    # spelling alias cannot steal a previously indexed speaker.
+    for text_id, info in speakers.items():
+        if text_id not in text_keys and info.perform and text_id.startswith((
+                "GalGame_", "Galgame_", "DefaultChat_", "Subway_", "MainChat_StoreNPC_", "Quest_Transition_",
+                "Chat_SceneObject", "LoadingQuest")):
+            key_info[text_id] = info
     return SpeakerIndex(key_info, stats, options)
 
 

@@ -233,13 +233,13 @@ def infer_companion_names(
     avatar_base_data=None,
 ) -> dict[str, EventName]:
     """Resolve Chinese display names for companion story tags."""
-    from .filecfg import field_value, table_rows
+    from .filecfg import AvatarFields, field_value, table_rows
 
     titles = _titles(text_map)
     code_to_agent: dict[str, str] = dict(_COMPANION_AGENT_ALIASES)
     for entry in table_rows(avatar_base_data or [], allow_other_wrapper=True):
-        code = str(field_value(entry, "FEKFJBFGANO") or "")
-        name = _clean_title(text_map.get(str(field_value(entry, "HAKHHHCAENA") or ""), ""))
+        code = str(field_value(entry, AvatarFields.CODE) or "")
+        name = _clean_title(text_map.get(str(field_value(entry, AvatarFields.NAME_KEY) or ""), ""))
         if code and name:
             code_to_agent.setdefault(re.sub(r"[^a-z0-9]", "", code.lower()), name)
 

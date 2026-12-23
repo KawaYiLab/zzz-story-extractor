@@ -1,0 +1,15 @@
+[
+ {"chapter": "Chapter110", "scene": "00", "title": "前情回顾：第一季", "note": "把第一季讲过的事重述一遍，其中多句能在第一季第二章、第二章间章和第五章的原文里找到。说的是第一季，不是第二季第一章的新剧情。"},
+ {"chapter": "Chapter160", "scene": "C260_EP000", "title": "前情回顾：第二季 第一章到第五章", "note": "把第二季前五章讲过的事重述一遍，其中多句能在第二季第一章、第三章和第五章的原文里找到。说的是更早的剧情，不是第六章的新剧情。"},
+ {"chapter": "Chapter210", "scene": "C300_EP000", "title": "前情回顾：第二季 尾音 上、下", "note": "把「空洞英雄」比赛和之后追踪拉米尔的事重述一遍，其中多句能在第二季尾音上、下的原文里找到。说的是第二季结尾，不是第三季第一章的新剧情。"},
+ {"chapter": "Chapter250", "scene": "C340_EP000", "title": "前情回顾：第三季 第一章到第四章", "note": "把罗斯凯利法的前四章重述一遍，其中多句能在第三季第一章到第四章的原文里找到。说的是更早的剧情，不是第五章的新剧情。"},
+ {"chapter": "Chapter05", "scene": "09.1", "title": "角色短评", "note": "以各个角色的名义写的一句话短评，不是剧情对白，也没有先后。"},
+ {"chapter": "Chapter120", "scene": "10", "group": "activity.EndlessSummer"},
+ {"chapter": "Chapter120", "scene": "11", "group": "activity.EndlessSummer"},
+ {"chapter": "Chapter170", "scene": "C270_EP110", "group": "activity.ActivityLivehouse"},
+ {"chapter": "Chapter180", "scene": "C280_EP100", "group": "activity.HotPot"},
+ {"chapter": "Chapter220", "scene": "C310_EP100", "group": "activity.SummerTideTreasure"},
+ {"chapter": "Chapter250", "scene": "C340_EP100", "group": "activity.HSRTactics"},
+ {"chapter": "Chapter250", "scene": "C340_EP110", "group": "activity.HSRTactics"},
+ {"chapter": "Chapter250", "scene": "C340_EP115", "group": "activity.HSRTactics"}
+]

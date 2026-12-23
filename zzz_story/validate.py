@@ -18,7 +18,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .chapters import chapter_info
+from .domains.quest_steps import verify_quest_documents
+from .fetch import sha256_file
+from .manifest import read_manifest
 from .narrative import reviewed_outline
+from .playback.storage import ALL_FILES, SCHEMA, index_files, read_playback
+from .playback.verification import verify_playback
+from .story.index import QUEST_INDEX, SCENE_INDEX
+from .story.verification import verify_index
 
 
 @dataclass(frozen=True)
@@ -124,8 +131,45 @@ def validate_records(records: list[dict], supplements: list[dict] | None = None,
     return issues
 
 
+def validate_narrative(out_dir: Path, metadata: dict, records: list[dict] | None = None,
+                       supplements: list[dict] | None = None, extras: list[dict] | None = None) -> None:
+    """Check the serialized index before publication. Legacy format-1 packages remain valid."""
+    if not isinstance(metadata, dict):
+        raise ValueError("语料清单应为 JSON 对象")
+    if metadata.get("pipeline_version") != 2 and "narrative" not in metadata:
+        return
+    lore = out_dir / "lore"
+    for path in (lore / QUEST_INDEX, lore / SCENE_INDEX):
+        if not path.is_file():
+            raise ValueError(f"缺少剧情索引 {path.name}")
+    try:
+        if records is None:
+            records = _read_jsonl(out_dir / "story.jsonl")
+        quests = _read_jsonl(lore / QUEST_INDEX)
+        graph = verify_index(records, quests, _read_jsonl(lore / SCENE_INDEX), metadata["narrative"])
+        verify_quest_documents(graph, quests, _iter_jsonl(lore / "documents.jsonl"), metadata["counts"]["lore"])
+        playback = metadata.get("playback")
+        if playback is None or playback.get("status") == "unavailable":
+            if playback is not None and (playback.get("schema_version") != SCHEMA or not playback.get("reason")):
+                raise ValueError("缺少播放索引状态说明")
+            if any((lore / path).exists() for path in ALL_FILES.values()):
+                raise ValueError("播放索引与清单状态不符")
+        else:
+            for name, path in index_files(playback).items():
+                if not (lore / path).is_file():
+                    raise ValueError(f"缺少播放索引 {path}")
+                if sha256_file(lore / path) != playback["sha256"].get(name):
+                    raise ValueError(f"播放索引文件与清单不符 {path}")
+            index = read_playback(lambda path: _iter_jsonl(out_dir / path), playback, input_files=metadata.get("files", {}))
+            verify_playback(index, graph, records,
+                            supplements if supplements is not None else _read_jsonl(out_dir / "supplement.jsonl"),
+                            extras if extras is not None else _read_jsonl(out_dir / "extra.jsonl"), playback)
+    except (KeyError, TypeError, AttributeError, IndexError) as exc:
+        raise ValueError(f"剧情索引字段无效：{exc}") from exc
+
+
 def validate_output(out_dir: Path) -> list[Issue]:
-    """Validate a directory produced by ``zzz-story extract``."""
+    """Validate an extraction directory, including optional narrative indexes."""
     out_dir = Path(out_dir)
     story = out_dir / "story.jsonl"
     if not story.exists():
@@ -135,11 +179,25 @@ def validate_output(out_dir: Path) -> list[Issue]:
     supplements = _read_jsonl(out_dir / "supplement.jsonl")
     extras = _read_jsonl(out_dir / "extra.jsonl")
     discarded = _read_jsonl(out_dir / "discarded.jsonl") + _read_jsonl(out_dir / "extra-discarded.jsonl")
-    return validate_records(records, supplements, extras, discarded)
+    issues = validate_records(records, supplements, extras, discarded)
+    manifest = out_dir / "manifest.json"
+    if manifest.is_file():
+        try:
+            metadata = read_manifest(out_dir)
+            validate_narrative(out_dir, metadata, records, supplements, extras)
+        except (OSError, ValueError) as exc:
+            issues.append(Issue("error", "invalid-narrative-index", f"清单或剧情索引校验失败：{exc}"))
+    return issues
 
 
 def _read_jsonl(path: Path) -> list[dict]:
+    return list(_iter_jsonl(path))
+
+
+def _iter_jsonl(path: Path):
     if not path.exists():
-        return []
+        return
     with path.open(encoding="utf-8") as handle:
-        return [json.loads(line) for line in handle if line.strip()]
+        for line in handle:
+            if line.strip():
+                yield json.loads(line)

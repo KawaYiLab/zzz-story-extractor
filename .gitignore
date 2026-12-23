@@ -7,6 +7,8 @@ __pycache__/
 *.pyc
 *.egg-info/
 build/
+/scratch_tmp/
+/docs/
 dist/
 *.log
 *.tmp

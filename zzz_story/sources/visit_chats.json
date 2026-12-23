@@ -1,0 +1,74 @@
+{
+  "sources": {
+    "revision": "21075041",
+    "files": {
+      "FileCfg/PerformTemplateTb.json": "0d1166c121cc2a6d8ae8239ac8051e92619d613b153d79bf49f75c2d1c69acfc",
+      "FileCfg/AvatarBaseTemplateTb.json": "05004e2655b3622ce3e839341fa7496b244895972fe4375418eb5032da228434",
+      "TextMap/TextMapTemplateTb.json": "a3109b3465539a0de310792d19f1a66c0488417897a53fe3ad47f2428ec91a18",
+      "TextMap/TextMapOverwriteTemplateTb.json": "89c8b0f41ac6f110e4be55979c40e435c1f2555f5fe40eb735d7a7defb39f1d3"
+    },
+    "tables": {
+      "MainCityQuest": "81203ba452dc524177161b3812677ce69a3a74becf1a7f6ae5f0c1ae370ef43b",
+      "MainCityObject": "ff3998382d2a08feea2a5cf0207a604263f759971a9ffd2b62f34284fc3b9657",
+      "MainCityObjectState": "54e7176db178efffd5d566f16f9ca2c86d39f6b4d67fe6e5f31694d650c44dbe",
+      "QuestConfig": "8f4d76c93561a7c9d022ca51ea0dbff1e939d728222a2f017ab75aa7b3f38de7",
+      "PartnerEventConfig": "5542c60908402876cfeb18d99e0621e2798d6c6846f3c17740edb5b1187fa9d7",
+      "PartnerConfig": "e4045af7d2e088506262d80dbcd6d7b90fbb595f88fdeeadf211091714998a38",
+      "NPCSub": "418fc16ac53064bc02d023564f70ce9aa2c19b8b42682b38c509698f9be43af2",
+      "Perform": "5ce3c20ef6ad3cd76b1f49c10e4635ecc92913c29406ec267c78db204feadebd",
+      "LoadingPageTips": "20cc946f3d1b3ab972a24a0cc286e0566a7f3c98e03cde24c63aecaeab8d8230",
+      "TransitionConfig": "36d3a08dd1935f67e4c12c7457d094ad358423d50ae2919cf8532524e010e9b8"
+    }
+  },
+  "targets": {
+    "10050014": {
+      "position": "Street_PartnerTalk_Anbi_2_3_2_0_1",
+      "pose": 101151,
+      "prop": "Hamburger:true",
+      "parameters": [["Int_MainCityState","1","1"],["Int_MainCityAnimParam","1","0"]],
+      "objective": [7,"0:1|0:2|0:3",1,[1]],
+      "description": "c57dd222eda09019209bc0fa313490528a533b2ff107cec6a1c7b2ef73216511",
+      "target": "b4e1f5ce6f86175d9a48b7059b28eb95449dcbd8ec923acc75690542c47b6753"
+    },
+    "10050063": {
+      "position": "Street_PartnerTalk_Anbi_2_3_2_0_2",
+      "pose": 101101,
+      "prop": "",
+      "parameters": [["Int_MainCityState","1","0"],["Int_MainCityAnimParam","1","0"]],
+      "objective": [7,"0:1|0:2|0:3|0:4",1,[1]],
+      "description": "4d016879e28a66cb8f617c2fc906b80f4f60b55776481b27ad43fa9fa6ebf523",
+      "target": "c2e9190c19a295ac6b3f3ace58dc5d558a313dd9336f8ac80a4e9a41e74b6c53"
+    },
+    "10050020": {
+      "position": "Street_PartnerTalk_Anbi_19",
+      "pose": 101103,
+      "prop": "",
+      "parameters": [["Int_MainCityState","1","0"],["Int_MainCityAnimParam","1","2"]],
+      "objective": [7,"0:1|0:2|0:3|0:4",1,[1]],
+      "description": "1891665218080db6e8791e7b4fe45b028abe736fe37495080a3aa59c3c82980f",
+      "target": "21759cac6fea130ac3731a1b9491c6163ac2dc348c96203481c21377312d661e"
+    }
+  },
+  "groups": {
+    "PartnerTalkChat_Chapter1000_0019": {
+      "actor": "PartnerTalkChat_Chapter1000_0019_Name01",
+      "text": "f357af1439b391c92859aa2a93fed180bfe60c6cfb761b96fb4d0edf6666f3d9",
+      "scripts": [{"perform":30040039,"asset":"Data/ScriptConfig/Perform/Data/Chat/PartnerTalk/PartnerTalkChat_Chapter1000_0019.asset","block":2023243699,"cab":"CAB-1887935dc3a358768af9259da76f9272","object":4535943937133338294,"block_xxh64":"8045647742381866931","sha256":"adb5f4754f1819794e645845511e79b10c3b37fe69f06edbec43d0becd6ebef7","look":[0,1,900118],"entries":[[0,0]],"trust":[[2,0,101011]],"exit":[2,2,50020],"sections":[[{"say":[]},{"say":[]},{"say":["PartnerTalkChat_Chapter1000_0019_01"]},{"say":["PartnerTalkChat_Chapter1000_0019_02"]},{"options":[["PartnerTalkChat_Chapter1000_0019_03",[1,0]],["PartnerTalkChat_Chapter1000_0019_04",[3,0]]]}],[{"say":["PartnerTalkChat_Chapter1000_0019_05"]},{"say":["PartnerTalkChat_Chapter1000_0019_06"]},{"options":[["PartnerTalkChat_Chapter1000_0019_09",[2,0]],["PartnerTalkChat_Chapter1000_0019_10",[2,0]]]}],[{"say":[]},{"say":["PartnerTalkChat_Chapter1000_0019_11"]},{"say":[]}],[{"say":["PartnerTalkChat_Chapter1000_0019_07"]},{"say":["PartnerTalkChat_Chapter1000_0019_08"]},{"jump":[1,2]}]],"occurrences":"cbf65de9bec0e7b5fe50f24712cd740b76dbf8813156fb549f8bcb026a17f25c"}]
+    },
+    "PartnerTalkChat_Chapter1000_0020": {
+      "actor": "PartnerTalkChat_Chapter1000_0020_Name01",
+      "text": "e66bacdbad36d60a576926a63a4b44521906911ceb78a0133d9125d0dbd83fc5",
+      "scripts": [{"perform":30040040,"asset":"Data/ScriptConfig/Perform/Data/Chat/PartnerTalk/PartnerTalkChat_Chapter1000_0020.asset","block":2023243699,"cab":"CAB-c8817159095eaf87b207cbfad7ce1886","object":-4852517679889165056,"block_xxh64":"8045647742381866931","sha256":"a9de09db6fdbf3d5f35ed61e0b8e23093ed40fd82c6f1e7038cf77b4c748640f","look":[0,1,900118],"entries":[[0,0]],"trust":[],"exit":null,"sections":[[{"say":[]},{"say":[]},{"say":["PartnerTalkChat_Chapter1000_0020_01"]}]],"occurrences":"32c44f3e16c7e0bcf43a47787ac6c569689f2576cd086ae62b294866f6687129"}]
+    },
+    "PartnerTalkChat_PartnerCat_0519": {
+      "actor": "Avatar_Female_Size02_Anbi",
+      "text": "307f16b40681450bf518731c7b39319d19ced95bd0110dd9884292727ab644bd",
+      "scripts": [{"perform":30040519,"asset":"Data/ScriptConfig/Perform/Data/Chat/PartnerTalk/PartnerTalkChat_PartnerCat_0519.asset","block":2023243699,"cab":"CAB-66d7e96cec8cf137502d34a48d8fd744","object":-700368226294200647,"block_xxh64":"8045647742381866931","sha256":"11e8b63a717abc4de5dd867275fce4bb93f390244c67ee0c68bf1d96f9676717","look":[0,1,900153],"entries":[[0,0],[0,2]],"trust":[],"exit":null,"sections":[[{"say":[]},{"say":[]},{"say":[]},{"say":["PartnerTalkChat_PartnerCat_0519_02"]},{"options":[["PartnerTalkChat_PartnerCat_0519_03",[1,0]]]}],[{"say":["PartnerTalkChat_PartnerCat_0519_04"]},{"say":["PartnerTalkChat_PartnerCat_0519_05"]},{"say":["PartnerTalkChat_PartnerCat_0519_06"]},{"options":[["PartnerTalkChat_PartnerCat_0519_07",[2,0]],["PartnerTalkChat_PartnerCat_0519_08",[3,0]]]}],[{"say":["PartnerTalkChat_PartnerCat_0519_09"]}],[{"say":["PartnerTalkChat_PartnerCat_0519_10"]},{"jump":[2,1]}]],"occurrences":"df2da4d13105df0209b009b2f47647254909e13892c620bcad61f334eadd8f5c"}]
+    },
+    "PartnerTalkChat_Chapter1000_0050": {
+      "actor": "PartnerTalkChat_Chapter1000_0050_Name01",
+      "text": "0a2f7b9cb4edabfbf974770a703591fbd4ddf6c4fbb01c00dbfcab86d25f06ac",
+      "scripts": [{"perform":30040050,"asset":"Data/ScriptConfig/Perform/Data/Chat/PartnerTalk/PartnerTalkChat_Chapter1000_0050.asset","block":2023243699,"cab":"CAB-161f172aa7f9c360bd5ee4672f382203","object":-6947706832706279046,"block_xxh64":"8045647742381866931","sha256":"37c51c7af1d7cab34b2b7359e6f55045ef7d173f11a6c5fc97dbbe4956ad8d31","look":[0,1,900124],"entries":[[0,0]],"trust":[],"exit":null,"sections":[[{"say":[]},{"say":[]},{"say":["PartnerTalkChat_Chapter1000_0050_01"]}]],"occurrences":"9c12f9cbfd7b757d37f1741a2040257bf6cb605ae3d466ddea55b344fd0504f0"},{"perform":30040520,"asset":"Data/ScriptConfig/Perform/Data/Chat/PartnerTalk/PartnerTalkChat_Chapter1000_0520.asset","block":2023243699,"cab":"CAB-a1e4842c650700308a496632ff4382be","object":3048140571336157368,"block_xxh64":"8045647742381866931","sha256":"0fd0e62d5d49c032a3d8df294432028a67c15ec7ed255820f3d37281c17d055c","look":[0,1,900124],"entries":[[0,0]],"trust":[],"exit":null,"sections":[[{"say":[]},{"say":[]},{"say":["PartnerTalkChat_Chapter1000_0050_01"]}]],"occurrences":"9c12f9cbfd7b757d37f1741a2040257bf6cb605ae3d466ddea55b344fd0504f0"}]
+    }
+  }
+}
