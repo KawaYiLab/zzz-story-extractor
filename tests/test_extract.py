@@ -17,11 +17,41 @@ from zzz_story.extract import (
     extract,
 )
 from zzz_story.fetch import REQUIRED_FILES
+from zzz_story.sources.tables import performances
+from zzz_story.story.catalog import scene_text
 
 
 def _write(path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+
+def test_scene_title_is_scoped_by_chapter_family_and_exact_local_number():
+    rows = [
+        {"BEHBHMLCLPC": "GalGame_Chapter000_027.asset", "IINGKMLPOON": "Title_1"},
+        {"BEHBHMLCLPC": "GalGame_Chapter010_027.asset", "IINGKMLPOON": "Title_2"},
+        {"BEHBHMLCLPC": "GalGame_ChapterKoleda_01.asset", "IINGKMLPOON": "Title_3"},
+        {"BEHBHMLCLPC": "Main_GalGame_Chapter240_124000028.asset", "IINGKMLPOON": "Title_4"},
+        {"LGJCAHIEBBK": "GalGame_Chapter02_01F.asset", "IINGKMLPOON": "Title_5"},
+        {"BEHBHMLCLPC": "GalGame_Chapter02_New02.asset", "IINGKMLPOON": "Title_6"},
+        {"BCKKFAEFDPP": "GalGame_Chapter03_02.asset", "PMINKNAOFOO": "Title_1"},
+        {"BCKKFAEFDPP": "GalGame_Chapter03_02.asset", "PMINKNAOFOO": "Title_2"},
+    ]
+    tm = {"Title_1": "风暴预感", "Title_2": "重振旗鼓", "Title_3": "工程疑云",
+          "Title_4": "谎言", "Title_5": "收支问题", "Title_6": "龃龉", "Title_10000002": "初次会面"}
+    for order in (rows, list(reversed(rows))):
+        titles = scene_text(performances({"LKBLDNAAJBB": order}), tm)
+        assert titles.lookup("Chapter000", "GalGame", "027") == "风暴预感"
+        assert titles.lookup("Chapter010", "GalGame", "027") == "重振旗鼓"
+        assert titles.lookup("Chapter000", "GalGame", "27") is None
+        assert titles.lookup("Chapter000", "MainChat", "027") is None
+        assert titles.lookup("Chapter240", "Timeline", "01") is None
+        assert titles.lookup("Chapter240", "ChatPlus", "01") is None
+        assert titles.lookup("Chapter240", "GalGame", "124000028") == "谎言"
+        assert titles.lookup("Chapter02", "GalGame", "01") == "收支问题"
+        assert titles.lookup("Chapter02", "GalGame", "New02") == "龃龉"
+        assert titles.lookup("Chapter03", "GalGame", "02") is None
+        assert titles.lookup("Chapter00", "GalGame", "10000002") == "初次会面"
 
 
 def test_extract_3_4_chapter_with_filecfg_metadata(tmp_path):

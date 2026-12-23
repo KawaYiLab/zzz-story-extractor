@@ -1,3 +1,4 @@
+import base64
 import struct
 from types import SimpleNamespace
 
@@ -16,6 +17,7 @@ from zzz_story.perform_graph import (
     graph_from_raw,
     graph_links,
     graphs_from_cab,
+    has_story_sections,
     link_unused_copies,
 )
 from zzz_story.textmap import TextMap
@@ -109,6 +111,18 @@ def test_monobehaviour_payload_bounds():
     assert perform_entries(raw)[0] == "fixture"
     with pytest.raises(OdinError):
         perform_entries(raw[:-1])
+
+
+def test_old_city_chat_serialization_keeps_the_same_odin_graph():
+    raw = raw_fixture()
+    offset = 40  # aligned end of "fixture"
+    encoded = base64.b64encode(raw[offset + 8:])
+    legacy = raw[:offset] + struct.pack("<4i", 0, 0, 0, len(encoded)) + encoded
+    assert has_story_sections(legacy) and has_story_sections(raw)
+    assert graph_from_raw(legacy) == graph_from_raw(raw)
+    for broken in (legacy[:-1], legacy[:-1] + b"!", legacy[:offset + 8] + b"\1" + legacy[offset + 9:]):
+        with pytest.raises(OdinError):
+            perform_entries(broken)
 
 
 def test_gender_arms_require_explicit_condition_and_reunion():

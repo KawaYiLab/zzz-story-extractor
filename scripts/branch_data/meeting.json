@@ -1,0 +1,212 @@
+{
+  "sources": {
+    "revision": "21075041",
+    "files": {
+      "TextMap/TextMapTemplateTb.json": "a3109b3465539a0de310792d19f1a66c0488417897a53fe3ad47f2428ec91a18",
+      "TextMap/TextMapOverwriteTemplateTb.json": "89c8b0f41ac6f110e4be55979c40e435c1f2555f5fe40eb735d7a7defb39f1d3",
+      "FileCfg/PerformTemplateTb.json": "0d1166c121cc2a6d8ae8239ac8051e92619d613b153d79bf49f75c2d1c69acfc"
+    },
+    "tables": {
+      "Perform": "5ce3c20ef6ad3cd76b1f49c10e4635ecc92913c29406ec267c78db204feadebd",
+      "MainCityObject": "ff3998382d2a08feea2a5cf0207a604263f759971a9ffd2b62f34284fc3b9657",
+      "MainCityQuest": "81203ba452dc524177161b3812677ce69a3a74becf1a7f6ae5f0c1ae370ef43b"
+    }
+  },
+  "items": {
+    "perform:3019024": {
+      "id": "perform:3019024",
+      "kind": "Chat",
+      "type_id": 3,
+      "binding": "perform_occurrences",
+      "assets": {
+        "M": "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_24.asset",
+        "F": "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_24F.asset"
+      },
+      "registry_only": true,
+      "lines": ["EX_Chat_ChapterTGS_24_01","EX_Chat_ChapterTGS_24_02","EX_Chat_ChapterTGS_24_03","EX_Chat_ChapterTGS_24_04","EX_Chat_ChapterTGS_24_05","EX_Chat_ChapterTGS_24_06","EX_Chat_ChapterTGS_24_07","EX_Chat_ChapterTGS_24_08","EX_Chat_ChapterTGS_24_09","EX_Chat_ChapterTGS_24_10","EX_Chat_ChapterTGS_24_11"],
+      "dialogue": {
+        "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_24.asset": {
+          "block": 335937019,
+          "cab": "CAB-96e176aa4d4dbb1e90c7e774aadf5629",
+          "object": -3138637466656802766,
+          "block_xxh64": "9534788794289880571",
+          "sha256": "0838116d1a1acc2af15e37a06bcefc5a18a7479febbb78dc22a511584267c327",
+          "sections": [[{"say":[]},{"say":["Chat_ChapterTGS_24_01"]},{"options":[["Chat_ChapterTGS_24_03",[1,0]]]}],[{"say":["Chat_ChapterTGS_24_04"]},{"say":["Chat_ChapterTGS_24_05"]},{"options":[["Chat_ChapterTGS_24_06",[2,0]],["Chat_ChapterTGS_24_07",[2,0]]]}],[{"say":["Chat_ChapterTGS_24_08"]},{"say":["Chat_ChapterTGS_24_09"]},{"options":[["Chat_ChapterTGS_24_11",[-1,-1]]]}]],
+          "city_marks": [[0,0,"enter",2312],[0,1,"speaker",2312],[1,0,"speaker",2312],[1,1,"speaker",2312],[2,0,"speaker",2312],[2,1,"speaker",2312]],
+          "actor_key": "Chat_ChapterTGS_24_Name1",
+          "entry_slot": 0,
+          "speech_slot": 1,
+          "occurrences": "18d43405ea05e5b8104c561940b45efcace09924299e27c8a4c876112175e461"
+        },
+        "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_24F.asset": {
+          "block": 335937019,
+          "cab": "CAB-72c4f1b1f458722f3ecdf2dd58953796",
+          "object": -8752767135515268749,
+          "block_xxh64": "9534788794289880571",
+          "sha256": "ac90089cf21319a309adfad3a21e140d1b36b136716fde47dfc7fdfd4712c0cb",
+          "sections": [[{"say":[]},{"say":["Chat_ChapterTGS_24_02"]},{"options":[["Chat_ChapterTGS_24_03",[1,0]]]}],[{"say":["Chat_ChapterTGS_24_04"]},{"say":["Chat_ChapterTGS_24_05"]},{"options":[["Chat_ChapterTGS_24_06",[2,0]],["Chat_ChapterTGS_24_07",[2,0]]]}],[{"say":["Chat_ChapterTGS_24_08"]},{"say":["Chat_ChapterTGS_24_10"]},{"options":[["Chat_ChapterTGS_24_11",[-1,-1]]]}]],
+          "city_marks": [[0,0,"enter",2313],[0,1,"speaker",2313],[1,0,"speaker",2313],[1,1,"speaker",2313],[2,0,"speaker",2313],[2,1,"speaker",2313]],
+          "actor_key": "Chat_ChapterTGS_24_Name2",
+          "entry_slot": 0,
+          "speech_slot": 1,
+          "occurrences": "33ef47b2fc727dcf8a20661d939816c1dbe1da147fae10eb2023af628025b111"
+        }
+      }
+    },
+    "perform:3019025": {
+      "id": "perform:3019025",
+      "kind": "Chat",
+      "type_id": 3,
+      "binding": "perform_occurrences",
+      "assets": {
+        "M": "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_25.asset",
+        "F": "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_25F.asset"
+      },
+      "registry_only": true,
+      "lines": ["EX_Chat_ChapterTGS_25_01","EX_Chat_ChapterTGS_25_02","EX_Chat_ChapterTGS_25_03","EX_Chat_ChapterTGS_25_04","EX_Chat_ChapterTGS_25_05","EX_Chat_ChapterTGS_25_06","EX_Chat_ChapterTGS_25_07","EX_Chat_ChapterTGS_25_08","EX_Chat_ChapterTGS_25_09","EX_Chat_ChapterTGS_25_10"],
+      "dialogue": {
+        "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_25.asset": {
+          "block": 335937019,
+          "cab": "CAB-d60e73f44e87016bc7f7b20c288be1c7",
+          "object": -55178738370580286,
+          "block_xxh64": "9534788794289880571",
+          "sha256": "5196786ef9198b790a02ec0f9d52f7611e72fb3664b3271e763167f799803959",
+          "sections": [[{"say":[]},{"say":["Chat_ChapterTGS_25_01"]},{"options":[["Chat_ChapterTGS_25_03",[1,0]],["Chat_ChapterTGS_25_04",[2,0]]]}],[{"say":["Chat_ChapterTGS_25_05"]},{"say":["Chat_ChapterTGS_25_09"]},{"options":[["Chat_ChapterTGS_25_10",[-1,-1]]]}],[{"say":["Chat_ChapterTGS_25_07"]},{"say":["Chat_ChapterTGS_25_08"]},{"jump":[1,1]}]],
+          "city_marks": [[0,0,"enter",2312],[0,1,"speaker",2312],[1,0,"speaker",2312],[1,1,"speaker",2312],[2,0,"speaker",2312],[2,1,"speaker",2312]],
+          "actor_key": "Chat_ChapterTGS_25_Name1",
+          "entry_slot": 0,
+          "speech_slot": 1,
+          "occurrences": "62b79e52d43e194bd176a904cb8954e27f01d62b083ad0a1bc0b50fa50ac30b0"
+        },
+        "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_25F.asset": {
+          "block": 335937019,
+          "cab": "CAB-bde079544f6881e0c47dc987c45b7248",
+          "object": -1089044469094778977,
+          "block_xxh64": "9534788794289880571",
+          "sha256": "68c8cff5ac793e63306736e468ad43c077e108a3641c23f1a28a5d13abd55d73",
+          "sections": [[{"say":[]},{"say":["Chat_ChapterTGS_25_02"]},{"options":[["Chat_ChapterTGS_25_03",[1,0]],["Chat_ChapterTGS_25_04",[2,0]]]}],[{"say":["Chat_ChapterTGS_25_06"]},{"say":["Chat_ChapterTGS_25_09"]},{"options":[["Chat_ChapterTGS_25_10",[-1,-1]]]}],[{"say":["Chat_ChapterTGS_25_07"]},{"say":["Chat_ChapterTGS_25_08"]},{"jump":[1,1]}]],
+          "city_marks": [[0,0,"enter",2313],[0,1,"speaker",2313],[1,0,"speaker",2313],[1,1,"speaker",2313],[2,0,"speaker",2313],[2,1,"speaker",2313]],
+          "actor_key": "Chat_ChapterTGS_25_Name2",
+          "entry_slot": 0,
+          "speech_slot": 0,
+          "occurrences": "2388d0080fdd17ce746e68037602551c4825129b2f6ba106aef6c46ce7b491dd"
+        }
+      }
+    },
+    "perform:4019031": {
+      "id": "perform:4019031",
+      "kind": "Bubble",
+      "type_id": 4,
+      "binding": "perform_occurrences",
+      "assets": {
+        "M": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_31.asset",
+        "F": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_31.asset"
+      },
+      "registry_only": true,
+      "lines": ["EX_Bubble_ChapterTGS_31_01"],
+      "bubble": {
+        "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_31.asset": {
+          "block": 3199840165,
+          "cab": "CAB-0f3eb2a82ab4413420ab75bb411e889d",
+          "object": -4908037943935111739,
+          "block_xxh64": "12072848696513507237",
+          "sha256": "2befb28d654f44fcada28f08a9ff53b53f9f2d19b8e87f5961c02d2586c8bc50",
+          "cues": [["Bubble_ChapterTGS_31_01",0,3000]],
+          "occurrences": "616e265b42cee51bff46264c964b18a3a39dd56b3ace64ea4c5d44043eb3826a"
+        }
+      }
+    },
+    "perform:4019032": {
+      "id": "perform:4019032",
+      "kind": "Bubble",
+      "type_id": 4,
+      "binding": "perform_occurrences",
+      "assets": {
+        "M": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_32.asset",
+        "F": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_32.asset"
+      },
+      "registry_only": true,
+      "lines": ["EX_Bubble_ChapterTGS_32_01"],
+      "bubble": {
+        "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_32.asset": {
+          "block": 3199840165,
+          "cab": "CAB-863ff1a10195198be0c842f615005568",
+          "object": -3272869108704173610,
+          "block_xxh64": "12072848696513507237",
+          "sha256": "1df392f84ba69e89590cba25824907c1e46a05ed0fe24144ea8704aaf527306b",
+          "cues": [["Bubble_ChapterTGS_32_01",0,3000]],
+          "occurrences": "ad6926dd7d4acc7cd7343b5efb8cb231555587de0b5301455859fbcfbc7abe19"
+        }
+      }
+    },
+    "perform:4019034": {
+      "id": "perform:4019034",
+      "kind": "Bubble",
+      "type_id": 4,
+      "binding": "perform_occurrences",
+      "assets": {
+        "M": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_34.asset",
+        "F": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_34.asset"
+      },
+      "registry_only": true,
+      "lines": ["EX_Bubble_ChapterTGS_34_01"],
+      "untimed": {
+        "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_34.asset": {
+          "block": 3199840165,
+          "cab": "CAB-a9d4b232c0747cdfe43c4ccc3cfe89d8",
+          "object": 8721597203572814267,
+          "block_xxh64": "12072848696513507237",
+          "sha256": "08932c61e150e4e020ce6f5aba3801edb72e72c711ec32ee154e0957805ce9f9",
+          "raw_cue": ["Bubble_ChapterTGS_34_01",0,0],
+          "occurrences": "513dc67ce9459c0634dde81d8157a9b198889eb006ffeaa8d95f96a006181e62"
+        }
+      }
+    },
+    "perform:4019035": {
+      "id": "perform:4019035",
+      "kind": "Bubble",
+      "type_id": 4,
+      "binding": "perform_occurrences",
+      "assets": {
+        "M": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_35.asset",
+        "F": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_35.asset"
+      },
+      "registry_only": true,
+      "lines": ["EX_Bubble_ChapterTGS_35_01"],
+      "bubble": {
+        "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_35.asset": {
+          "block": 3199840165,
+          "cab": "CAB-efc948df67028124b776732301a66f8a",
+          "object": 7074279281668318843,
+          "block_xxh64": "12072848696513507237",
+          "sha256": "3a5040f7dcc257e027e97016d4c38797e2a1233dda88f04604b35e486cec984d",
+          "cues": [["Bubble_ChapterTGS_35_01",0,3000]],
+          "occurrences": "27a158fd175407f9fb129be6f165a2bf177b8353346e07891a9211ff851f09bb"
+        }
+      }
+    },
+    "perform:4019023": {
+      "id": "perform:4019023",
+      "kind": "Bubble",
+      "type_id": 4,
+      "binding": "perform_occurrences",
+      "assets": {
+        "M": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_23.asset",
+        "F": "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_23.asset"
+      },
+      "registry_only": true,
+      "lines": ["EX_Bubble_ChapterTGS_23_01"],
+      "bubble": {
+        "Data/ScriptConfig/Perform/Data/Bubble/ChapterTGS/Bubble_ChapterTGS_23.asset": {
+          "block": 3199840165,
+          "cab": "CAB-422c5efe7e6c2648d5cacaeed265acb5",
+          "object": 3593473787863982587,
+          "block_xxh64": "12072848696513507237",
+          "sha256": "b962a3e8f67ee19b68ea528ade4fce07f25ee0ef10315b481a6d994ecaa72b95",
+          "cues": [["Bubble_ChapterTGS_23_01",0,3000]],
+          "occurrences": "4f3ca4cc7cd7d028cfe53f0087ce61ca7a03c770c0a9efb2b6b180d83cd8f978"
+        }
+      }
+    }
+  }
+}

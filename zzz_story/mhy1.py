@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from lz4 import block as lz4
 
 from .constants import MHY_KEY, MHY_MUL, MHY_SBOX, MHY_SHIFT_ROW, RC4_STATE
 
@@ -136,6 +137,19 @@ def oodle_decompress(data: bytes, raw_size: int) -> bytes:
     return ooz.decompress(data, raw_size)
 
 
+def _lz4_block(data: bytes, size: int) -> bytes:
+    # Raw LZ4 has no size header. A length extension byte adds at most 255.
+    if not 0 < size <= min(255 * len(data), 0x7FFFFFFF):
+        raise MhyError("invalid mhy1 LZ4 size")
+    try:
+        result = lz4.decompress(data, uncompressed_size=size)
+    except lz4.LZ4BlockError as exc:
+        raise MhyError("invalid mhy1 LZ4 block") from exc
+    if len(result) != size:
+        raise MhyError("mhy1 LZ4 size mismatch")
+    return result
+
+
 def unpack_mhy_named_file(file: bytes, start: int) -> tuple[list[tuple[str, bytes]], int]:
     if file[start:start + 4] != b"mhy1":
         raise MhyError(f"invalid mhy1 signature at {start}")
@@ -151,9 +165,10 @@ def unpack_mhy_named_file(file: bytes, start: int) -> tuple[list[tuple[str, byte
     info = MhyReader(bytes(encrypted_info[48:]))
     raw_info_size = info.uint()
     compressed_info = info.bytes(len(info.data) - info.offset)
-    if not compressed_info or compressed_info[0] != 0x8C:
-        raise MhyError("mhy1 metadata is not Oodle-compressed")
-    raw_info = MhyReader(oodle_decompress(compressed_info, raw_info_size))
+    # 1.x used raw LZ4 for both the directory and its chunks. Select once
+    # per container, since a content chunk can begin with any literal byte.
+    decompress = oodle_decompress if compressed_info.startswith(b"\x8c") else _lz4_block
+    raw_info = MhyReader(decompress(compressed_info, raw_info_size))
 
     node_count = raw_info.int()
     nodes: list[MhyNode] = []
@@ -167,19 +182,20 @@ def unpack_mhy_named_file(file: bytes, start: int) -> tuple[list[tuple[str, byte
     for _ in range(block_count):
         blocks.append((raw_info.int(), raw_info.uint()))
 
+    if node_count < 0 or block_count < 0 or any(size < 28 for size, _ in blocks):
+        raise MhyError("invalid mhy1 directory")
     raw_size = sum(raw for _, raw in blocks)
-    contents = bytearray(raw_size)
+    if any(node.offset < 0 or node.offset + node.size > raw_size for node in nodes):
+        raise MhyError("mhy1 file outside content")
+    contents = bytearray()
     source_offset = info_end
-    target_offset = 0
     for compressed, raw in blocks:
         if source_offset + compressed > len(file):
             raise MhyError("truncated mhy1 content block")
         encrypted = bytearray(file[source_offset:source_offset + compressed])
         descramble(encrypted, 8)
-        raw_data = oodle_decompress(bytes(encrypted[28:]), raw)
-        contents[target_offset:target_offset + raw] = raw_data
+        contents.extend(decompress(bytes(encrypted[28:]), raw))
         source_offset += compressed
-        target_offset += raw
 
     files = [
         (node.path, bytes(contents[node.offset:node.offset + node.size]))

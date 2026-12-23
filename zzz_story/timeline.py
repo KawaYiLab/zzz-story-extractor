@@ -15,7 +15,7 @@ from .catalog import (
     resource_manifest,
 )
 from .clean import clean_text
-from .filecfg import field_value, table_rows
+from .filecfg import CommonFields, PerformFields, field_value, table_rows
 from .mhy1 import extract_mhy_files
 from .perform import utf16_ascii_strings
 
@@ -93,7 +93,7 @@ def clips_from_cab(cab: bytes) -> list[TimelineClip]:
 def timeline_asset_paths(perform: object, files) -> set[str]:
     names: set[str] = set()
     for row in table_rows(perform):
-        for field in ("BCKKFAEFDPP", "LGJCAHIEBBK"):
+        for field in (PerformFields.WISE_ASSET, PerformFields.BELLE_ASSET):
             value = field_value(row, field)
             if isinstance(value, str) and value.startswith("TL_") and "ChatPlus" in value:
                 names.add(value)
@@ -161,10 +161,10 @@ def link_main_copies(clips: list[TimelineClip], text_map, perform: object) -> di
 
     routes: dict[tuple[str, str], set[str]] = {}
     for row in table_rows(perform):
-        for field, side in (("BCKKFAEFDPP", "M"), ("LGJCAHIEBBK", "F")):
+        for field, side in ((PerformFields.WISE_ASSET, "M"), (PerformFields.BELLE_ASSET, "F")):
             name = field_value(row, field)
             if isinstance(name, str):
-                routes.setdefault((str(field_value(row, "PFOAJKNPCHL")), name), set()).add(side)
+                routes.setdefault((str(field_value(row, CommonFields.ID)), name), set()).add(side)
     groups: dict[tuple[str, str, str], list[TimelineClip]] = {}
     for clip in clips:
         voice = VOICE_RE.fullmatch(clip.voice_key)

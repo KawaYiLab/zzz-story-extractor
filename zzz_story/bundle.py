@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 from typing import TextIO
 
+from .manifest import DIAGNOSTICS, package_metadata, read_manifest
+from .validate import validate_narrative
+
 MAX_UPLOAD_BYTES = 256 * 1024 * 1024
 MAX_BUNDLE_BYTES = 2 * 1024 * 1024 * 1024
 _AGENT_AUDIT = "agents/dialogue-audit.jsonl"
@@ -21,10 +24,16 @@ def _write_member(output: TextIO, path: Path) -> None:
 
 
 def write_bundle(corpus: Path, destination: Path) -> None:
+    manifest = read_manifest(corpus)
+    validate_narrative(corpus, manifest)
+    compact, diagnostics = package_metadata(manifest)
+    if diagnostics is not None and (corpus / "lore" / DIAGNOSTICS).exists():
+        if (corpus / "lore" / DIAGNOSTICS).read_bytes() != diagnostics.encode():
+            raise ValueError("已有播放诊断文件与待写内容不符")
+        diagnostics = None
     with gzip.open(destination, "wt", encoding="utf-8", newline="\n", compresslevel=6) as out:
         out.write('{"format":1,"manifest":')
-        with (corpus / "manifest.json").open(encoding="utf-8") as manifest:
-            json.dump(json.load(manifest), out, ensure_ascii=False, separators=(",", ":"))
+        json.dump(compact, out, ensure_ascii=False, separators=(",", ":"))
         for name in ("story", "supplement", "extra"):
             out.write(f',"{name}":')
             path = corpus / f"{name}.jsonl"
@@ -46,6 +55,11 @@ def write_bundle(corpus: Path, destination: Path) -> None:
             out.write(json.dumps(name, ensure_ascii=False))
             out.write(":")
             _write_member(out, path)
+        if diagnostics is not None:
+            if members:
+                out.write(",")
+            out.write(json.dumps(DIAGNOSTICS) + ":")
+            json.dump(diagnostics, out, ensure_ascii=False)
         out.write("}}")
         out.flush()
         if out.buffer.tell() > MAX_BUNDLE_BYTES:

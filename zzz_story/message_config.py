@@ -7,7 +7,14 @@ from collections import defaultdict
 from pathlib import Path
 
 from .clean import clean_text
-from .filecfg import field_name, field_value, table_rows
+from .filecfg import (
+    AvatarFields,
+    CommonFields,
+    MessageFields,
+    field_name,
+    field_value,
+    table_rows,
+)
 from .lore_machine import selected_variant
 
 MESSAGE_TABLES = (
@@ -18,9 +25,9 @@ MESSAGE_TABLES = (
 )
 
 _TEXT_FIELDS = {
-    "LDHNMACDKLH": "message",
-    "FNOKFPDDECI": "option_1", "GGHOAADLHCF": "option_2",
-    "NAPGHEGEOOC": "reply_1", "EEJNOOGPFND": "reply_2",
+    MessageFields.TEXT: "message",
+    MessageFields.OPTION_1: "option_1", MessageFields.OPTION_2: "option_2",
+    MessageFields.REPLY_1: "reply_1", MessageFields.REPLY_2: "reply_2",
 }
 
 
@@ -33,23 +40,23 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
     """
     names = defaultdict(list)
     for row in table_rows(npc_payload):
-        names[field_value(row, "PFOAJKNPCHL")].append(row)
+        names[field_value(row, CommonFields.ID)].append(row)
 
     def identities(ids):
         result = []
         for ident in sorted(set(ids)):
             for row in names.get(ident, []):
-                name_key = field_value(row, "HAKHHHCAENA")
+                name_key = field_value(row, AvatarFields.NAME_KEY)
                 result.append({"id": ident, "name_key": name_key,
                                "name": clean_text(tm.get(name_key or ""), protagonist=protagonist).text or None})
         return result
 
     group_rows = defaultdict(list)
     for row in table_rows(group_payload):
-        group_rows[str(field_value(row, "EGBBBFIINLO"))].append(row)
+        group_rows[str(field_value(row, MessageFields.THREAD))].append(row)
     contacts = {}
     for thread, values in group_rows.items():
-        ids = [field_value(row, "GJMPCHPFOMM", 0) for row in values]
+        ids = [field_value(row, MessageFields.CONTACT, 0) for row in values]
         candidates = identities(ids)
         displays = {item["name"] for item in candidates}
         contacts[thread] = {"contact": next(iter(displays)) if len(set(ids)) == 1 and len(displays) == 1 and None not in displays else None,
@@ -58,14 +65,14 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
     events = []
     by_source = defaultdict(list)
     for row in table_rows(config_payload):
-        sender_ids = [field_value(row, field, 0) for field in ("NMIFFJEFBJI", "HPKJODNLJOA")]
+        sender_ids = [field_value(row, field, 0) for field in (MessageFields.SENDER_1, MessageFields.SENDER_2)]
         candidates = identities(sender_ids)
         displays = {item["name"] for item in candidates}
         agreed = len(set(sender_ids)) == 1 and bool(sender_ids[0]) and len(displays) == 1 and None not in displays
         sender = next(iter(displays)) if agreed else None
         event = {
-            "config_id": field_value(row, "PFOAJKNPCHL"), "thread_id": str(field_value(row, "EGBBBFIINLO")),
-            "section": field_value(row, "HBPLELJNAEA"), "sender": sender,
+            "config_id": field_value(row, CommonFields.ID), "thread_id": str(field_value(row, MessageFields.THREAD)),
+            "section": field_value(row, MessageFields.SECTION), "sender": sender,
             "sender_status": "resolved" if sender else "unresolved",
             "sender_source": "message_config_identity" if sender else "none",
             "sender_candidates": candidates, "sender_ids": sender_ids,
@@ -98,7 +105,7 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
     items = []
     for row in table_rows(item_payload):
         refs = []
-        for legacy_field in ("AJEGPOBMPCG", "DOPCCNPLNAF", "GOHLPPCCDPJ"):
+        for legacy_field in (MessageFields.ITEM_TEXT_1, MessageFields.ITEM_TEXT_2, MessageFields.ITEM_TEXT_3):
             field = field_name(row, legacy_field)
             key = row.get(field)
             if isinstance(key, str) and key:
@@ -107,7 +114,7 @@ def message_metadata(config_payload, group_payload, npc_payload, item_payload, t
                 refs.append({"source_field": field, "source_key": key, "raw_text": raw,
                              "text": ct.text, "text_variants": ct.variants,
                              "selected_variant": selected_variant(ct, protagonist)})
-        items.append({"item_id": field_value(row, "HJOEBMMFOMB"), "config_row": row, "references": refs})
+        items.append({"item_id": field_value(row, MessageFields.ITEM_ID), "config_row": row, "references": refs})
     return {"by_source": dict(by_source), "contacts": contacts, "events": events, "items": items}
 
 

@@ -148,9 +148,8 @@ def scan_perform_blocks(
     block_paths: list[Path],
     graph_paths: set[str] | None = None,
 ) -> tuple[dict[str, set[str]], dict[str, str], set[str], ScanStats]:
-    from .perform_graph import asset_hash, graphs_from_cab
+    from .perform_graph import asset_hash, graphs_from_cab, has_story_sections
     wanted = {asset_hash(path): path for path in graph_paths or set()}
-    graph_marker = "storySections".encode("utf-16le")
     source_to_text: dict[str, set[str]] = {}
     avatar_to_text: dict[str, str] = {}
     option_keys: set[str] = set()
@@ -168,7 +167,7 @@ def scan_perform_blocks(
         stats.mhy_files += 1
         for cab in files:
             stats.cab_files += 1
-            if wanted and graph_marker in cab:
+            if wanted and has_story_sections(cab):
                 try:
                     target_errors = {}
                     stats.graphs.update(graphs_from_cab(cab, wanted, errors=target_errors))

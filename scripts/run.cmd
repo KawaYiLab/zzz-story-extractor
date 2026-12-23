@@ -12,14 +12,14 @@ if not errorlevel 1 goto dependencies
 python -m venv .venv
 if errorlevel 1 goto failed
 :dependencies
-".venv\Scripts\python.exe" -c "import zzz_story.cli, ooz, xxhash, cryptography, UnityPy, requests; assert __import__('sys').version_info >= (3, 11)" >nul 2>&1
+".venv\Scripts\python.exe" -c "import zzz_story.cli, ooz, xxhash, cryptography, UnityPy, requests, msgpack, flatbuffers; assert __import__('sys').version_info >= (3, 11)" >nul 2>&1
 if not errorlevel 1 goto run
 ".venv\Scripts\python.exe" -m pip install -e .
 if errorlevel 1 goto failed
 :run
 ".venv\Scripts\python.exe" -m zzz_story %1
 if errorlevel 1 goto failed
-if "%~1"=="upload" pause
+pause
 popd
 exit /b 0
 :failed

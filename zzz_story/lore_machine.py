@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from .clean import CleanedText, clean_text
-from .filecfg import field_name
+from .filecfg import AvatarFields, CommonFields, field_name
 from .textmap import TextMap
 from .writers import write_jsonl
 
@@ -76,7 +76,8 @@ class Documents:
         self.end()
 
     def source(self, key: str, *, field: str | None = None, section_kind: str | None = None,
-               section_title: str | None = None) -> None:
+               section_title: str | None = None, scene_id: str | None = None,
+               scene_title: str | None = None) -> None:
         if self.current is None or key not in self.text_map:
             return
         raw = self.text_map.get(key)
@@ -84,7 +85,7 @@ class Documents:
         if not cleaned.text:
             return
         doc = self.current
-        identity = ("source", "", key)
+        identity = ("source", scene_id or "", key)
         if identity in self._item_keys[doc["doc_id"]]:
             return
         self._item_keys[doc["doc_id"]].add(identity)
@@ -98,6 +99,7 @@ class Documents:
             "selected_variant": selected_variant(cleaned, self.protagonist),
             "line_type": "text", "speaker": None, "speaker_status": "not_applicable",
             "section_kind": kind, "section_title": section_title or "",
+            **({"scene_id": scene_id, "scene_title": scene_title} if scene_id else {}),
         })
 
     def audit(self, doc: dict[str, Any], record_source: str, row: dict[str, Any],
@@ -118,9 +120,9 @@ class Documents:
 
     def profile(self, doc: dict[str, Any], *, faction: str, agent_id: str,
                 config: dict[str, Any]) -> None:
-        id_field = field_name(config, "PFOAJKNPCHL")
-        camp_field = field_name(config, "OOOHMBMDLBI")
-        camp_mapping_field = field_name(config, "CJELJCPENOL")
+        id_field = field_name(config, CommonFields.ID)
+        camp_field = field_name(config, AvatarFields.CAMP)
+        camp_mapping_field = field_name(config, AvatarFields.CAMP_GROUP)
         facts = [{"field": "agentId", "value": agent_id, "item_index": None,
                   "source_ref": {"file": "FileCfg/AvatarBaseTemplateTb.json", "field": id_field, "id": agent_id}}]
         facts.append({"field": "faction", "value": faction, "item_index": None,

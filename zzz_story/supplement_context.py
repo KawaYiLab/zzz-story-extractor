@@ -16,7 +16,7 @@ from pathlib import Path
 from .catalog import find_catalog_block, find_resource_block, map_story_assets
 from .clean import clean_text
 from .fetch import read_game_version
-from .filecfg import field_value, table_rows
+from .filecfg import PerformFields, field_value, table_rows
 from .mhy1 import extract_mhy_named_files
 from .perform_graph import asset_hash
 from .timeline import _unity_string
@@ -312,7 +312,7 @@ def scan_comic_context(game_dir: Path | None, perform: object, cache_path: Path 
     from .writers import _atomic_write_text
 
     paths = {path for row in table_rows(perform)
-             for field in ("BCKKFAEFDPP", "LGJCAHIEBBK")
+             for field in (PerformFields.WISE_ASSET, PerformFields.BELLE_ASSET)
              if isinstance(path := field_value(row, field), str)
              and path.startswith("Data/ScriptConfig/Comic/") and path.endswith(".asset")}
     catalog_path = find_catalog_block(game_dir)

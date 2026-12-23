@@ -1,0 +1,960 @@
+{
+  "sources": {
+    "revision": "21075041",
+    "files": {
+      "TextMap/TextMapTemplateTb.json": "a3109b3465539a0de310792d19f1a66c0488417897a53fe3ad47f2428ec91a18",
+      "TextMap/TextMapOverwriteTemplateTb.json": "89c8b0f41ac6f110e4be55979c40e435c1f2555f5fe40eb735d7a7defb39f1d3",
+      "FileCfg/PerformTemplateTb.json": "0d1166c121cc2a6d8ae8239ac8051e92619d613b153d79bf49f75c2d1c69acfc",
+      "FileCfg/CharacterQuestEntryTemplateTb.json": "d192e7f94e07f06001101d1934a04b6f0e9337dff8e8275008ccc8f372eeef3a"
+    },
+    "tables": {
+      "Perform": "5ce3c20ef6ad3cd76b1f49c10e4635ecc92913c29406ec267c78db204feadebd",
+      "ArchivePerform": "fe77defd98705865041f2a3561d4553a98817dec7b645cb987eeecc2a24332aa",
+      "ArchiveFileQuest": "f03d69cc9ed958b3aa55c7c481a2a07cc379cd79e57fa4782c740a387722224f",
+      "TransitionConfig": "36d3a08dd1935f67e4c12c7457d094ad358423d50ae2919cf8532524e010e9b8",
+      "LoadingPageTips": "20cc946f3d1b3ab972a24a0cc286e0566a7f3c98e03cde24c63aecaeab8d8230",
+      "QuestConfig": "8f4d76c93561a7c9d022ca51ea0dbff1e939d728222a2f017ab75aa7b3f38de7",
+      "MainCityQuest": "81203ba452dc524177161b3812677ce69a3a74becf1a7f6ae5f0c1ae370ef43b",
+      "MainCityObject": "ff3998382d2a08feea2a5cf0207a604263f759971a9ffd2b62f34284fc3b9657",
+      "MainCityObjectState": "54e7176db178efffd5d566f16f9ca2c86d39f6b4d67fe6e5f31694d650c44dbe",
+      "InteractData": "032c7378a93e569cf6b47f750d3338dbf0c594d5c949b4a56532f931ea7c4639",
+      "MainCityGraphConfig": "b39ff224d35639e82de442482ee85160f0e3fecc8c5e0b3eba491bcc803ce29d",
+      "NPCTransformSplit": "8e93e7cc4f7ca72dc45578e4e423bc2a101908a2b9bab83c9a875971bb927a1b",
+      "SpecialQuest": "130fa7dce0773ec2fa76ce9018c572df7a18fadf67b55d8664d996ddc209a3c9",
+      "HollowArchive": "28e3fc8467a265f21b325388de2d421854b6bab82fb7b183d0cb32e8971909d9",
+      "MessageGroupConfig": "7161da20f8cf446368cb2ab19bb50c47c120ed41cb7f9ac3d4c0173c45bff291",
+      "MessageNPC": "d48d5e78180d3b62e2b0d5a81ff0b79e6637a520813f2c3e569024edf29c59b1",
+      "MessageConfig": "207521c9becb81d0b6ccdc66fcf4a1a1afba32b2c25f21a410cc41222f12fd00",
+      "ConditionConfig": "cb40a37275ac42b0532a7f40db96eace45678ebb7768e67f4e571bd2b777bf29"
+    }
+  },
+  "client": {
+    "city": {
+      "original": {
+        "tasks": {
+          "10020277": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020277",
+            "section": 0,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [201042,201043],
+            "activation": "",
+            "completion": ""
+          },
+          "10020278": {
+            "kind": 12,
+            "label": "MainCityQuestDescText_10020278",
+            "section": 0,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [],
+            "activation": "",
+            "completion": "1040610012"
+          },
+          "10020250": {
+            "kind": 12,
+            "label": "MainCityQuestDescText_10020250",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [201042,201043],
+            "activation": "",
+            "completion": ""
+          },
+          "10020253": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020253",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [201049,201050],
+            "activation": "",
+            "completion": ""
+          },
+          "10020256": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020256",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2312,2313],
+            "activation": "",
+            "completion": ""
+          },
+          "10020251": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020251",
+            "section": 2,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2312,2313],
+            "activation": "",
+            "completion": ""
+          },
+          "10020252": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020252",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2162],
+            "activation": "",
+            "completion": ""
+          },
+          "10020254": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020254",
+            "section": 2,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2163],
+            "activation": "",
+            "completion": ""
+          },
+          "10020257": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020257",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2019],
+            "activation": "",
+            "completion": "30120010"
+          },
+          "10020259": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020259",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2164],
+            "activation": "",
+            "completion": ""
+          },
+          "10020255": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020255",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2191],
+            "activation": "",
+            "completion": "1040610015"
+          },
+          "10020260": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020260",
+            "section": 2,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [1002],
+            "activation": "",
+            "completion": ""
+          },
+          "10020261": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020261",
+            "section": 2,
+            "parent": 100301001,
+            "missions": [10019810],
+            "targets": [1002],
+            "activation": "",
+            "completion": "30100171"
+          },
+          "10020258": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020258",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2199],
+            "activation": "",
+            "completion": ""
+          },
+          "10020262": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020262",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2175],
+            "activation": "",
+            "completion": ""
+          },
+          "10020265": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020265",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2177],
+            "activation": "",
+            "completion": ""
+          },
+          "10020263": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020263",
+            "section": 1,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [2179],
+            "activation": "",
+            "completion": ""
+          },
+          "10020264": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020264",
+            "section": 2,
+            "parent": 100301001,
+            "missions": [10019811],
+            "targets": [1002],
+            "activation": "",
+            "completion": "30100172"
+          },
+          "10020266": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020266",
+            "section": 2,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [],
+            "activation": "",
+            "completion": ""
+          },
+          "10020280": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020280",
+            "section": 0,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [201012,201013],
+            "activation": "",
+            "completion": ""
+          },
+          "10020267": {
+            "kind": 1,
+            "label": "MainCityQuestDescText_10020267",
+            "section": 1,
+            "parent": 0,
+            "missions": [],
+            "targets": [],
+            "activation": "",
+            "completion": ""
+          },
+          "10020268": {
+            "kind": 31,
+            "label": "MainCityQuestDescText_10020268",
+            "section": 1,
+            "parent": 0,
+            "missions": [],
+            "targets": [],
+            "activation": "",
+            "completion": "1040890013"
+          },
+          "10020279": {
+            "kind": 12,
+            "label": "MainCityQuestDescText_10020279",
+            "section": 0,
+            "parent": 100301001,
+            "missions": [],
+            "targets": [],
+            "activation": "",
+            "completion": ""
+          }
+        },
+        "keys": "23e225ecd9e5b0964dd78375b7fd12f20d781654a579f1f40cb62efaa566fedf",
+        "objects": {
+          "1002": [100171031,"Workshop_NPCPos_Hollow",1],
+          "2019": [100172061,"Street_NPCPos_RamenStore",200301],
+          "2104": [100172201,"Street_NPCPos_TinMaster01",200601],
+          "2162": [100180712,"Street_NPCPos_Shepherd03",400405],
+          "2163": [100180712,"Workshop_NPCPos_Quest253_Shepherd05",400415],
+          "2164": [100172311,"Street_NPCPos_Quest257_Soldier01",1],
+          "2175": [100182111,"Street_NPCPos_Quest260_Passerby01",400601],
+          "2177": [100182221,"Street_NPCPos_Quest260_Passerby03",400801],
+          "2179": [100182211,"Street_NPCPos_Quest260_Passerby04",401001],
+          "2186": [100172311,"Street_NPCPos_Quest262_Soldier03",1],
+          "2191": [100172151,"Street_NPCPos_Quest10020255_Elfy",1],
+          "2199": [100172381,"Street_NPCPos_Quest262_Soldier03",1],
+          "2312": [100172091,"Street_PlayerPos_ChapterTGS_01",1],
+          "2313": [100172081,"Street_PlayerPos_ChapterTGS_01",1],
+          "2314": [100172091,"Workshop_NPCPos_ChapterTGS_01",200203],
+          "201012": [100172091,"Workshop_NPCPos_ARole37",200201],
+          "201013": [100172081,"Workshop_NPCPos_ARole37",200101],
+          "201042": [100172091,"Workshop_NPCPos_ARole39",200201],
+          "201043": [100172081,"Workshop_NPCPos_ARole39",200101],
+          "201049": [100172091,"Workshop_NPCPos_ARole43",200201],
+          "201050": [100172081,"Workshop_NPCPos_ARole43",200101]
+        },
+        "poses": {
+          "1": ["Int_MainCityAnimParam","1","0","","","","","",""],
+          "200101": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""],
+          "200201": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""],
+          "200203": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","1","Bool_SitState","2","1"],
+          "200301": ["Int_MainCityAnimParam","1","0","Trigger_ExitStore","3","","","",""],
+          "200601": ["Int_MainCityAnimParam","1","0","","","","","",""],
+          "400405": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","4","","",""],
+          "400415": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","9","","",""],
+          "400601": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""],
+          "400801": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""],
+          "401001": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""]
+        },
+        "actions": {
+          "10000009": "InteractDes_1011",
+          "10000013": "InteractDes_1018",
+          "20000002": "InteractDes_1001"
+        },
+        "transitions": {
+          "10226": [2,30048,true,""],
+          "10228": [2,30050,true,"Workshop_PlayerPos_ChapterTGS_04"],
+          "10229": [2,30051,true,"Workshop_PlayerPos_ChapterTGS_05"]
+        },
+        "defaults": {
+          "1002": [10000009],
+          "2019": [10000013],
+          "2104": [],
+          "2162": [],
+          "2163": [],
+          "2164": [],
+          "2175": [],
+          "2177": [],
+          "2179": [],
+          "2186": [],
+          "2191": [20000002],
+          "2199": [],
+          "2312": [],
+          "2313": [],
+          "2314": [],
+          "201012": [],
+          "201013": [],
+          "201042": [],
+          "201043": [],
+          "201049": [],
+          "201050": []
+        }
+      },
+      "alternate": {
+        "tasks": {
+          "1203670101": {
+            "kind": 3,
+            "label": "QuestTarget_1203670101",
+            "section": 2,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [616701001,616701002],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670102": {
+            "kind": 3,
+            "label": "QuestTarget_1203670102",
+            "section": 2,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [201049,201050],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670103": {
+            "kind": 3,
+            "label": "QuestTarget_1203670103",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [616701003,616701004],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670104": {
+            "kind": 3,
+            "label": "QuestTarget_1203670104",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [2162],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670105": {
+            "kind": 3,
+            "label": "QuestTarget_1203670105",
+            "section": 2,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [2163],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670106": {
+            "kind": 3,
+            "label": "QuestTarget_1203670106",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [616701009],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670107": {
+            "kind": 3,
+            "label": "QuestTarget_1203670107",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [2164],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670108": {
+            "kind": 3,
+            "label": "QuestTarget_1203670108",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670109": {
+            "kind": 3,
+            "label": "QuestTarget_1203670109",
+            "section": 2,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [1002],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670110": {
+            "kind": 3,
+            "label": "QuestTarget_1203670110",
+            "section": 2,
+            "parent": 12036701,
+            "missions": [10019810],
+            "targets": [1002],
+            "activation": "",
+            "completion": "1020149909"
+          },
+          "1203670111": {
+            "kind": 3,
+            "label": "QuestTarget_1203670111",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [2199],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670112": {
+            "kind": 3,
+            "label": "QuestTarget_1203670112",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [2175],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670113": {
+            "kind": 3,
+            "label": "QuestTarget_1203670113",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [2177],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670114": {
+            "kind": 3,
+            "label": "QuestTarget_1203670114",
+            "section": 1,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [2179],
+            "activation": "",
+            "completion": ""
+          },
+          "1203670115": {
+            "kind": 3,
+            "label": "QuestTarget_1203670115",
+            "section": 2,
+            "parent": 12036701,
+            "missions": [10019811],
+            "targets": [1002],
+            "activation": "",
+            "completion": "1020149910"
+          },
+          "1203670116": {
+            "kind": 3,
+            "label": "QuestTarget_1203670116",
+            "section": 0,
+            "parent": 12036701,
+            "missions": [],
+            "targets": [],
+            "activation": "",
+            "completion": ""
+          }
+        },
+        "keys": "2cb79a9e5bf6feaeda663abd7fa68e81c9f6f7a55cd38733fdd970c23c8f585c",
+        "objects": {
+          "616701001": [100172081,"Companion_Twins_Workshop_NPCPos_616701001",200103],
+          "616701002": [100172091,"Companion_Twins_Workshop_NPCPos_616701002",200203],
+          "616701003": [100172081,"Companion_Twins_Street_NPCPos_616701003",200101],
+          "616701004": [100172091,"Companion_Twins_Street_NPCPos_616701004",200201],
+          "616701005": [100180712,"Companion_Twins_Street_NPCPos_616701005",400401],
+          "616701006": [100180712,"Companion_Twins_Workshop_NPCPos_616701006",400401],
+          "616701007": [103174361,"Companion_Twins_Street_NPCPos_616701007",400401],
+          "616701008": [103174361,"Companion_Twins_Street_NPCPos_616701008",400401],
+          "616701009": [100172061,"Companion_Twins_Street_NPCPos_616701009",200301]
+        },
+        "poses": {
+          "200101": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""],
+          "200103": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","2","","",""],
+          "200201": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""],
+          "200203": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","1","Bool_SitState","2","1"],
+          "200301": ["Int_MainCityAnimParam","1","0","Trigger_ExitStore","3","","","",""],
+          "400401": ["Int_MainCityState","1","0","Int_MainCityAnimParam","1","0","","",""]
+        },
+        "actions": {
+          "616701001": "InteractDes_1001",
+          "616701002": "InteractDes_1001",
+          "616701003": "InteractDes_1001",
+          "616701004": "InteractDes_1001",
+          "616701005": "InteractDes_1001",
+          "616701006": "InteractDes_1001",
+          "616701007": "InteractDes_1001",
+          "616701008": "InteractDes_1001",
+          "616701009": "InteractDes_1001",
+          "616701010": "InteractDes_1001",
+          "616701011": "InteractDes_1001",
+          "616701012": "InteractDes_1001",
+          "616701013": "InteractDes_1001",
+          "616701014": "InteractDes_1001",
+          "616701015": "InteractDes_1001",
+          "616701016": "InteractDes_1001",
+          "616701017": "InteractDes_1001",
+          "616701018": "InteractDes_1001",
+          "616701019": "InteractDes_1001",
+          "616701020": "InteractDes_1001",
+          "616701021": "InteractDes_1001",
+          "616701022": "InteractDes_1001",
+          "616701023": "InteractDes_1001",
+          "616701024": "InteractDes_1001",
+          "616701025": "InteractDes_1001"
+        },
+        "transitions": {
+          "9670101": [0,0,false,"Companion_Twins_Workshop_PlayerPos_1203670101__1"],
+          "9670102": [0,0,false,"Companion_Twins_Street_PlayerPos_1203670103__1"],
+          "9670103": [0,0,false,"Companion_Twins_Street_PlayerPos_1203670104__1"],
+          "9670104": [0,0,false,"Companion_Twins_Workshop_PlayerPos_1203670102__1"]
+        },
+        "defaults": {
+          "616701001": [],
+          "616701002": [],
+          "616701003": [],
+          "616701004": [],
+          "616701005": [],
+          "616701006": [],
+          "616701007": [],
+          "616701008": [],
+          "616701009": []
+        }
+      }
+    },
+    "positions": {
+      "actors": {
+        "1002": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [33.143,2.37,11.482]
+        },
+        "2019": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [5.678,0.9,1.66]
+        },
+        "2104": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-10.191,0.356,-1.46]
+        },
+        "2162": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [20.104,0.35,6.08]
+        },
+        "2163": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [23.3,0.584,6.39]
+        },
+        "2164": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-1.883,0.305,41.413]
+        },
+        "2175": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [3.019,0.3,36.627]
+        },
+        "2177": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-5.135,0.32,40.852]
+        },
+        "2179": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [1.332,0.396,-8.95]
+        },
+        "2186": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-2.148,0.305,41.436]
+        },
+        "2191": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [16.452,0.35,-10.5]
+        },
+        "2199": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-2.148,0.305,41.436]
+        },
+        "2312": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-2.32,0.31,45.08]
+        },
+        "2313": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-2.32,0.31,45.08]
+        },
+        "2314": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [30.656,0.594,16.479]
+        },
+        "201012": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [31.535,0.584,8.991]
+        },
+        "201013": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [31.535,0.584,8.991]
+        },
+        "201042": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [19.621,0.584,11.508]
+        },
+        "201043": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [19.621,0.584,11.508]
+        },
+        "201049": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [25.324,0.584,11.425]
+        },
+        "201050": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [25.324,0.584,11.425]
+        },
+        "616701001": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [20.867,0.584,9.837]
+        },
+        "616701002": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [20.867,0.584,9.837]
+        },
+        "616701003": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-1.79,0.31,44.99]
+        },
+        "616701004": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [-1.79,0.31,44.99]
+        },
+        "616701005": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [19.876,0.357,5.946]
+        },
+        "616701006": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [24.27,0.584,9.368]
+        },
+        "616701007": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [19.448,0.357,6.01]
+        },
+        "616701008": null,
+        "616701009": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [5.657,0.908,1.726]
+        }
+      },
+      "transitions": {
+        "9670101": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [23.851,0.584,14.673]
+        },
+        "9670102": {
+          "area": 1001,
+          "section": 1,
+          "xyz": [18.26,0.357,-1.47]
+        },
+        "9670103": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [23.344,0.584,8.743]
+        },
+        "9670104": {
+          "area": 2001,
+          "section": 2,
+          "xyz": [24.33,0.584,11.322]
+        }
+      },
+      "ramen_distance": 0.069721
+    },
+    "registrations": {
+      "sha256": "d6959392db69f6df95dc20429e8ef1c04aaac991ef900d33b84887922a557d47",
+      "counts": {
+        "1": 4,
+        "3": 33,
+        "4": 34,
+        "5": 3
+      }
+    },
+    "letters": {
+      "registrations": {
+        "10901": {
+          "contact": 10037,
+          "group_chat": true,
+          "companion": [10030250],
+          "gate": ""
+        },
+        "10902": {
+          "contact": 10037,
+          "group_chat": true,
+          "companion": [],
+          "gate": "1040140040"
+        },
+        "10903": {
+          "contact": 10037,
+          "group_chat": true,
+          "companion": [],
+          "gate": "1040140041"
+        },
+        "10904": {
+          "contact": 10037,
+          "group_chat": true,
+          "companion": [],
+          "gate": ""
+        },
+        "20905": {
+          "contact": 10158,
+          "group_chat": true,
+          "companion": [],
+          "gate": ""
+        },
+        "20906": {
+          "contact": 10158,
+          "group_chat": true,
+          "companion": [],
+          "gate": ""
+        },
+        "20907": {
+          "contact": 10158,
+          "group_chat": true,
+          "companion": [],
+          "gate": ""
+        },
+        "20908": {
+          "contact": 10158,
+          "group_chat": true,
+          "companion": [],
+          "gate": ""
+        }
+      },
+      "scripts": {
+        "10904": {
+          "rows": 22,
+          "script_sha256": "daa1f14e21a49cd51b842751fbb70594eb8f6692e999341cd333b003a6e0fecc",
+          "visible": 25,
+          "joins": [2,3,4]
+        },
+        "10901": {
+          "rows": 23,
+          "script_sha256": "68e83a257e439146262ae577fb67759f0c4b3f426decd15d9e6a64a3c636541a",
+          "visible": 25,
+          "joins": [2,3,4]
+        },
+        "20905": {
+          "rows": 22,
+          "script_sha256": "873b1d4d22294759795933e1b7b2984faca7f9579e6046509b41863f2313f17f",
+          "visible": 25,
+          "joins": [2,3,4]
+        },
+        "20908": {
+          "rows": 22,
+          "script_sha256": "76053d0c4b0f2ad7e204de5e341a58af0d8b261901421353576efd60bcecd56a",
+          "visible": 25,
+          "joins": [2,3,4]
+        },
+        "10902": {
+          "rows": 12,
+          "script_sha256": "f0b2c78b109cfc53311505918f835546644171e5c04ee72f94b41f0366f8b83e",
+          "visible": 14,
+          "joins": [2,3]
+        },
+        "20906": {
+          "rows": 12,
+          "script_sha256": "6a4b51c6130774fb2c9197837f45fb8c96571cdca6c17281ea71e97a912af1ff",
+          "visible": 14,
+          "joins": [2,3]
+        },
+        "10903": {
+          "rows": 11,
+          "script_sha256": "c4b157c30eea779820ebd31d116eebf23b30d57406a541e1d89d38066d785d8f",
+          "visible": 12,
+          "joins": [2]
+        },
+        "20907": {
+          "rows": 11,
+          "script_sha256": "249a992dd2fbdd7b69452a9c82ce0dcbe82393ad5c3533313b3b8a6818cf1e0f",
+          "visible": 12,
+          "joins": [2]
+        }
+      },
+      "words": {
+        "10904": "fd8ea1cffdb93b2727743deff71c65ff3cc97fef2847575f9300a581964071fa",
+        "10902": "0c3cbc4ab67d90be7f89b98962f167a1c4e8092bbbebeadf418d79b22e3db460",
+        "10903": "e37ad5499e90d7cebbed48fffad4dfb74b78b0fedbfcc4fd124269ae9b3a0aeb"
+      }
+    },
+    "text": {
+      "description": "8796a82e1143ff916643209ac226fc31a4deeea642104f2e41264b5fbf1ba956",
+      "targets": "3f6b842f1a5e85db04b22e11119c6f16fa890e518cdf72b1d6c55f578dff3479",
+      "twins": "cc6b08c03e00b7a63872c08bfd1f43eeb2de020bf8904bb63f3857a09d7a5c03"
+    },
+    "task_resources": [10107],
+    "tape_resources": [10217],
+    "start": "2011:Companion_Twins_Workshop_PlayerPos_1203670101__1|2021:Companion_Twins_Workshop_PlayerPos_1203670101__1"
+  },
+  "tape": {
+    "id": 5,
+    "episode": 1100201,
+    "entries": [108032011,108032016],
+    "missing_registrations": [108032012,108032014]
+  },
+  "registrations": {
+    "108032012": {
+      "archive_perform": 108032012,
+      "perform": 1019001,
+      "title": "伴生灾害"
+    },
+    "108032014": {
+      "archive_perform": 108032014,
+      "perform": 1019002,
+      "title": "寻人启事"
+    }
+  },
+  "contexts": {
+    "3019027": {
+      "perform": 3019027,
+      "type_id": 3,
+      "assets": ["Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_27.asset"],
+      "lines": ["EX_Chat_ChapterTGS_27_01","EX_Chat_ChapterTGS_27_02","EX_Chat_ChapterTGS_27_03"],
+      "scripts": {
+        "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_27.asset": {
+          "block": 335937019,
+          "cab": "CAB-3ca5e2f828a19edf57e2391badd8bd78",
+          "object": 5378217957883883555,
+          "block_xxh64": "9534788794289880571",
+          "sha256": "b0fd59c01f70d9dc0dfdc09ed7f7908b8dde4abee90d20855e585e3cb111d85a",
+          "occurrences": "28353f8b74d261bfcfe41431b0768b814fa3040c0a6106cba1d5cbc4e05913d2",
+          "sections": [[{"say":[]},{"say":["Chat_ChapterTGS_27_01"]},{"say":["Chat_ChapterTGS_27_02"]},{"options":[["Chat_ChapterTGS_27_03",[1,0]]]}],[{"say":["Chat_ChapterTGS_27_04"]}]],
+          "city_marks": [[0,0,"enter",2011]]
+        }
+      },
+      "missing": ["Chat_ChapterTGS_27_04"],
+      "call_verified": false,
+      "tape_entry_verified": false
+    },
+    "3019028": {
+      "perform": 3019028,
+      "type_id": 3,
+      "assets": ["Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_28.asset","Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_28F.asset"],
+      "lines": ["EX_Chat_ChapterTGS_28_01","EX_Chat_ChapterTGS_28_02","EX_Chat_ChapterTGS_28_03","EX_Chat_ChapterTGS_28_04","EX_Chat_ChapterTGS_28_05","EX_Chat_ChapterTGS_28_06","EX_Chat_ChapterTGS_28_07","EX_Chat_ChapterTGS_28_08","EX_Chat_ChapterTGS_28_09","EX_Chat_ChapterTGS_28_10","EX_Chat_ChapterTGS_28_11"],
+      "scripts": {
+        "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_28.asset": {
+          "block": 335937019,
+          "cab": "CAB-3a4d89e59c787c94be6186e9317de695",
+          "object": -4312945346006681664,
+          "block_xxh64": "9534788794289880571",
+          "sha256": "0e498fc3ee1aaed5b9e0c41d2b002124b5baecf8249dbd96d7384fb057825813",
+          "occurrences": "abfeaf2aa3ec7412450b3cbdb59f07f90fcb2159d5af69eea16e5b1ec6175325",
+          "sections": [[{"say":[]},{"say":["Chat_ChapterTGS_28_01"]},{"say":["Chat_ChapterTGS_28_02"]},{"say":["Chat_ChapterTGS_28_03"]},{"options":[["Chat_ChapterTGS_28_04",[1,0]]]}],[{"say":["Chat_ChapterTGS_28_05"]}]],
+          "city_marks": []
+        },
+        "Data/ScriptConfig/Perform/Data/Chat/ChapterTGS/Chat_ChapterTGS_28F.asset": {
+          "block": 335937019,
+          "cab": "CAB-58ecdb60215fa2df1786fb026b7bfe08",
+          "object": 1460953734789113254,
+          "block_xxh64": "9534788794289880571",
+          "sha256": "21420790f25e209beb78e0cc0883792d7962e30c80ca4bd21b7392245847d10d",
+          "occurrences": "cae6380ed9fb739a2b40386a555afa5af27ec86df009d23cc50d700c9d3fa2ba",
+          "sections": [[{"say":[]},{"say":["Chat_ChapterTGS_28_06"]},{"say":["Chat_ChapterTGS_28_07"]},{"say":["Chat_ChapterTGS_28_08"]},{"say":["Chat_ChapterTGS_28_09"]},{"options":[["Chat_ChapterTGS_28_10",[1,0]]]}],[{"say":["Chat_ChapterTGS_28_11"]}]],
+          "city_marks": []
+        }
+      },
+      "missing": [],
+      "call_verified": false,
+      "tape_entry_verified": false
+    }
+  },
+  "comparison": {
+    "gal_sha256": "c9b2ddf7d0585f971316b618d79a66cab9c9eb9d670426638d6fe2f474fbedac",
+    "chat_sha256": "1935387d73c448f1e53257a3c1797031bb41ce642b530b8435ee0d7c6a084095",
+    "registration_sha256": "7c224745c0f0faa7d0d4a6684b057fcec65846c004df71a02f9d6a528b7f8638",
+    "excerpt_keys_sha256": "8733b63798bd820995a4866012214e0cf371ed1104fc302a0fdb785107510534",
+    "reused_keys_sha256": "48efd41712b62d171dd662465ec6dc99f91fd64c2afc1f9f47703f35e7ef26c8",
+    "excerpt_names_sha256": "e3a4a86454c89fda9b8c327122bacda49ffc7b467a91204e190b20f6e3049a62",
+    "excerpt_scripts": {
+      "perform:3019004": "4e525023a3def50e0d485d4860927498d408b06561545c586df6122a2c960736",
+      "perform:3019014": "81cf07f0b63d51c059b725251aa3822c7e9ddf6399617a6e918645c25211ba9c",
+      "perform:3019018": "229b657ff46a0098aef39e96a8405181a596e87b978393d77a6fda558e058272",
+      "perform:3019032": "1f1aec8e3a163a6268bc0adf2b9659d0ce2e20412c9cee2b4be483386574f9bb",
+      "perform:3019035": "0207242854c37354eeeab47584032d5b7dc01e1d279a24462b8fa38ebf3db8c0",
+      "perform:3019023": "df37c50eeb1f172e9d0454e718d008dde8e89a0c9f00f0f47cfc956c57091b63",
+      "perform:3019029": "dd6f03b18f535f37df6fda36be2dd07a0111884e06b616a8c264f2f17177495a",
+      "perform:3019034": "e67a6da7cf55e908a8833e7cd595b1548cdd5cba117ff321196a3f48e357ce4e"
+    },
+    "missing": ["Chat_ChapterTGS_25_11","Chat_ChapterTGS_27_04"],
+    "transition": 10226,
+    "tip": 30048,
+    "tip_key": "LoadingQuest_30048",
+    "narration_key": "TGSGalGame_Chapter03_01",
+    "trigger_verified": false
+  }
+}

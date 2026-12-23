@@ -6,12 +6,22 @@ with its local address and speaker fields instead of reducing assets to sets.
 
 from __future__ import annotations
 
+import base64
 from dataclasses import dataclass, field
 
 import xxhash
 
-from .filecfg import field_value, table_rows
+from .filecfg import PerformFields, field_value, table_rows
 from .odin import Node, OdinError, perform_entries, walk_nodes
+
+_SECTIONS = "storySections".encode("utf-16le")
+# A named root starts after six bytes. Only whole Base64 groups are stable.
+_LEGACY_SECTIONS = base64.b64encode(_SECTIONS[:24])
+
+
+def has_story_sections(cab: bytes) -> bool:
+    """Cheap prefilter only. Container hash, PPtr and root are checked separately."""
+    return _SECTIONS in cab or _LEGACY_SECTIONS in cab
 
 
 def asset_hash(path: str) -> str:
@@ -59,17 +69,23 @@ def _text_fields(node: Node):
                         yield child, entry.name, key
 
 
-def graph_from_raw(raw: bytes) -> Graph:
+def story_sections(raw: bytes) -> tuple[str, list[list[Node | None]] | None]:
     name, entries = perform_entries(raw)
     roots = [e.value for e in entries if e.name == "storySections"]
     if len(roots) != 1:
         raise OdinError("missing/ambiguous storySections")
+    if roots[0] is None:
+        return name, None
+    return name, [sequence(s) for s in sequence(roots[0])]
+
+
+def graph_from_raw(raw: bytes) -> Graph:
+    name, sections = story_sections(raw)
     # Saved empty/stub assets explicitly serialize null rather than a list.
     # This describes the configured object only, not the absence of dialogue
     # in another resource or runtime entry.
-    if roots[0] is None:
+    if sections is None:
         return Graph(name, status="empty")
-    sections = [sequence(s) for s in sequence(roots[0])]
     nodes = {}
     following = {}
     null_nodes = []
@@ -189,13 +205,12 @@ def graph_from_raw(raw: bytes) -> Graph:
     return graph
 
 
-def graphs_from_cab(cab: bytes, wanted: dict[str, str], *, errors: dict[str, str] | None = None) -> dict[str, Graph]:
+def perform_objects(cab: bytes, wanted: dict[str, str], *, errors: dict[str, str] | None = None):
     """Resolve exact configured assets by AssetBundle container hash and PPtr."""
     import UnityPy
 
     env = UnityPy.load(cab)
     objects = {obj.path_id: obj for obj in env.objects}
-    result = {}
     for obj in env.objects:
         if obj.class_id != 142:
             continue
@@ -207,11 +222,22 @@ def graphs_from_cab(cab: bytes, wanted: dict[str, str], *, errors: dict[str, str
                 target = objects.get(info.asset.m_PathID)
                 if target is None or target.class_id != 114:
                     raise OdinError("configured asset has no MonoBehaviour")
-                result[path] = graph_from_raw(target.get_raw_data())
+                yield path, target.path_id, target.get_raw_data()
             except (ValueError, KeyError, UnicodeDecodeError) as exc:
                 if errors is None:
                     raise
                 errors[path] = str(exc)
+
+
+def graphs_from_cab(cab: bytes, wanted: dict[str, str], *, errors: dict[str, str] | None = None) -> dict[str, Graph]:
+    result = {}
+    for path, _, raw in perform_objects(cab, wanted, errors=errors):
+        try:
+            result[path] = graph_from_raw(raw)
+        except (ValueError, KeyError, UnicodeDecodeError) as exc:
+            if errors is None:
+                raise
+            errors[path] = str(exc)
     return result
 
 
@@ -220,7 +246,7 @@ def configured_routes(perform: object) -> dict[str, set[str]]:
 
     routes = {}
     for row in table_rows(perform):
-        for field_name, side in (("BCKKFAEFDPP", "M"), ("LGJCAHIEBBK", "F")):
+        for field_name, side in ((PerformFields.WISE_ASSET, "M"), (PerformFields.BELLE_ASSET, "F")):
             path = field_value(row, field_name)
             parts = path.split("/") if isinstance(path, str) else []
             if len(parts) > 5 and path.startswith("Data/ScriptConfig/Perform/Data/") and parts[4] in STORY_FAMILIES and path.endswith(".asset"):
